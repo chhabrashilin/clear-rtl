@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  resetn,\n    input  in,\n    output out\n);\n\n    reg [3:0] sr;\n\n    always @(posedge clk) begin\n        if (!resetn)\n            sr <= 4'b0000;\n        else\n            sr <= {sr[2:0], in};\n    end\n\n    assign out = sr[3];\n\nendmodule\n```",
+ "secs": 11.011080026626587,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob060_m2014_q4k",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  resetn,\n    input  in,\n    output out\n);\n\n    reg [3:0] sr;\n\n    always @(posedge clk) begin\n        if (!resetn)\n            sr <= 4'b0000;\n        else\n            sr <= {sr[2:0], in};\n    end\n\n    assign out = sr[3];\n\nendmodule\n"
+}

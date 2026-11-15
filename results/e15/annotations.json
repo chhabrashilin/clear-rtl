@@ -1,0 +1,38 @@
+{
+ "rubric": {
+  "error": "the sample contradicts an explicit sentence of the prompt, or does not reproduce a waveform printed in the prompt under either timing convention",
+  "benchmark_defect": "the sample follows the prompt and the reference contradicts it, or the sample is formally equivalent to the reference under synchronous semantics from reset and fails only through a testbench artifact",
+  "defensible": "the prompt is silent on the point where sample and reference differ, and the difference lies on a convention axis (initial value, reset behavior, output latency, counting boundary, waveform timing convention)"
+ },
+ "annotator": "one annotator (the authors); every label cites its evidence; a second annotator is part of Study A",
+ "labels": {
+  "Prob034_dff8/haiku_0": ["defensible", "initial value", "formally equivalent from reset; the reference sets q=0 in an initial block; the prompt specifies no initial value; the testbench compares before the first edge"],
+  "Prob034_dff8/haiku_1": ["defensible", "initial value", "as haiku_0"],
+  "Prob034_dff8/sonnet_0": ["defensible", "initial value", "as haiku_0"],
+  "Prob053_m2014_q4d/haiku_0": ["defensible", "initial value", "formally equivalent; the prompt says 'there is no reset' yet the reference sets out=0 in an initial block"],
+  "Prob053_m2014_q4d/haiku_1": ["defensible", "initial value", "as haiku_0"],
+  "Prob053_m2014_q4d/sonnet_0": ["defensible", "initial value", "as haiku_0"],
+  "Prob104_mt2015_muxdff/haiku_0": ["defensible", "initial value", "formally equivalent; the reference sets Q=0 in an initial block; the prompt specifies no initial value"],
+  "Prob104_mt2015_muxdff/haiku_1": ["defensible", "initial value", "as haiku_0"],
+  "Prob104_mt2015_muxdff/sonnet_0": ["defensible", "initial value", "as haiku_0"],
+  "Prob066_edgecapture/haiku_1": ["defensible", "reset behavior", "3-cycle formal witness: the reference keeps sampling the input during reset, so a 1-to-0 change across the reset release is captured; the sample clears its history on reset; the prompt does not say whether such a change counts"],
+  "Prob098_circuit7/haiku_1": ["defensible", "waveform timing convention", "reproduces every row of the prompt's waveform if inputs listed at a clock-edge time change just before the edge; the reference reproduces it only if they change just after; the prompt states neither (results/e15/waveform_check.json)"],
+  "Prob098_circuit7/sonnet_0": ["defensible", "waveform timing convention", "as haiku_1"],
+  "Prob117_circuit9/haiku_0": ["error", "", "does not reproduce the prompt's waveform under either timing convention"],
+  "Prob127_lemmings1/sonnet_0": ["error", "", "turns on any bump, contradicting 'If it's bumped on the right (by receiving a 1 on bump_right), it will walk left'"],
+  "Prob137_fsm_serial/haiku_1": ["defensible", "output latency", "asserts done combinationally in the stop-bit cycle; the reference one cycle later from a DONE state; the text gives no timing"],
+  "Prob137_fsm_serial/sonnet_0": ["defensible", "output latency", "as haiku_1"],
+  "Prob139_2013_q2bfsm/sonnet_0": ["benchmark_defect", "testbench race", "formally equivalent to the reference from reset; the testbench changes resetn with a blocking assignment in the same time step as the clock edge, and the sample's next-state logic (which also tests resetn) sees the stale value"],
+  "Prob142_lemmings2/haiku_1": ["error", "", "keeps walk_left/walk_right asserted while falling, contradicting 'When the ground reappears (ground=1), the Lemming will resume walking'"],
+  "Prob146_fsm_serialdata/haiku_0": ["defensible", "output latency", "asserts done in the stop-bit cycle, which matches 'It should assert done each time it finds a stop bit'; the reference asserts it one cycle later"],
+  "Prob146_fsm_serialdata/sonnet_0": ["defensible", "output latency", "as haiku_0"],
+  "Prob147_circuit10/haiku_0": ["error", "", "does not reproduce the prompt's waveform under either timing convention"],
+  "Prob147_circuit10/haiku_1": ["error", "", "as haiku_0"],
+  "Prob149_ece241_2013_q4/haiku_0": ["benchmark_defect", "reference contradicts text", "the prompt opens the supplemental valve when 'the previous level was lower than the current level' (rising); the reference asserts dfr after falling transitions (states B2, C2); the sample follows the text"],
+  "Prob149_ece241_2013_q4/haiku_1": ["benchmark_defect", "reference contradicts text", "follows the text on dfr as haiku_0; in addition its flow outputs are combinational in the sensors, which the text does not rule out"],
+  "Prob149_ece241_2013_q4/sonnet_0": ["benchmark_defect", "reference contradicts text", "as haiku_0"],
+  "Prob151_review2015_fsm/haiku_0": ["defensible", "output latency (weak)", "starts shift_ena one cycle later than the reference; the text says only that the FSM 'must then assert output shift_ena for exactly 4 clock cycles'"],
+  "Prob155_lemmings4/haiku_0": ["defensible", "counting boundary", "'falls for more than 20 clock cycles': the reference counts from entry into the falling state with >= 20, the sample counts cycles with ground=0 with > 20; the text does not fix which cycle starts the count"],
+  "Prob155_lemmings4/haiku_1": ["defensible", "counting boundary", "as haiku_0"]
+ }
+}

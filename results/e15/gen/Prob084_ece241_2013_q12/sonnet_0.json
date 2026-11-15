@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  enable,\n    input  S,\n    input  A,\n    input  B,\n    input  C,\n    output Z\n);\n\n    reg [7:0] Q;\n\n    always @(posedge clk) begin\n        if (enable)\n            Q <= {Q[6:0], S};\n    end\n\n    assign Z = Q[{A, B, C}];\n\nendmodule\n```",
+ "secs": 17.825141191482544,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob084_ece241_2013_q12",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  enable,\n    input  S,\n    input  A,\n    input  B,\n    input  C,\n    output Z\n);\n\n    reg [7:0] Q;\n\n    always @(posedge clk) begin\n        if (enable)\n            Q <= {Q[6:0], S};\n    end\n\n    assign Z = Q[{A, B, C}];\n\nendmodule\n"
+}

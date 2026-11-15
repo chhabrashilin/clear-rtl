@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output reg [3:0] count\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count <= 4'd0;\n    end else if (en) begin\n      count <= count + 4'd1;\n    end\n  end\n\nendmodule\n```",
+ "secs": 3.748143196105957,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 229,
+  "candidatesTokenCount": 98,
+  "totalTokenCount": 327,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 229
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "up_counter",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A 4-bit up-counter. On each rising edge of clk: if rst is high, count becomes 0; otherwise, if en is high, count increases by 1, wrapping from 15 to 0; otherwise count keeps its value. count is the register value itself, with no combinational path from en to count.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n```\n\nPort notes: en is the count enable. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module up_counter (\n  input clk,\n  input rst,\n  input en,\n  output reg [3:0] count\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count <= 4'd0;\n    end else if (en) begin\n      count <= count + 4'd1;\n    end\n  end\n\nendmodule\n"
+}

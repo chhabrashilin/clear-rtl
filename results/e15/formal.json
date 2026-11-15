@@ -1,0 +1,226 @@
+{
+ "Prob034_dff8/haiku_0": {
+  "problem": "Prob034_dff8",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob034_dff8/haiku_1": {
+  "problem": "Prob034_dff8",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob034_dff8/sonnet_0": {
+  "problem": "Prob034_dff8",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob053_m2014_q4d/haiku_0": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob053_m2014_q4d/haiku_1": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob053_m2014_q4d/sonnet_0": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob066_edgecapture/haiku_1": {
+  "problem": "Prob066_edgecapture",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 3,
+  "reset": "reset"
+ },
+ "Prob098_circuit7/haiku_1": {
+  "problem": "Prob098_circuit7",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": null
+ },
+ "Prob098_circuit7/sonnet_0": {
+  "problem": "Prob098_circuit7",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": null
+ },
+ "Prob104_mt2015_muxdff/haiku_0": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob104_mt2015_muxdff/haiku_1": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob104_mt2015_muxdff/sonnet_0": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob117_circuit9/haiku_0": {
+  "problem": "Prob117_circuit9",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": null
+ },
+ "Prob127_lemmings1/sonnet_0": {
+  "problem": "Prob127_lemmings1",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 3,
+  "reset": "areset"
+ },
+ "Prob137_fsm_serial/haiku_1": {
+  "problem": "Prob137_fsm_serial",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob137_fsm_serial/sonnet_0": {
+  "problem": "Prob137_fsm_serial",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob139_2013_q2bfsm/sonnet_0": {
+  "problem": "Prob139_2013_q2bfsm",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "equivalent",
+  "bmc_witness_length": null,
+  "reset": "resetn"
+ },
+ "Prob142_lemmings2/haiku_1": {
+  "problem": "Prob142_lemmings2",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 3,
+  "reset": "areset"
+ },
+ "Prob146_fsm_serialdata/haiku_0": {
+  "problem": "Prob146_fsm_serialdata",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob146_fsm_serialdata/sonnet_0": {
+  "problem": "Prob146_fsm_serialdata",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob147_circuit10/haiku_0": {
+  "problem": "Prob147_circuit10",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": null
+ },
+ "Prob147_circuit10/haiku_1": {
+  "problem": "Prob147_circuit10",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": null
+ },
+ "Prob149_ece241_2013_q4/haiku_0": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 3,
+  "reset": "reset"
+ },
+ "Prob149_ece241_2013_q4/haiku_1": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 2,
+  "reset": "reset"
+ },
+ "Prob149_ece241_2013_q4/sonnet_0": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "sonnet",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 3,
+  "reset": "reset"
+ },
+ "Prob151_review2015_fsm/haiku_0": {
+  "problem": "Prob151_review2015_fsm",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "distinguished",
+  "bmc_witness_length": 6,
+  "reset": "reset"
+ },
+ "Prob155_lemmings4/haiku_0": {
+  "problem": "Prob155_lemmings4",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ },
+ "Prob155_lemmings4/haiku_1": {
+  "problem": "Prob155_lemmings4",
+  "model": "haiku",
+  "testbench": "fail",
+  "formal": "reference not analyzable by Yosys",
+  "bmc_witness_length": null,
+  "reset": null
+ }
+}

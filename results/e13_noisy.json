@@ -1,0 +1,152 @@
+{
+ "samples": {
+  "elimination@0.0": {
+   "correct": 0.5357142857142857,
+   "wrong": 0.4642857142857143,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 1.1785714285714286,
+   "sessions": 1400
+  },
+  "bayes@0.0": {
+   "correct": 0.5357142857142857,
+   "wrong": 0.4642857142857143,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 1.75,
+   "sessions": 1400
+  },
+  "elimination@0.1": {
+   "correct": 0.5021428571428571,
+   "wrong": 0.49785714285714283,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 1.1828571428571428,
+   "sessions": 1400
+  },
+  "bayes@0.1": {
+   "correct": 0.5314285714285715,
+   "wrong": 0.4685714285714286,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 2.3214285714285716,
+   "sessions": 1400
+  },
+  "elimination@0.2": {
+   "correct": 0.4635714285714286,
+   "wrong": 0.5364285714285715,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 1.1964285714285714,
+   "sessions": 1400
+  },
+  "bayes@0.2": {
+   "correct": 0.5,
+   "wrong": 0.43,
+   "abstain": 0.0,
+   "unresolved": 0.07,
+   "questions_mean": 3.5635714285714286,
+   "sessions": 1400
+  }
+ },
+ "samples+enum+catalog": {
+  "elimination@0.0": {
+   "correct": 0.8,
+   "wrong": 0.2,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 1.6,
+   "sessions": 2000
+  },
+  "bayes@0.0": {
+   "correct": 0.825,
+   "wrong": 0.175,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 2.4,
+   "sessions": 2000
+  },
+  "elimination@0.1": {
+   "correct": 0.707,
+   "wrong": 0.285,
+   "abstain": 0.008,
+   "unresolved": 0.0,
+   "questions_mean": 1.5825,
+   "sessions": 2000
+  },
+  "bayes@0.1": {
+   "correct": 0.8145,
+   "wrong": 0.1855,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 3.0895,
+   "sessions": 2000
+  },
+  "elimination@0.2": {
+   "correct": 0.602,
+   "wrong": 0.3805,
+   "abstain": 0.0175,
+   "unresolved": 0.0,
+   "questions_mean": 1.5755,
+   "sessions": 2000
+  },
+  "bayes@0.2": {
+   "correct": 0.805,
+   "wrong": 0.19,
+   "abstain": 0.0,
+   "unresolved": 0.005,
+   "questions_mean": 4.6115,
+   "sessions": 2000
+  }
+ },
+ "samples+param+catalog": {
+  "elimination@0.0": {
+   "correct": 0.775,
+   "wrong": 0.225,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 2.025,
+   "sessions": 2000
+  },
+  "bayes@0.0": {
+   "correct": 0.775,
+   "wrong": 0.225,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 2.15,
+   "sessions": 2000
+  },
+  "elimination@0.1": {
+   "correct": 0.701,
+   "wrong": 0.2865,
+   "abstain": 0.0125,
+   "unresolved": 0.0,
+   "questions_mean": 2.005,
+   "sessions": 2000
+  },
+  "bayes@0.1": {
+   "correct": 0.762,
+   "wrong": 0.238,
+   "abstain": 0.0,
+   "unresolved": 0.0,
+   "questions_mean": 3.007,
+   "sessions": 2000
+  },
+  "elimination@0.2": {
+   "correct": 0.598,
+   "wrong": 0.372,
+   "abstain": 0.03,
+   "unresolved": 0.0,
+   "questions_mean": 1.981,
+   "sessions": 2000
+  },
+  "bayes@0.2": {
+   "correct": 0.765,
+   "wrong": 0.2305,
+   "abstain": 0.0,
+   "unresolved": 0.0045,
+   "questions_mean": 4.5365,
+   "sessions": 2000
+  }
+ }
+}

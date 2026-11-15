@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output reg timeout\n);\n\n  localparam W = (N < 1) ? 1 : $clog2(N + 1);\n\n  reg [W-1:0] cnt;\n\n  always @(posedge clk) begin\n    if (rst || kick) begin\n      cnt     <= {W{1'b0}};\n      timeout <= 1'b0;\n    end else begin\n      if (cnt < N)\n        cnt <= cnt + 1'b1;\n      if ((cnt + 1) >= N)\n        timeout <= 1'b1;\n    end\n  end\n\nendmodule\n```",
+ "secs": 20.078088760375977,
+ "cost_usd": 0.0013951999999999999,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1406,
+   "outputTokens": 2050,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1148,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013951999999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1803,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1148,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "watchdog",
+ "family": "claude",
+ "model": "haiku",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert timeout if kick has not been asserted for N cycles.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n```\n\nPort notes: kick restarts the watchdog. timeout is the watchdog's output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output reg timeout\n);\n\n  localparam W = (N < 1) ? 1 : $clog2(N + 1);\n\n  reg [W-1:0] cnt;\n\n  always @(posedge clk) begin\n    if (rst || kick) begin\n      cnt     <= {W{1'b0}};\n      timeout <= 1'b0;\n    end else begin\n      if (cnt < N)\n        cnt <= cnt + 1'b1;\n      if ((cnt + 1) >= N)\n        timeout <= 1'b1;\n    end\n  end\n\nendmodule\n"
+}

@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input             clk,\n    input             areset,\n    input             predict_valid,\n    input             predict_taken,\n    input             train_mispredicted,\n    input             train_taken,\n    input      [31:0] train_history,\n    output     [31:0] predict_history\n);\n\n    reg [31:0] history;\n\n    assign predict_history = history;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            history <= 32'b0;\n        else if (train_mispredicted)\n            history <= {train_history[30:0], train_taken};\n        else if (predict_valid)\n            history <= {history[30:0], predict_taken};\n    end\n\nendmodule\n```",
+ "secs": 16.05871820449829,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob118_history_shift",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input             clk,\n    input             areset,\n    input             predict_valid,\n    input             predict_taken,\n    input             train_mispredicted,\n    input             train_taken,\n    input      [31:0] train_history,\n    output     [31:0] predict_history\n);\n\n    reg [31:0] history;\n\n    assign predict_history = history;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            history <= 32'b0;\n        else if (train_mispredicted)\n            history <= {train_history[30:0], train_taken};\n        else if (predict_valid)\n            history <= {history[30:0], predict_taken};\n    end\n\nendmodule\n"
+}

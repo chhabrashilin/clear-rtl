@@ -1,0 +1,47 @@
+{
+ "text": "Open points I found, each mapped to one parameter:\n\n1. **Boundary:** timeout can mean N idle cycles or N+1.\n2. **Output latency:** `timeout` can be combinational from the counter state, or registered, one cycle later.\n3. **Persistence after expiry:** a late kick can clear timeout and restart the count, or timeout can be sticky until reset and ignore kick.\n4. **Simultaneity:** when kick arrives in a cycle where timeout would be visible, kick can mask timeout that cycle, or timeout shows anyway.\n5. **Pulse vs. level:** timeout can stay high while expired, or pulse for one cycle on expiry.\n6. **Reset and arming:** the watchdog can start counting right after reset, or stay disarmed until the first kick.\n\n```verilog\nmodule watchdog #(\n  parameter N = 8,\n  // OPEN_1: 0 = timeout after N idle (no-kick) cycles; 1 = after N+1 idle cycles\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = timeout output is combinational from counter state; 1 = timeout is registered (one cycle later)\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = kick after expiry clears timeout and restarts count; 1 = timeout is sticky until rst (kick ignored once expired)\n  parameter OPEN_3 = 0,\n  // OPEN_4: 0 = kick in the same cycle masks timeout (kick has priority); 1 = timeout is shown regardless of simultaneous kick\n  parameter OPEN_4 = 0,\n  // OPEN_5: 0 = timeout is a level, held while expired; 1 = timeout is a single-cycle pulse on expiry\n  parameter OPEN_5 = 0,\n  // OPEN_6: 0 = armed and counting immediately after reset; 1 = disarmed after reset until first kick\n  parameter OPEN_6 = 0\n) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  localparam T = N + OPEN_1;\n\n  reg [31:0] cnt;\n  reg        armed;\n  reg        exp_d;\n  reg        out_r;\n\n  wire raw    = armed && (cnt >= T);\n  wire locked = (OPEN_3 != 0) && raw;\n  wire base   = (OPEN_5 != 0) ? (raw && !exp_d) : raw;\n  wire masked = base && !(kick && (OPEN_3 == 0) && (OPEN_4 == 0));\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt   <= 32'd0;\n      armed <= (OPEN_6 == 0);\n      exp_d <= 1'b0;\n      out_r <= 1'b0;\n    end else begin\n      if (kick && !locked) begin\n        cnt   <= 32'd0;\n        armed <= 1'b1;\n      end else if (armed && (cnt < T)) begin\n        cnt <= cnt + 32'd1;\n      end\n      exp_d <= raw;\n      out_r <= masked;\n    end\n  end\n\n  assign timeout = (OPEN_2 != 0) ? out_r : masked;\n\nendmodule\n```",
+ "secs": 32.08177423477173,
+ "cost_usd": 0.0350774,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1729,
+   "outputTokens": 21,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00018340000000000004,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2909,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1450,
+   "webSearchRequests": 0,
+   "costUSD": 0.034894,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1812,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1450,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "watchdog",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "pcat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: Assert timeout if kick has not been asserted for N cycles.\n\nModule header:\n\n```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n```\n\nPort notes: kick restarts the watchdog. timeout is the watchdog's output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nHardware specifications most often leave these open: boundary conditions (N or N + 1); simultaneity (what a read and a write in the same cycle do at full or empty); priority between simultaneous events; latency (registered or combinational outputs, show-ahead reads); idle values (hold, zero or don't-care); reset (synchronous or asynchronous, reset values); persistence (sticky or pulsed flags, locked or re-arbitrated grants); capacity; and saturation or wrap-around. Consider each of them.\n\nThen write a single synthesizable Verilog-2005 module with the header above, extended with one extra parameter per open point, named OPEN_1, OPEN_2, and so on (at most 6, each with default 0). Each OPEN_i takes the value 0 or 1 and selects between two readings of that open point, and every combination of values must give a working design. Keep the module name, the ports and the existing parameters exactly; outputs may be declared as reg. Put a comment line above each OPEN_i saying what 0 and 1 mean. Respond with the module in a single ```verilog code block.",
+ "code": "module watchdog #(\n  parameter N = 8,\n  // OPEN_1: 0 = timeout after N idle (no-kick) cycles; 1 = after N+1 idle cycles\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = timeout output is combinational from counter state; 1 = timeout is registered (one cycle later)\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = kick after expiry clears timeout and restarts count; 1 = timeout is sticky until rst (kick ignored once expired)\n  parameter OPEN_3 = 0,\n  // OPEN_4: 0 = kick in the same cycle masks timeout (kick has priority); 1 = timeout is shown regardless of simultaneous kick\n  parameter OPEN_4 = 0,\n  // OPEN_5: 0 = timeout is a level, held while expired; 1 = timeout is a single-cycle pulse on expiry\n  parameter OPEN_5 = 0,\n  // OPEN_6: 0 = armed and counting immediately after reset; 1 = disarmed after reset until first kick\n  parameter OPEN_6 = 0\n) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  localparam T = N + OPEN_1;\n\n  reg [31:0] cnt;\n  reg        armed;\n  reg        exp_d;\n  reg        out_r;\n\n  wire raw    = armed && (cnt >= T);\n  wire locked = (OPEN_3 != 0) && raw;\n  wire base   = (OPEN_5 != 0) ? (raw && !exp_d) : raw;\n  wire masked = base && !(kick && (OPEN_3 == 0) && (OPEN_4 == 0));\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt   <= 32'd0;\n      armed <= (OPEN_6 == 0);\n      exp_d <= 1'b0;\n      out_r <= 1'b0;\n    end else begin\n      if (kick && !locked) begin\n        cnt   <= 32'd0;\n        armed <= 1'b1;\n      end else if (armed && (cnt < T)) begin\n        cnt <= cnt + 32'd1;\n      end\n      exp_d <= raw;\n      out_r <= masked;\n    end\n  end\n\n  assign timeout = (OPEN_2 != 0) ? out_r : masked;\n\nendmodule\n"
+}

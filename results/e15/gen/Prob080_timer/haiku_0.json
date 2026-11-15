@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input load,\n    input [9:0] data,\n    output tc\n);\n\n    reg [9:0] count;\n\n    always @(posedge clk) begin\n        if (load)\n            count <= data;\n        else if (count != 10'd0)\n            count <= count - 10'd1;\n    end\n\n    assign tc = (count == 10'd0);\n\nendmodule\n```",
+ "secs": 18.074443817138672,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob080_timer",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input load,\n    input [9:0] data,\n    output tc\n);\n\n    reg [9:0] count;\n\n    always @(posedge clk) begin\n        if (load)\n            count <= data;\n        else if (count != 10'd0)\n            count <= count - 10'd1;\n    end\n\n    assign tc = (count == 10'd0);\n\nendmodule\n"
+}

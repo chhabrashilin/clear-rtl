@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] pointer;\n\n  always @(*) begin\n    case (pointer)\n      2'b00: begin\n        if (req[0])      gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else             gnt = 4'b0000;\n      end\n      2'b01: begin\n        if (req[1])      gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else             gnt = 4'b0000;\n      end\n      2'b10: begin\n        if (req[2])      gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else             gnt = 4'b0000;\n      end\n      2'b11: begin\n        if (req[3])      gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else             gnt = 4'b0000;\n      end\n      default: gnt = 4'b0000;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      pointer <= 2'b00;\n    end else begin\n      case (gnt)\n        4'b0001: pointer <= 2'b01;\n        4'b0010: pointer <= 2'b10;\n        4'b0100: pointer <= 2'b11;\n        4'b1000: pointer <= 2'b00;\n        default: pointer <= pointer;\n      endcase\n    end\n  end\n\nendmodule\n```",
+ "secs": 62.338032245635986,
+ "model_id": "gemini-3.6-flash",
+ "usage": {
+  "promptTokenCount": 217,
+  "candidatesTokenCount": 676,
+  "totalTokenCount": 4852,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 217
+   }
+  ],
+  "thoughtsTokenCount": 3959,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "arbiter",
+ "family": "gemini",
+ "model": "gemini-3.6-flash",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] pointer;\n\n  always @(*) begin\n    case (pointer)\n      2'b00: begin\n        if (req[0])      gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else             gnt = 4'b0000;\n      end\n      2'b01: begin\n        if (req[1])      gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else             gnt = 4'b0000;\n      end\n      2'b10: begin\n        if (req[2])      gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else             gnt = 4'b0000;\n      end\n      2'b11: begin\n        if (req[3])      gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else             gnt = 4'b0000;\n      end\n      default: gnt = 4'b0000;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      pointer <= 2'b00;\n    end else begin\n      case (gnt)\n        4'b0001: pointer <= 2'b01;\n        4'b0010: pointer <= 2'b10;\n        4'b0100: pointer <= 2'b11;\n        4'b1000: pointer <= 2'b00;\n        default: pointer <= pointer;\n      endcase\n    end\n  end\n\nendmodule\n"
+}

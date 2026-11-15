@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    output shift_ena\n);\n\n    reg [2:0] cnt;\n\n    always @(posedge clk) begin\n        if (reset)\n            cnt <= 3'd0;\n        else if (cnt != 3'd4)\n            cnt <= cnt + 3'd1;\n    end\n\n    assign shift_ena = (cnt < 3'd4);\n\nendmodule\n```",
+ "secs": 10.261630535125732,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob095_review2015_fsmshift",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    output shift_ena\n);\n\n    reg [2:0] cnt;\n\n    always @(posedge clk) begin\n        if (reset)\n            cnt <= 3'd0;\n        else if (cnt != 3'd4)\n            cnt <= cnt + 3'd1;\n    end\n\n    assign shift_ena = (cnt < 3'd4);\n\nendmodule\n"
+}

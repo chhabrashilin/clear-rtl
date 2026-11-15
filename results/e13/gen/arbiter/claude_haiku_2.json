@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] gnt_r;\n  reg [1:0] last;\n  reg [1:0] idx;\n  reg [1:0] gidx;\n  reg       found;\n  integer   k;\n\n  assign gnt = gnt_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt_r <= 4'b0000;\n      last  <= 2'd3;          // requester 0 has highest priority after reset\n    end else begin\n      found = 1'b0;\n      gidx  = 2'd0;\n      // Scan starting at the requester after the last granted one\n      for (k = 1; k <= 4; k = k + 1) begin\n        idx = last + k[1:0];  // 2-bit wrap-around gives modulo-4 order\n        if (!found && req[idx]) begin\n          found = 1'b1;\n          gidx  = idx;\n        end\n      end\n\n      if (found) begin\n        gnt_r <= 4'b0001 << gidx;\n        last  <= gidx;\n      end else begin\n        gnt_r <= 4'b0000;     // no grant; priority pointer unchanged\n      end\n    end\n  end\n\nendmodule\n```",
+ "secs": 15.233444452285767,
+ "cost_usd": 0.00115046,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 1745,
+   "cacheReadInputTokens": 546,
+   "cacheCreationInputTokens": 640,
+   "webSearchRequests": 0,
+   "costUSD": 0.00115046,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1292,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 640,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "arbiter",
+ "family": "claude",
+ "model": "haiku",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] gnt_r;\n  reg [1:0] last;\n  reg [1:0] idx;\n  reg [1:0] gidx;\n  reg       found;\n  integer   k;\n\n  assign gnt = gnt_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt_r <= 4'b0000;\n      last  <= 2'd3;          // requester 0 has highest priority after reset\n    end else begin\n      found = 1'b0;\n      gidx  = 2'd0;\n      // Scan starting at the requester after the last granted one\n      for (k = 1; k <= 4; k = k + 1) begin\n        idx = last + k[1:0];  // 2-bit wrap-around gives modulo-4 order\n        if (!found && req[idx]) begin\n          found = 1'b1;\n          gidx  = idx;\n        end\n      end\n\n      if (found) begin\n        gnt_r <= 4'b0001 << gidx;\n        last  <= gidx;\n      end else begin\n        gnt_r <= 4'b0000;     // no grant; priority pointer unchanged\n      end\n    end\n  end\n\nendmodule\n"
+}

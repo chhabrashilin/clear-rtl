@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    output reg [4:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 5'h1;\n        else\n            q <= {q[0], q[4], q[3] ^ q[0], q[2], q[1]};\n    end\n\nendmodule\n```",
+ "secs": 13.032297372817993,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob086_lfsr5",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    output reg [4:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 5'h1;\n        else\n            q <= {q[0], q[4], q[3] ^ q[0], q[2], q[1]};\n    end\n\nendmodule\n"
+}

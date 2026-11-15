@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    localparam A = 2'd0,\n               B = 2'd1,\n               C = 2'd2;\n\n    reg [1:0] state, next;\n\n    always @(*) begin\n        case (state)\n            A: next = x ? B : A;\n            B: next = x ? C : B;\n            C: next = x ? C : B;\n            default: next = A;\n        endcase\n    end\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next;\n    end\n\n    assign z = (state == B);\n\nendmodule\n```",
+ "secs": 16.550817251205444,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob089_ece241_2014_q5a",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    localparam A = 2'd0,\n               B = 2'd1,\n               C = 2'd2;\n\n    reg [1:0] state, next;\n\n    always @(*) begin\n        case (state)\n            A: next = x ? B : A;\n            B: next = x ? C : B;\n            C: next = x ? C : B;\n            default: next = A;\n        endcase\n    end\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next;\n    end\n\n    assign z = (state == B);\n\nendmodule\n"
+}

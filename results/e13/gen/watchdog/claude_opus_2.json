@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  function integer clog2;\n    input integer value;\n    integer v;\n    begin\n      v = value - 1;\n      clog2 = 0;\n      while (v > 0) begin\n        clog2 = clog2 + 1;\n        v = v >> 1;\n      end\n    end\n  endfunction\n\n  localparam integer W_RAW = clog2(N + 1);\n  localparam integer W     = (W_RAW < 1) ? 1 : W_RAW;\n\n  reg [W-1:0] cnt;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt <= {W{1'b0}};\n    end else if (kick) begin\n      cnt <= {W{1'b0}};\n    end else if (cnt < N) begin\n      cnt <= cnt + 1'b1;\n    end\n  end\n\n  assign timeout = (cnt >= N);\n\nendmodule\n```",
+ "secs": 18.200987815856934,
+ "cost_usd": 0.0248434,
+ "model_id": "claude-opus-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1404,
+   "outputTokens": 22,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015140000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 787,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1118,
+   "webSearchRequests": 0,
+   "costUSD": 0.024692000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 451,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1118,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "watchdog",
+ "family": "claude",
+ "model": "opus",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert timeout if kick has not been asserted for N cycles.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n```\n\nPort notes: kick restarts the watchdog. timeout is the watchdog's output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  function integer clog2;\n    input integer value;\n    integer v;\n    begin\n      v = value - 1;\n      clog2 = 0;\n      while (v > 0) begin\n        clog2 = clog2 + 1;\n        v = v >> 1;\n      end\n    end\n  endfunction\n\n  localparam integer W_RAW = clog2(N + 1);\n  localparam integer W     = (W_RAW < 1) ? 1 : W_RAW;\n\n  reg [W-1:0] cnt;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt <= {W{1'b0}};\n    end else if (kick) begin\n      cnt <= {W{1'b0}};\n    end else if (cnt < N) begin\n      cnt <= cnt + 1'b1;\n    end\n  end\n\n  assign timeout = (cnt >= N);\n\nendmodule\n"
+}

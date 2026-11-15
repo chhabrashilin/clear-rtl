@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  in,\n    output out\n);\n\n    localparam A = 1'b0;\n    localparam B = 1'b1;\n\n    reg state;\n    reg next_state;\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            B: next_state = in ? B : A;\n            A: next_state = in ? A : B;\n            default: next_state = B;\n        endcase\n    end\n\n    // State register with asynchronous reset to B\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= B;\n        else\n            state <= next_state;\n    end\n\n    // Moore output: A outputs 0, B outputs 1\n    assign out = (state == B);\n\nendmodule\n```",
+ "secs": 13.850265741348267,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob109_fsm1",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  in,\n    output out\n);\n\n    localparam A = 1'b0;\n    localparam B = 1'b1;\n\n    reg state;\n    reg next_state;\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            B: next_state = in ? B : A;\n            A: next_state = in ? A : B;\n            default: next_state = B;\n        endcase\n    end\n\n    // State register with asynchronous reset to B\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= B;\n        else\n            state <= next_state;\n    end\n\n    // Moore output: A outputs 0, B outputs 1\n    assign out = (state == B);\n\nendmodule\n"
+}

@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [3:0] shift_reg;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shift_reg <= 4'b0000;\n    end else begin\n      shift_reg <= {shift_reg[2:0], din};\n    end\n  end\n\n  assign match = (shift_reg == 4'b1011);\n\nendmodule\n```",
+ "secs": 62.573280334472656,
+ "model_id": "gemini-3.6-flash",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 128,
+  "totalTokenCount": 3196,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 2886,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3.6-flash",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [3:0] shift_reg;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shift_reg <= 4'b0000;\n    end else begin\n      shift_reg <= {shift_reg[2:0], din};\n    end\n  end\n\n  assign match = (shift_reg == 4'b1011);\n\nendmodule\n"
+}

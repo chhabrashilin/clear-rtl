@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output rise\n);\n\n  reg sig_d;\n\n  always @(posedge clk) begin\n    if (rst)\n      sig_d <= 1'b0;\n    else\n      sig_d <= sig;\n  end\n\n  assign rise = sig & ~sig_d;\n\nendmodule\n```",
+ "secs": 4.528893709182739,
+ "cost_usd": 0.0058333,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1393,
+   "outputTokens": 24,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001513,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 123,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1112,
+   "webSearchRequests": 0,
+   "costUSD": 0.0056819999999999996,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1112,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "edge_detect",
+ "family": "claude",
+ "model": "sonnet",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Generate a one-cycle pulse on rise whenever the input sig goes from 0 to 1.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output rise\n);\n```\n\nPort notes: sig is synchronous to clk. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output rise\n);\n\n  reg sig_d;\n\n  always @(posedge clk) begin\n    if (rst)\n      sig_d <= 1'b0;\n    else\n      sig_d <= sig;\n  end\n\n  assign rise = sig & ~sig_d;\n\nendmodule\n"
+}

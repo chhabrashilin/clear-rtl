@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule fifo #(\n  parameter DEPTH  = 4,\n  parameter W      = 4,\n  // OPEN_1: 0 = registered read (rd_data/rd_valid appear one cycle after rd_en); 1 = combinational read (rd_data/rd_valid in the same cycle as rd_en, from the head entry)\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = when full, a write is rejected even if a read happens in the same cycle; 1 = when full, a simultaneous read frees a slot and the write is accepted\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = when empty, a read with a simultaneous write gets nothing (rd_valid low, write is stored); 1 = write-through bypass (read returns wr_data, nothing stored)\n  parameter OPEN_3 = 0,\n  // OPEN_4: 0 = rd_data holds its last value when rd_valid is low; 1 = rd_data is zero when rd_valid is low\n  parameter OPEN_4 = 0,\n  // OPEN_5: 0 = write to a full FIFO (no read) is dropped; 1 = it overwrites the oldest entry (the oldest is discarded)\n  parameter OPEN_5 = 0\n) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n\n  reg [W-1:0] mem [0:DEPTH-1];\n  integer wr_ptr;\n  integer rd_ptr;\n  integer count;\n  reg [W-1:0] last_r;\n  reg v_r;\n\n  wire is_full  = (count == DEPTH);\n  wire is_empty = (count == 0);\n\n  wire rd_ok  = rd_en && !is_empty;\n  wire bypass = (OPEN_3 != 0) && rd_en && wr_en && is_empty;\n  wire push   = wr_en && !bypass && (!is_full || ((OPEN_2 != 0) && rd_ok));\n  wire ovw    = wr_en && is_full && !rd_en && (OPEN_5 != 0);\n  wire pop    = rd_ok;\n\n  wire          c_valid = rd_ok || bypass;\n  wire [W-1:0]  c_data  = bypass ? wr_data : mem[rd_ptr];\n\n  assign full  = is_full;\n  assign empty = is_empty;\n\n  assign rd_valid = (OPEN_1 != 0) ? c_valid : v_r;\n\n  assign rd_data = (OPEN_1 != 0)\n                   ? (c_valid ? c_data : ((OPEN_4 != 0) ? {W{1'b0}} : last_r))\n                   : ((OPEN_4 != 0 && !v_r) ? {W{1'b0}} : last_r);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr <= 0;\n      rd_ptr <= 0;\n      count  <= 0;\n      last_r <= {W{1'b0}};\n      v_r    <= 1'b0;\n    end else begin\n      v_r <= c_valid;\n      if (c_valid) last_r <= c_data;\n\n      if (push || ovw) begin\n        mem[wr_ptr] <= wr_data;\n        wr_ptr <= (wr_ptr == DEPTH-1) ? 0 : wr_ptr + 1;\n      end\n      if (pop || ovw)\n        rd_ptr <= (rd_ptr == DEPTH-1) ? 0 : rd_ptr + 1;\n\n      if (push && !pop)      count <= count + 1;\n      else if (!push && pop) count <= count - 1;\n    end\n  end\n\nendmodule\n```",
+ "secs": 33.560967206954956,
+ "cost_usd": 0.039482199999999995,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1867,
+   "outputTokens": 23,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00019820000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 3294,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1585,
+   "webSearchRequests": 0,
+   "costUSD": 0.03928399999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1997,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1585,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "fifo",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "pcat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: The buffer must support simultaneous read and write operations and must indicate when it is full.\n\nModule header:\n\n```verilog\nmodule fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n```\n\nPort notes: DEPTH is the number of entries and W the data width. wr_en requests a write of wr_data. rd_en requests a read. rd_data carries data returned by a read, and rd_valid is high when rd_data holds such data. full is high when the buffer is full; empty is high when it is empty. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nHardware specifications most often leave these open: boundary conditions (N or N + 1); simultaneity (what a read and a write in the same cycle do at full or empty); priority between simultaneous events; latency (registered or combinational outputs, show-ahead reads); idle values (hold, zero or don't-care); reset (synchronous or asynchronous, reset values); persistence (sticky or pulsed flags, locked or re-arbitrated grants); capacity; and saturation or wrap-around. Consider each of them.\n\nThen write a single synthesizable Verilog-2005 module with the header above, extended with one extra parameter per open point, named OPEN_1, OPEN_2, and so on (at most 6, each with default 0). Each OPEN_i takes the value 0 or 1 and selects between two readings of that open point, and every combination of values must give a working design. Keep the module name, the ports and the existing parameters exactly; outputs may be declared as reg. Put a comment line above each OPEN_i saying what 0 and 1 mean. Respond with the module in a single ```verilog code block.",
+ "code": "module fifo #(\n  parameter DEPTH  = 4,\n  parameter W      = 4,\n  // OPEN_1: 0 = registered read (rd_data/rd_valid appear one cycle after rd_en); 1 = combinational read (rd_data/rd_valid in the same cycle as rd_en, from the head entry)\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = when full, a write is rejected even if a read happens in the same cycle; 1 = when full, a simultaneous read frees a slot and the write is accepted\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = when empty, a read with a simultaneous write gets nothing (rd_valid low, write is stored); 1 = write-through bypass (read returns wr_data, nothing stored)\n  parameter OPEN_3 = 0,\n  // OPEN_4: 0 = rd_data holds its last value when rd_valid is low; 1 = rd_data is zero when rd_valid is low\n  parameter OPEN_4 = 0,\n  // OPEN_5: 0 = write to a full FIFO (no read) is dropped; 1 = it overwrites the oldest entry (the oldest is discarded)\n  parameter OPEN_5 = 0\n) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n\n  reg [W-1:0] mem [0:DEPTH-1];\n  integer wr_ptr;\n  integer rd_ptr;\n  integer count;\n  reg [W-1:0] last_r;\n  reg v_r;\n\n  wire is_full  = (count == DEPTH);\n  wire is_empty = (count == 0);\n\n  wire rd_ok  = rd_en && !is_empty;\n  wire bypass = (OPEN_3 != 0) && rd_en && wr_en && is_empty;\n  wire push   = wr_en && !bypass && (!is_full || ((OPEN_2 != 0) && rd_ok));\n  wire ovw    = wr_en && is_full && !rd_en && (OPEN_5 != 0);\n  wire pop    = rd_ok;\n\n  wire          c_valid = rd_ok || bypass;\n  wire [W-1:0]  c_data  = bypass ? wr_data : mem[rd_ptr];\n\n  assign full  = is_full;\n  assign empty = is_empty;\n\n  assign rd_valid = (OPEN_1 != 0) ? c_valid : v_r;\n\n  assign rd_data = (OPEN_1 != 0)\n                   ? (c_valid ? c_data : ((OPEN_4 != 0) ? {W{1'b0}} : last_r))\n                   : ((OPEN_4 != 0 && !v_r) ? {W{1'b0}} : last_r);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr <= 0;\n      rd_ptr <= 0;\n      count  <= 0;\n      last_r <= {W{1'b0}};\n      v_r    <= 1'b0;\n    end else begin\n      v_r <= c_valid;\n      if (c_valid) last_r <= c_data;\n\n      if (push || ovw) begin\n        mem[wr_ptr] <= wr_data;\n        wr_ptr <= (wr_ptr == DEPTH-1) ? 0 : wr_ptr + 1;\n      end\n      if (pop || ovw)\n        rd_ptr <= (rd_ptr == DEPTH-1) ? 0 : rd_ptr + 1;\n\n      if (push && !pop)      count <= count + 1;\n      else if (!push && pop) count <= count - 1;\n    end\n  end\n\nendmodule\n"
+}

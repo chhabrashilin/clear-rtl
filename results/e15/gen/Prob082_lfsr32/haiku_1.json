@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    output reg [31:0] q\n);\n\n    // Galois LFSR feedback mask: taps at bit positions 32, 22, 2, 1\n    // (0-indexed bits 31, 21, 1, 0)\n    localparam [31:0] TAP_MASK = 32'h80200003;\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 32'h1;\n        else\n            q <= (q >> 1) ^ (q[0] ? TAP_MASK : 32'h0);\n    end\n\nendmodule\n```",
+ "secs": 20.64683508872986,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob082_lfsr32",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    output reg [31:0] q\n);\n\n    // Galois LFSR feedback mask: taps at bit positions 32, 22, 2, 1\n    // (0-indexed bits 31, 21, 1, 0)\n    localparam [31:0] TAP_MASK = 32'h80200003;\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 32'h1;\n        else\n            q <= (q >> 1) ^ (q[0] ? TAP_MASK : 32'h0);\n    end\n\nendmodule\n"
+}

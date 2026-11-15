@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  d,\n    output q\n);\n\n    reg p;  // captures d on the rising edge\n    reg n;  // captures d on the falling edge\n\n    always @(posedge clk)\n        p <= d;\n\n    always @(negedge clk)\n        n <= d;\n\n    // While clk is high, output the rising-edge sample; while low, the falling-edge sample.\n    assign q = clk ? p : n;\n\nendmodule\n```",
+ "secs": 18.31453776359558,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob078_dualedge",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  d,\n    output q\n);\n\n    reg p;  // captures d on the rising edge\n    reg n;  // captures d on the falling edge\n\n    always @(posedge clk)\n        p <= d;\n\n    always @(negedge clk)\n        n <= d;\n\n    // While clk is high, output the rising-edge sample; while low, the falling-edge sample.\n    assign q = clk ? p : n;\n\nendmodule\n"
+}

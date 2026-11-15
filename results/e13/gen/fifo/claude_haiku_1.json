@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output reg [W-1:0] rd_data,\n  output reg rd_valid,\n  output full,\n  output empty\n);\n\n  function integer clog2;\n    input integer value;\n    integer v;\n    begin\n      clog2 = 0;\n      v = value - 1;\n      while (v > 0) begin\n        clog2 = clog2 + 1;\n        v = v >> 1;\n      end\n    end\n  endfunction\n\n  localparam AW = (DEPTH > 1) ? clog2(DEPTH) : 1;\n\n  reg [W-1:0]  mem [0:DEPTH-1];\n  reg [AW-1:0] wr_ptr;\n  reg [AW-1:0] rd_ptr;\n  reg [AW:0]   count;\n\n  assign full  = (count == DEPTH);\n  assign empty = (count == 0);\n\n  wire do_rd = rd_en && !empty;\n  wire do_wr = wr_en && (!full || do_rd);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr   <= {AW{1'b0}};\n      rd_ptr   <= {AW{1'b0}};\n      count    <= {(AW+1){1'b0}};\n      rd_data  <= {W{1'b0}};\n      rd_valid <= 1'b0;\n    end else begin\n      rd_valid <= do_rd;\n\n      if (do_rd) begin\n        rd_data <= mem[rd_ptr];\n        rd_ptr  <= (rd_ptr == DEPTH-1) ? {AW{1'b0}} : rd_ptr + 1'b1;\n      end\n\n      if (do_wr) begin\n        mem[wr_ptr] <= wr_data;\n        wr_ptr      <= (wr_ptr == DEPTH-1) ? {AW{1'b0}} : wr_ptr + 1'b1;\n      end\n\n      case ({do_wr, do_rd})\n        2'b10:   count <= count + 1'b1;\n        2'b01:   count <= count - 1'b1;\n        default: count <= count;\n      endcase\n    end\n  end\n\nendmodule\n```",
+ "secs": 22.797839164733887,
+ "cost_usd": 0.0018922999999999998,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1544,
+   "outputTokens": 2963,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1282,
+   "webSearchRequests": 0,
+   "costUSD": 0.0018922999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2163,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1282,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "fifo",
+ "family": "claude",
+ "model": "haiku",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: The buffer must support simultaneous read and write operations and must indicate when it is full.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n```\n\nPort notes: DEPTH is the number of entries and W the data width. wr_en requests a write of wr_data. rd_en requests a read. rd_data carries data returned by a read, and rd_valid is high when rd_data holds such data. full is high when the buffer is full; empty is high when it is empty. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output reg [W-1:0] rd_data,\n  output reg rd_valid,\n  output full,\n  output empty\n);\n\n  function integer clog2;\n    input integer value;\n    integer v;\n    begin\n      clog2 = 0;\n      v = value - 1;\n      while (v > 0) begin\n        clog2 = clog2 + 1;\n        v = v >> 1;\n      end\n    end\n  endfunction\n\n  localparam AW = (DEPTH > 1) ? clog2(DEPTH) : 1;\n\n  reg [W-1:0]  mem [0:DEPTH-1];\n  reg [AW-1:0] wr_ptr;\n  reg [AW-1:0] rd_ptr;\n  reg [AW:0]   count;\n\n  assign full  = (count == DEPTH);\n  assign empty = (count == 0);\n\n  wire do_rd = rd_en && !empty;\n  wire do_wr = wr_en && (!full || do_rd);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr   <= {AW{1'b0}};\n      rd_ptr   <= {AW{1'b0}};\n      count    <= {(AW+1){1'b0}};\n      rd_data  <= {W{1'b0}};\n      rd_valid <= 1'b0;\n    end else begin\n      rd_valid <= do_rd;\n\n      if (do_rd) begin\n        rd_data <= mem[rd_ptr];\n        rd_ptr  <= (rd_ptr == DEPTH-1) ? {AW{1'b0}} : rd_ptr + 1'b1;\n      end\n\n      if (do_wr) begin\n        mem[wr_ptr] <= wr_data;\n        wr_ptr      <= (wr_ptr == DEPTH-1) ? {AW{1'b0}} : wr_ptr + 1'b1;\n      end\n\n      case ({do_wr, do_rd})\n        2'b10:   count <= count + 1'b1;\n        2'b01:   count <= count - 1'b1;\n        default: count <= count;\n      endcase\n    end\n  end\n\nendmodule\n"
+}

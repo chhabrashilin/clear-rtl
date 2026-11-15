@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  data,\n    output start_shifting\n);\n\n    localparam S0    = 3'd0;\n    localparam S1    = 3'd1;\n    localparam S11   = 3'd2;\n    localparam S110  = 3'd3;\n    localparam DONE  = 3'd4;\n\n    reg [2:0] state, next_state;\n\n    always @(*) begin\n        case (state)\n            S0:    next_state = data ? S1 : S0;\n            S1:    next_state = data ? S11 : S0;\n            S11:   next_state = data ? S11 : S110;\n            S110:  next_state = data ? DONE : S0;\n            DONE:  next_state = DONE;\n            default: next_state = S0;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= S0;\n        else\n            state <= next_state;\n    end\n\n    assign start_shifting = (state == DONE);\n\nendmodule\n```",
+ "secs": 8.759349822998047,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob096_review2015_fsmseq",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  data,\n    output start_shifting\n);\n\n    localparam S0    = 3'd0;\n    localparam S1    = 3'd1;\n    localparam S11   = 3'd2;\n    localparam S110  = 3'd3;\n    localparam DONE  = 3'd4;\n\n    reg [2:0] state, next_state;\n\n    always @(*) begin\n        case (state)\n            S0:    next_state = data ? S1 : S0;\n            S1:    next_state = data ? S11 : S0;\n            S11:   next_state = data ? S11 : S110;\n            S110:  next_state = data ? DONE : S0;\n            DONE:  next_state = DONE;\n            default: next_state = S0;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= S0;\n        else\n            state <= next_state;\n    end\n\n    assign start_shifting = (state == DONE);\n\nendmodule\n"
+}

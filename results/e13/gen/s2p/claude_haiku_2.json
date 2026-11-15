@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] shreg;\n  reg [7:0] dout_r;\n  reg [2:0] cnt;\n  reg       valid_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shreg   <= 8'd0;\n      dout_r  <= 8'd0;\n      cnt     <= 3'd0;\n      valid_r <= 1'b0;\n    end else begin\n      valid_r <= 1'b0;\n      if (din_valid) begin\n        shreg <= {shreg[6:0], din};\n        if (cnt == 3'd7) begin\n          cnt     <= 3'd0;\n          dout_r  <= {shreg[6:0], din};\n          valid_r <= 1'b1;\n        end else begin\n          cnt <= cnt + 3'd1;\n        end\n      end\n    end\n  end\n\n  assign dout  = dout_r;\n  assign valid = valid_r;\n\nendmodule\n```",
+ "secs": 10.07072639465332,
+ "cost_usd": 0.0008585600000000001,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 1162,
+   "cacheReadInputTokens": 546,
+   "cacheCreationInputTokens": 638,
+   "webSearchRequests": 0,
+   "costUSD": 0.0008585600000000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 773,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 638,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "s2p",
+ "family": "claude",
+ "model": "haiku",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] shreg;\n  reg [7:0] dout_r;\n  reg [2:0] cnt;\n  reg       valid_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shreg   <= 8'd0;\n      dout_r  <= 8'd0;\n      cnt     <= 3'd0;\n      valid_r <= 1'b0;\n    end else begin\n      valid_r <= 1'b0;\n      if (din_valid) begin\n        shreg <= {shreg[6:0], din};\n        if (cnt == 3'd7) begin\n          cnt     <= 3'd0;\n          dout_r  <= {shreg[6:0], din};\n          valid_r <= 1'b1;\n        end else begin\n          cnt <= cnt + 3'd1;\n        end\n      end\n    end\n  end\n\n  assign dout  = dout_r;\n  assign valid = valid_r;\n\nendmodule\n"
+}

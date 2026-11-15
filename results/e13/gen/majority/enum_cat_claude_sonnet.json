@@ -1,0 +1,54 @@
+{
+ "text": "The specification is nearly closed. For every 0/1 input combination, y is fully determined, and \"purely combinational\" excludes registered outputs, latency, reset state, persistence, capacity and priority questions. The only room for divergence is in cases the text doesn't cover:\n\n- **Unknown (X/Z) inputs in simulation:** the text doesn't say whether y should resolve when the known inputs already decide the result (for example a=1, b=1, c=X), or whether it should be X, or a forced 0.\n- **clk/rst:** the notes say they are unused, so I treat them as having no effect (no reset value, no synchronous behavior).\n\nThe readings below are identical on all 0/1 inputs and differ only on X/Z inputs.\n\n- **majority_r1:** sum-of-products `(a&b)|(b&c)|(a&c)`. It is X-optimistic: y resolves to 1 if any two known inputs are 1, and to 0 if two known inputs are 0 and the third is X.\n- **majority_r2:** arithmetic count, `(a+b+c) >= 2`. It is X-pessimistic: any X input gives X on y.\n- **majority_r3:** `case` on `{a,b,c}` with `default: y = 0`. Any X/Z input gives 0.\n- **majority_r4:** `case` on `{a,b,c}` with `default: y = 1'bx`. Any X/Z input gives X.\n- **majority_r5:** mux form `a ? (b|c) : (b&c)`. When a is X, the result is X unless both branches agree. When a is known, it behaves like r1.\n\n```verilog\nmodule majority_r1 (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  assign y = (a & b) | (b & c) | (a & c);\nendmodule\n\nmodule majority_r2 (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  wire [1:0] cnt = {1'b0, a} + {1'b0, b} + {1'b0, c};\n  assign y = (cnt >= 2'd2);\nendmodule\n\nmodule majority_r3 (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output reg y\n);\n  always @(*) begin\n    case ({a, b, c})\n      3'b011, 3'b101, 3'b110, 3'b111: y = 1'b1;\n      3'b000, 3'b001, 3'b010, 3'b100: y = 1'b0;\n      default: y = 1'b0;\n    endcase\n  end\nendmodule\n\nmodule majority_r4 (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output reg y\n);\n  always @(*) begin\n    case ({a, b, c})\n      3'b011, 3'b101, 3'b110, 3'b111: y = 1'b1;\n      3'b000, 3'b001, 3'b010, 3'b100: y = 1'b0;\n      default: y = 1'bx;\n    endcase\n  end\nendmodule\n\nmodule majority_r5 (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  assign y = a ? (b | c) : (b & c);\nendmodule\n```",
+ "secs": 16.205359935760498,
+ "cost_usd": 0.0213246,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1646,
+   "outputTokens": 24,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00017659999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1570,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1361,
+   "webSearchRequests": 0,
+   "costUSD": 0.021148,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 486,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1361,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "majority",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "cat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: y is 1 when at least two of the inputs a, b and c are 1, and 0 otherwise. y is a purely combinational function of the current values of a, b and c.\n\nModule header:\n\n```verilog\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n```\n\nPort notes: clk and rst are unused. \n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nHardware specifications most often leave these open: boundary conditions (N or N + 1); simultaneity (what a read and a write in the same cycle do at full or empty); priority between simultaneous events; latency (registered or combinational outputs, show-ahead reads); idle values (hold, zero or don't-care); reset (synchronous or asynchronous, reset values); persistence (sticky or pulsed flags, locked or re-arbitrated grants); capacity; and saturation or wrap-around. Consider each of them.\n\nThen write one synthesizable Verilog-2005 module per distinct reading, up to 12 readings, covering the combinations you consider plausible. Name them majority_r1, majority_r2, and so on. Each must keep exactly the header's ports and parameters (outputs may be declared as reg). Respond with one line per reading describing it, then a single ```verilog code block that contains all the modules.",
+ "code": "",
+ "readings": [
+  "module majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  assign y = (a & b) | (b & c) | (a & c);\nendmodule\n",
+  "\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  wire [1:0] cnt = {1'b0, a} + {1'b0, b} + {1'b0, c};\n  assign y = (cnt >= 2'd2);\nendmodule\n",
+  "\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output reg y\n);\n  always @(*) begin\n    case ({a, b, c})\n      3'b011, 3'b101, 3'b110, 3'b111: y = 1'b1;\n      3'b000, 3'b001, 3'b010, 3'b100: y = 1'b0;\n      default: y = 1'b0;\n    endcase\n  end\nendmodule\n",
+  "\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output reg y\n);\n  always @(*) begin\n    case ({a, b, c})\n      3'b011, 3'b101, 3'b110, 3'b111: y = 1'b1;\n      3'b000, 3'b001, 3'b010, 3'b100: y = 1'b0;\n      default: y = 1'bx;\n    endcase\n  end\nendmodule\n",
+  "\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n  assign y = a ? (b | c) : (b & c);\nendmodule\n"
+ ]
+}

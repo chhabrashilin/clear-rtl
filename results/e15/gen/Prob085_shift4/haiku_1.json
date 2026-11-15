@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input areset,\n    input load,\n    input ena,\n    input [3:0] data,\n    output reg [3:0] q\n);\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            q <= 4'b0000;\n        else if (load)\n            q <= data;\n        else if (ena)\n            q <= {1'b0, q[3:1]};\n    end\n\nendmodule\n```",
+ "secs": 10.65494990348816,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob085_shift4",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input areset,\n    input load,\n    input ena,\n    input [3:0] data,\n    output reg [3:0] q\n);\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            q <= 4'b0000;\n        else if (load)\n            q <= data;\n        else if (ena)\n            q <= {1'b0, q[3:1]};\n    end\n\nendmodule\n"
+}

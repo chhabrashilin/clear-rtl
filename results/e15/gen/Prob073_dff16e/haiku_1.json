@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input resetn,\n    input [1:0] byteena,\n    input [15:0] d,\n    output reg [15:0] q\n);\n\n    always @(posedge clk) begin\n        if (!resetn) begin\n            q <= 16'b0;\n        end else begin\n            if (byteena[1])\n                q[15:8] <= d[15:8];\n            if (byteena[0])\n                q[7:0] <= d[7:0];\n        end\n    end\n\nendmodule\n```",
+ "secs": 14.917378902435303,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob073_dff16e",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input resetn,\n    input [1:0] byteena,\n    input [15:0] d,\n    output reg [15:0] q\n);\n\n    always @(posedge clk) begin\n        if (!resetn) begin\n            q <= 16'b0;\n        end else begin\n            if (byteena[1])\n                q[15:8] <= d[15:8];\n            if (byteena[0])\n                q[7:0] <= d[7:0];\n        end\n    end\n\nendmodule\n"
+}

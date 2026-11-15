@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  wire       clk,\n    input  wire       reset,\n    input  wire [7:0] in,\n    output wire       done\n);\n\n    localparam [1:0] BYTE1 = 2'd0,\n                     BYTE2 = 2'd1,\n                     BYTE3 = 2'd2,\n                     DONE  = 2'd3;\n\n    reg [1:0] state, next_state;\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            BYTE1: next_state = in[3] ? BYTE2 : BYTE1;\n            BYTE2: next_state = BYTE3;\n            BYTE3: next_state = DONE;\n            DONE:  next_state = in[3] ? BYTE2 : BYTE1;\n            default: next_state = BYTE1;\n        endcase\n    end\n\n    // State register with synchronous active-high reset\n    always @(posedge clk) begin\n        if (reset)\n            state <= BYTE1;\n        else\n            state <= next_state;\n    end\n\n    // Done is asserted in the cycle immediately after the third byte\n    assign done = (state == DONE);\n\nendmodule\n```",
+ "secs": 9.216718912124634,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob128_fsm_ps2",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  wire       clk,\n    input  wire       reset,\n    input  wire [7:0] in,\n    output wire       done\n);\n\n    localparam [1:0] BYTE1 = 2'd0,\n                     BYTE2 = 2'd1,\n                     BYTE3 = 2'd2,\n                     DONE  = 2'd3;\n\n    reg [1:0] state, next_state;\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            BYTE1: next_state = in[3] ? BYTE2 : BYTE1;\n            BYTE2: next_state = BYTE3;\n            BYTE3: next_state = DONE;\n            DONE:  next_state = in[3] ? BYTE2 : BYTE1;\n            default: next_state = BYTE1;\n        endcase\n    end\n\n    // State register with synchronous active-high reset\n    always @(posedge clk) begin\n        if (reset)\n            state <= BYTE1;\n        else\n            state <= next_state;\n    end\n\n    // Done is asserted in the cycle immediately after the third byte\n    assign done = (state == DONE);\n\nendmodule\n"
+}

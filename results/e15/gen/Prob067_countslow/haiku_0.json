@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  slowena,\n    output reg [3:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 4'd0;\n        end else if (slowena) begin\n            if (q == 4'd9)\n                q <= 4'd0;\n            else\n                q <= q + 4'd1;\n        end\n    end\n\nendmodule\n```",
+ "secs": 12.92649245262146,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob067_countslow",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  slowena,\n    output reg [3:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 4'd0;\n        end else if (slowena) begin\n            if (q == 4'd9)\n                q <= 4'd0;\n            else\n                q <= q + 4'd1;\n        end\n    end\n\nendmodule\n"
+}

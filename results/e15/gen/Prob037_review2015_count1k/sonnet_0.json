@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    output reg [9:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 10'd0;\n        else if (q == 10'd999)\n            q <= 10'd0;\n        else\n            q <= q + 10'd1;\n    end\n\nendmodule\n```",
+ "secs": 11.411425113677979,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob037_review2015_count1k",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    output reg [9:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 10'd0;\n        else if (q == 10'd999)\n            q <= 10'd0;\n        else\n            q <= q + 10'd1;\n    end\n\nendmodule\n"
+}

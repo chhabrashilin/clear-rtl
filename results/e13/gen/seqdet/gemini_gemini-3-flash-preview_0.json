@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  parameter S_IDLE = 2'd0;\n  parameter S1     = 2'd1;\n  parameter S10    = 2'd2;\n  parameter S101   = 2'd3;\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_IDLE;\n    end else begin\n      case (state)\n        S_IDLE: begin\n          if (din) state <= S1;\n          else     state <= S_IDLE;\n        end\n        S1: begin\n          if (din) state <= S1;\n          else     state <= S10;\n        end\n        S10: begin\n          if (din) state <= S101;\n          else     state <= S_IDLE;\n        end\n        S101: begin\n          if (din) state <= S1;\n          else     state <= S10;\n        end\n        default: state <= S_IDLE;\n      endcase\n    end\n  end\n\n  assign match = (state == S101) && (din == 1'b1);\n\nendmodule\n```",
+ "secs": 36.40997862815857,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 313,
+  "totalTokenCount": 4464,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 3969,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  parameter S_IDLE = 2'd0;\n  parameter S1     = 2'd1;\n  parameter S10    = 2'd2;\n  parameter S101   = 2'd3;\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_IDLE;\n    end else begin\n      case (state)\n        S_IDLE: begin\n          if (din) state <= S1;\n          else     state <= S_IDLE;\n        end\n        S1: begin\n          if (din) state <= S1;\n          else     state <= S10;\n        end\n        S10: begin\n          if (din) state <= S101;\n          else     state <= S_IDLE;\n        end\n        S101: begin\n          if (din) state <= S1;\n          else     state <= S10;\n        end\n        default: state <= S_IDLE;\n      endcase\n    end\n  end\n\n  assign match = (state == S101) && (din == 1'b1);\n\nendmodule\n"
+}

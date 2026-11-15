@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  a,\n    output reg [2:0] q\n);\n\n    always @(posedge clk) begin\n        if (!a) begin\n            if (q == 3'd6)\n                q <= 3'd0;\n            else\n                q <= q + 3'd1;\n        end\n    end\n\nendmodule\n```",
+ "secs": 19.165473461151123,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob117_circuit9",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  a,\n    output reg [2:0] q\n);\n\n    always @(posedge clk) begin\n        if (!a) begin\n            if (q == 3'd6)\n                q <= 3'd0;\n            else\n                q <= q + 3'd1;\n        end\n    end\n\nendmodule\n"
+}

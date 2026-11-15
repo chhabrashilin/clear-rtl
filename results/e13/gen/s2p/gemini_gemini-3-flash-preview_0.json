@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] dout;\n  reg valid;\n  reg [2:0] count;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      dout  <= 8'b0;\n      valid <= 1'b0;\n      count <= 3'b0;\n    end else if (din_valid) begin\n      dout <= {din, dout[7:1]};\n      if (count == 3'd7) begin\n        valid <= 1'b1;\n        count <= 3'b0;\n      end else begin\n        valid <= 1'b0;\n        count <= count + 1'b1;\n      end\n    end else begin\n      valid <= 1'b0;\n    end\n  end\n\nendmodule\n```",
+ "secs": 51.43116760253906,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 215,
+  "candidatesTokenCount": 237,
+  "totalTokenCount": 9872,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 215
+   }
+  ],
+  "thoughtsTokenCount": 9420,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "s2p",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] dout;\n  reg valid;\n  reg [2:0] count;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      dout  <= 8'b0;\n      valid <= 1'b0;\n      count <= 3'b0;\n    end else if (din_valid) begin\n      dout <= {din, dout[7:1]};\n      if (count == 3'd7) begin\n        valid <= 1'b1;\n        count <= 3'b0;\n      end else begin\n        valid <= 1'b0;\n        count <= count + 1'b1;\n      end\n    end else begin\n      valid <= 1'b0;\n    end\n  end\n\nendmodule\n"
+}

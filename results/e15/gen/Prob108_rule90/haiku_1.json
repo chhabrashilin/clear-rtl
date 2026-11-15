@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input load,\n    input [511:0] data,\n    output reg [511:0] q\n);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= {1'b0, q[511:1]} ^ {q[510:0], 1'b0};\n    end\n\nendmodule\n```",
+ "secs": 15.95621633529663,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob108_rule90",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input load,\n    input [511:0] data,\n    output reg [511:0] q\n);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= {1'b0, q[511:1]} ^ {q[510:0], 1'b0};\n    end\n\nendmodule\n"
+}

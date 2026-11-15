@@ -1,0 +1,47 @@
+{
+ "text": "**Open points found**\n\n1. **Bit order.** The text doesn't say whether the first serial bit is the MSB or the LSB of the byte.\n2. **Valid timing.** `valid` could be registered, rising the cycle after the 8th bit is accepted. It could instead be combinational, high in the same cycle as the 8th `din`/`din_valid`, with `dout` including that bit.\n3. **Valid duration.** `valid` could be a one-cycle pulse. It could instead stay high until the next accepted bit (inclusive of that cycle) or reset, which gives downstream logic more time to sample `dout`.\n\nOther behaviors are not listed as open points because they are fixed or unobservable. Reset clears the bit count, reset takes priority over input, and `dout` is don't-care while `valid` is low.\n\n```verilog\nmodule s2p #(\n  // OPEN_1: 0 = first received bit is the MSB (shift left); 1 = first received bit is the LSB (shift right)\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = valid is registered, asserted the cycle after the 8th bit; 1 = valid is combinational, asserted in the same cycle as the 8th accepted bit (dout includes that bit)\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = valid is a one-cycle pulse; 1 = valid is held until the next accepted din_valid bit has passed (cleared after that cycle) or reset\n  parameter OPEN_3 = 0\n) (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg       vreg;\n\n  wire       done = din_valid && (cnt == 3'd7);\n  wire [7:0] nxt  = (OPEN_1 == 1) ? {din, sh[7:1]} : {sh[6:0], din};\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sh   <= 8'b0;\n      cnt  <= 3'd0;\n      vreg <= 1'b0;\n    end else begin\n      if (din_valid) begin\n        sh  <= nxt;\n        cnt <= cnt + 3'd1;   // wraps 7 -> 0\n      end\n      if (done)\n        vreg <= 1'b1;\n      else if (din_valid)\n        vreg <= 1'b0;\n      else if (OPEN_3 == 0)\n        vreg <= 1'b0;\n    end\n  end\n\n  assign valid = (OPEN_2 == 1) ? (done | ((OPEN_3 == 1) & vreg)) : vreg;\n  assign dout  = ((OPEN_2 == 1) && done) ? nxt : sh;\n\nendmodule\n```",
+ "secs": 22.40688133239746,
+ "cost_usd": 0.029803,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1600,
+   "outputTokens": 22,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.000171,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2436,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1317,
+   "webSearchRequests": 0,
+   "costUSD": 0.029632,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1488,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1317,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "s2p",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "pnocat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nModule header:\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nThen write a single synthesizable Verilog-2005 module with the header above, extended with one extra parameter per open point, named OPEN_1, OPEN_2, and so on (at most 6, each with default 0). Each OPEN_i takes the value 0 or 1 and selects between two readings of that open point, and every combination of values must give a working design. Keep the module name, the ports and the existing parameters exactly; outputs may be declared as reg. Put a comment line above each OPEN_i saying what 0 and 1 mean. Respond with the module in a single ```verilog code block.",
+ "code": "module s2p #(\n  // OPEN_1: 0 = first received bit is the MSB (shift left); 1 = first received bit is the LSB (shift right)\n  parameter OPEN_1 = 0,\n  // OPEN_2: 0 = valid is registered, asserted the cycle after the 8th bit; 1 = valid is combinational, asserted in the same cycle as the 8th accepted bit (dout includes that bit)\n  parameter OPEN_2 = 0,\n  // OPEN_3: 0 = valid is a one-cycle pulse; 1 = valid is held until the next accepted din_valid bit has passed (cleared after that cycle) or reset\n  parameter OPEN_3 = 0\n) (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg       vreg;\n\n  wire       done = din_valid && (cnt == 3'd7);\n  wire [7:0] nxt  = (OPEN_1 == 1) ? {din, sh[7:1]} : {sh[6:0], din};\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sh   <= 8'b0;\n      cnt  <= 3'd0;\n      vreg <= 1'b0;\n    end else begin\n      if (din_valid) begin\n        sh  <= nxt;\n        cnt <= cnt + 3'd1;   // wraps 7 -> 0\n      end\n      if (done)\n        vreg <= 1'b1;\n      else if (din_valid)\n        vreg <= 1'b0;\n      else if (OPEN_3 == 0)\n        vreg <= 1'b0;\n    end\n  end\n\n  assign valid = (OPEN_2 == 1) ? (done | ((OPEN_3 == 1) & vreg)) : vreg;\n  assign dout  = ((OPEN_2 == 1) && done) ? nxt : sh;\n\nendmodule\n"
+}

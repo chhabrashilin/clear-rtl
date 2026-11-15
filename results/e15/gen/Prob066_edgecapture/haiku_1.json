@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    input [31:0] in,\n    output reg [31:0] out\n);\n\n    reg [31:0] in_prev;\n\n    always @(posedge clk) begin\n        if (reset) begin\n            out     <= 32'b0;\n            in_prev <= 32'b0;\n        end else begin\n            in_prev <= in;\n            out     <= out | (in_prev & ~in);\n        end\n    end\n\nendmodule\n```",
+ "secs": 11.318032026290894,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob066_edgecapture",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    input [31:0] in,\n    output reg [31:0] out\n);\n\n    reg [31:0] in_prev;\n\n    always @(posedge clk) begin\n        if (reset) begin\n            out     <= 32'b0;\n            in_prev <= 32'b0;\n        end else begin\n            in_prev <= in;\n            out     <= out | (in_prev & ~in);\n        end\n    end\n\nendmodule\n"
+}

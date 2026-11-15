@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n\n  reg [W-1:0] mem [0:DEPTH-1];\n  reg [31:0] wr_ptr;\n  reg [31:0] rd_ptr;\n  reg [31:0] count;\n\n  assign full = (count == DEPTH);\n  assign empty = (count == 0);\n  assign rd_valid = !empty;\n  assign rd_data = mem[rd_ptr];\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr <= 0;\n      rd_ptr <= 0;\n      count <= 0;\n    end else begin\n      if (wr_en && !full) begin\n        mem[wr_ptr] <= wr_data;\n        if (wr_ptr == DEPTH - 1)\n          wr_ptr <= 0;\n        else\n          wr_ptr <= wr_ptr + 1;\n      end\n\n      if (rd_en && !empty) begin\n        if (rd_ptr == DEPTH - 1)\n          rd_ptr <= 0;\n        else\n          rd_ptr <= rd_ptr + 1;\n      end\n\n      if ((wr_en && !full) && !(rd_en && !empty)) begin\n        count <= count + 1;\n      end else if (!(wr_en && !full) && (rd_en && !empty)) begin\n        count <= count - 1;\n      end\n    end\n  end\n\nendmodule\n```",
+ "secs": 82.84777355194092,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 295,
+  "candidatesTokenCount": 438,
+  "totalTokenCount": 15973,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 295
+   }
+  ],
+  "thoughtsTokenCount": 15240,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "fifo",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: The buffer must support simultaneous read and write operations and must indicate when it is full.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n```\n\nPort notes: DEPTH is the number of entries and W the data width. wr_en requests a write of wr_data. rd_en requests a read. rd_data carries data returned by a read, and rd_valid is high when rd_data holds such data. full is high when the buffer is full; empty is high when it is empty. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module fifo #(parameter DEPTH = 4, parameter W = 4) (\n  input clk,\n  input rst,\n  input wr_en,\n  input [W-1:0] wr_data,\n  input rd_en,\n  output [W-1:0] rd_data,\n  output rd_valid,\n  output full,\n  output empty\n);\n\n  reg [W-1:0] mem [0:DEPTH-1];\n  reg [31:0] wr_ptr;\n  reg [31:0] rd_ptr;\n  reg [31:0] count;\n\n  assign full = (count == DEPTH);\n  assign empty = (count == 0);\n  assign rd_valid = !empty;\n  assign rd_data = mem[rd_ptr];\n\n  always @(posedge clk) begin\n    if (rst) begin\n      wr_ptr <= 0;\n      rd_ptr <= 0;\n      count <= 0;\n    end else begin\n      if (wr_en && !full) begin\n        mem[wr_ptr] <= wr_data;\n        if (wr_ptr == DEPTH - 1)\n          wr_ptr <= 0;\n        else\n          wr_ptr <= wr_ptr + 1;\n      end\n\n      if (rd_en && !empty) begin\n        if (rd_ptr == DEPTH - 1)\n          rd_ptr <= 0;\n        else\n          rd_ptr <= rd_ptr + 1;\n      end\n\n      if ((wr_en && !full) && !(rd_en && !empty)) begin\n        count <= count + 1;\n      end else if (!(wr_en && !full) && (rd_en && !empty)) begin\n        count <= count - 1;\n      end\n    end\n  end\n\nendmodule\n"
+}

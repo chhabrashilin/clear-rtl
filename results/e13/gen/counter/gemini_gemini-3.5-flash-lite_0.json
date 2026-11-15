@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule counter (\n  input clk,\n  input rst,\n  input en,\n  input clr,\n  output reg [3:0] count\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count <= 4'b0000;\n    end else if (clr) begin\n      count <= 4'b0000;\n    end else if (en) begin\n      count <= count + 4'b0001;\n    end\n  end\n\nendmodule\n```",
+ "secs": 0.8061337471008301,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 181,
+  "candidatesTokenCount": 130,
+  "totalTokenCount": 311,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "counter",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A 4-bit counter counts up when en is high and is cleared when clr is high.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule counter (\n  input clk,\n  input rst,\n  input en,\n  input clr,\n  output [3:0] count\n);\n```\n\nPort notes: count is the counter value. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module counter (\n  input clk,\n  input rst,\n  input en,\n  input clr,\n  output reg [3:0] count\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count <= 4'b0000;\n    end else if (clr) begin\n      count <= 4'b0000;\n    end else if (en) begin\n      count <= count + 4'b0001;\n    end\n  end\n\nendmodule\n"
+}

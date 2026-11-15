@@ -1,0 +1,9 @@
+{
+ "pair": [
+  "fifo4_FR0EB0IZ0_raw",
+  "fifo4_I1_raw"
+ ],
+ "max_steps": 20,
+ "status": "not proved within 20 steps",
+ "secs": 96.89803264200236
+}

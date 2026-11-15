@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  in,\n    output out\n);\n\n    // State encoding\n    localparam [1:0] A = 2'b00,\n                     B = 2'b01,\n                     C = 2'b10,\n                     D = 2'b11;\n\n    reg [1:0] state, next_state;\n\n    // State register with positive-edge asynchronous reset to state A\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            A: next_state = in ? B : A;\n            B: next_state = in ? B : C;\n            C: next_state = in ? D : A;\n            D: next_state = in ? B : C;\n            default: next_state = A;\n        endcase\n    end\n\n    // Moore output: high only in state D\n    assign out = (state == D);\n\nendmodule\n```",
+ "secs": 15.943186044692993,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob119_fsm3",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  in,\n    output out\n);\n\n    // State encoding\n    localparam [1:0] A = 2'b00,\n                     B = 2'b01,\n                     C = 2'b10,\n                     D = 2'b11;\n\n    reg [1:0] state, next_state;\n\n    // State register with positive-edge asynchronous reset to state A\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            A: next_state = in ? B : A;\n            B: next_state = in ? B : C;\n            C: next_state = in ? D : A;\n            D: next_state = in ? B : C;\n            default: next_state = A;\n        endcase\n    end\n\n    // Moore output: high only in state D\n    assign out = (state == D);\n\nendmodule\n"
+}

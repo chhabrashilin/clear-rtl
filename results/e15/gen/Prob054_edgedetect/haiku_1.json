@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  wire       clk,\n    input  wire [7:0] in,\n    output reg  [7:0] pedge\n);\n\n    reg [7:0] in_prev;\n\n    always @(posedge clk) begin\n        in_prev <= in;\n        pedge   <= ~in_prev & in;\n    end\n\nendmodule\n```",
+ "secs": 14.7248215675354,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob054_edgedetect",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  wire       clk,\n    input  wire [7:0] in,\n    output reg  [7:0] pedge\n);\n\n    reg [7:0] in_prev;\n\n    always @(posedge clk) begin\n        in_prev <= in;\n        pedge   <= ~in_prev & in;\n    end\n\nendmodule\n"
+}

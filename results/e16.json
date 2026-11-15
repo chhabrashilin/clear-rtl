@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 0,
+    "ROTATE_BY_ONE": 0,
+    "INIT_LAST": 0
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 0,
+    "ROTATE_BY_ONE": 0,
+    "INIT_LAST": 1
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 0,
+    "ROTATE_BY_ONE": 1,
+    "INIT_LAST": 0
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 0,
+    "ROTATE_BY_ONE": 1,
+    "INIT_LAST": 1
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 1,
+    "ROTATE_BY_ONE": 0,
+    "INIT_LAST": 0
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 1,
+    "ROTATE_BY_ONE": 0,
+    "INIT_LAST": 1
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 1,
+    "ROTATE_BY_ONE": 1,
+    "INIT_LAST": 0
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "arbiter",
+   "others": {
+    "HOLD": 1,
+    "ROTATE_BY_ONE": 1,
+    "INIT_LAST": 1
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 2,
+   "no_reset_after_start": "equivalent"
+  },
+  {
+   "design": "watchdog",
+   "others": {
+    "PULSE": 0
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 10,
+   "no_reset_after_start": "distinguished",
+   "witness_no_reset": 10
+  },
+  {
+   "design": "watchdog",
+   "others": {
+    "PULSE": 1
+   },
+   "no_contract": "distinguished",
+   "witness_no_contract": 10,
+   "no_reset_after_start": "distinguished",
+   "witness_no_reset": 10
+  }
+ ],
+ "summary": {
+  "arbiter_pairs": 8,
+  "equivalent_no_contract": 0,
+  "equivalent_no_reset_after_start": 8,
+  "watchdog_contrast": [
+   "distinguished",
+   "distinguished"
+  ]
+ }
+}

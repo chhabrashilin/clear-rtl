@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    reg A, B;  // One-hot state flip-flops: A = state A, B = state B\n\n    always @(posedge clk or posedge areset) begin\n        if (areset) begin\n            A <= 1'b1;\n            B <= 1'b0;\n        end else begin\n            A <= A & ~x;\n            B <= B | (A & x);\n        end\n    end\n\n    // Mealy output\n    assign z = (A & x) | (B & ~x);\n\nendmodule\n```",
+ "secs": 9.019683837890625,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob088_ece241_2014_q5b",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    reg A, B;  // One-hot state flip-flops: A = state A, B = state B\n\n    always @(posedge clk or posedge areset) begin\n        if (areset) begin\n            A <= 1'b1;\n            B <= 1'b0;\n        end else begin\n            A <= A & ~x;\n            B <= B | (A & x);\n        end\n    end\n\n    // Mealy output\n    assign z = (A & x) | (B & ~x);\n\nendmodule\n"
+}

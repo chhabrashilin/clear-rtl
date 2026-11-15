@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] gnt_q;\n  reg [1:0] last;\n  reg [3:0] nxt_gnt;\n  reg [1:0] nxt_last;\n  reg [1:0] idx;\n  reg       done;\n  integer   k;\n\n  assign gnt = gnt_q;\n\n  // Search for the next requester, starting one position after the last grantee.\n  // The last grantee is checked last (k = 4), giving it the lowest priority.\n  always @(*) begin\n    nxt_gnt  = 4'b0000;\n    nxt_last = last;\n    done     = 1'b0;\n    for (k = 1; k <= 4; k = k + 1) begin\n      idx = last + k;\n      if (!done && req[idx]) begin\n        nxt_gnt  = 4'b0001 << idx;\n        nxt_last = idx;\n        done     = 1'b1;\n      end\n    end\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt_q <= 4'b0000;\n      last  <= 2'd3;\n    end else begin\n      gnt_q <= nxt_gnt;\n      last  <= nxt_last;\n    end\n  end\n\nendmodule\n```",
+ "secs": 13.008668899536133,
+ "cost_usd": 0.0013234,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1445,
+   "outputTokens": 1885,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1182,
+   "webSearchRequests": 0,
+   "costUSD": 0.0013234,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1419,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1182,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "arbiter",
+ "family": "claude",
+ "model": "haiku",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] gnt_q;\n  reg [1:0] last;\n  reg [3:0] nxt_gnt;\n  reg [1:0] nxt_last;\n  reg [1:0] idx;\n  reg       done;\n  integer   k;\n\n  assign gnt = gnt_q;\n\n  // Search for the next requester, starting one position after the last grantee.\n  // The last grantee is checked last (k = 4), giving it the lowest priority.\n  always @(*) begin\n    nxt_gnt  = 4'b0000;\n    nxt_last = last;\n    done     = 1'b0;\n    for (k = 1; k <= 4; k = k + 1) begin\n      idx = last + k;\n      if (!done && req[idx]) begin\n        nxt_gnt  = 4'b0001 << idx;\n        nxt_last = idx;\n        done     = 1'b1;\n      end\n    end\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt_q <= 4'b0000;\n      last  <= 2'd3;\n    end else begin\n      gnt_q <= nxt_gnt;\n      last  <= nxt_last;\n    end\n  end\n\nendmodule\n"
+}

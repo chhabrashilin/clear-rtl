@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  j,\n    input  k,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        case ({j, k})\n            2'b00: Q <= Q;\n            2'b01: Q <= 1'b0;\n            2'b10: Q <= 1'b1;\n            2'b11: Q <= ~Q;\n        endcase\n    end\n\nendmodule\n```",
+ "secs": 16.016949892044067,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob056_ece241_2013_q7",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  j,\n    input  k,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        case ({j, k})\n            2'b00: Q <= Q;\n            2'b01: Q <= 1'b0;\n            2'b10: Q <= 1'b1;\n            2'b11: Q <= ~Q;\n        endcase\n    end\n\nendmodule\n"
+}

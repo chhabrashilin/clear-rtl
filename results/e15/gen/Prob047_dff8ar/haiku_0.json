@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  [7:0] d,\n    output reg [7:0] q\n);\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            q <= 8'b0;\n        else\n            q <= d;\n    end\n\nendmodule\n```",
+ "secs": 32.7530574798584,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob047_dff8ar",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  [7:0] d,\n    output reg [7:0] q\n);\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            q <= 8'b0;\n        else\n            q <= d;\n    end\n\nendmodule\n"
+}

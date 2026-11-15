@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  in,\n    output out\n);\n\n    localparam B = 1'b0;\n    localparam A = 1'b1;\n\n    reg state;\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= B;\n        else begin\n            case (state)\n                B: state <= in ? B : A;\n                A: state <= in ? A : B;\n                default: state <= B;\n            endcase\n        end\n    end\n\n    assign out = (state == B);\n\nendmodule\n```",
+ "secs": 10.92986011505127,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob107_fsm1s",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  in,\n    output out\n);\n\n    localparam B = 1'b0;\n    localparam A = 1'b1;\n\n    reg state;\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= B;\n        else begin\n            case (state)\n                B: state <= in ? B : A;\n                A: state <= in ? A : B;\n                default: state <= B;\n            endcase\n        end\n    end\n\n    assign out = (state == B);\n\nendmodule\n"
+}

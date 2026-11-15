@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] prio;\n\n  always @(*) begin\n    case (prio)\n      2'd0: begin\n        gnt[0] = req[0];\n        gnt[1] = req[1] & ~req[0];\n        gnt[2] = req[2] & ~req[1] & ~req[0];\n        gnt[3] = req[3] & ~req[2] & ~req[1] & ~req[0];\n      end\n      2'd1: begin\n        gnt[1] = req[1];\n        gnt[2] = req[2] & ~req[1];\n        gnt[3] = req[3] & ~req[2] & ~req[1];\n        gnt[0] = req[0] & ~req[3] & ~req[2] & ~req[1];\n      end\n      2'd2: begin\n        gnt[2] = req[2];\n        gnt[3] = req[3] & ~req[2];\n        gnt[0] = req[0] & ~req[3] & ~req[2];\n        gnt[1] = req[1] & ~req[0] & ~req[3] & ~req[2];\n      end\n      2'd3: begin\n        gnt[3] = req[3];\n        gnt[0] = req[0] & ~req[3];\n        gnt[1] = req[1] & ~req[0] & ~req[3];\n        gnt[2] = req[2] & ~req[1] & ~req[0] & ~req[3];\n      end\n      default: gnt = 4'b0000;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      prio <= 2'd0;\n    end else begin\n      case (1'b1)\n        gnt[0]: prio <= 2'd1;\n        gnt[1]: prio <= 2'd2;\n        gnt[2]: prio <= 2'd3;\n        gnt[3]: prio <= 2'd0;\n        default: prio <= prio;\n      endcase\n    end\n  end\n\nendmodule\n```",
+ "secs": 93.46931505203247,
+ "model_id": "gemini-3.6-flash",
+ "usage": {
+  "promptTokenCount": 217,
+  "candidatesTokenCount": 602,
+  "totalTokenCount": 3035,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 217
+   }
+  ],
+  "thoughtsTokenCount": 2216,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "arbiter",
+ "family": "gemini",
+ "model": "gemini-3.6-flash",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] prio;\n\n  always @(*) begin\n    case (prio)\n      2'd0: begin\n        gnt[0] = req[0];\n        gnt[1] = req[1] & ~req[0];\n        gnt[2] = req[2] & ~req[1] & ~req[0];\n        gnt[3] = req[3] & ~req[2] & ~req[1] & ~req[0];\n      end\n      2'd1: begin\n        gnt[1] = req[1];\n        gnt[2] = req[2] & ~req[1];\n        gnt[3] = req[3] & ~req[2] & ~req[1];\n        gnt[0] = req[0] & ~req[3] & ~req[2] & ~req[1];\n      end\n      2'd2: begin\n        gnt[2] = req[2];\n        gnt[3] = req[3] & ~req[2];\n        gnt[0] = req[0] & ~req[3] & ~req[2];\n        gnt[1] = req[1] & ~req[0] & ~req[3] & ~req[2];\n      end\n      2'd3: begin\n        gnt[3] = req[3];\n        gnt[0] = req[0] & ~req[3];\n        gnt[1] = req[1] & ~req[0] & ~req[3];\n        gnt[2] = req[2] & ~req[1] & ~req[0] & ~req[3];\n      end\n      default: gnt = 4'b0000;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      prio <= 2'd0;\n    end else begin\n      case (1'b1)\n        gnt[0]: prio <= 2'd1;\n        gnt[1]: prio <= 2'd2;\n        gnt[2]: prio <= 2'd3;\n        gnt[3]: prio <= 2'd0;\n        default: prio <= prio;\n      endcase\n    end\n  end\n\nendmodule\n"
+}

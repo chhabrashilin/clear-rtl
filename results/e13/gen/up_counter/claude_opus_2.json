@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n\n  reg [3:0] count_r;\n\n  always @(posedge clk) begin\n    if (rst)\n      count_r <= 4'd0;\n    else if (en)\n      count_r <= count_r + 4'd1;\n  end\n\n  assign count = count_r;\n\nendmodule\n```",
+ "secs": 9.889472246170044,
+ "cost_usd": 0.007783,
+ "model_id": "claude-opus-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1452,
+   "outputTokens": 22,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001562,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 131,
+   "cacheReadInputTokens": 554,
+   "cacheCreationInputTokens": 611,
+   "webSearchRequests": 0,
+   "costUSD": 0.0076268,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 611,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "up_counter",
+ "family": "claude",
+ "model": "opus",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A 4-bit up-counter. On each rising edge of clk: if rst is high, count becomes 0; otherwise, if en is high, count increases by 1, wrapping from 15 to 0; otherwise count keeps its value. count is the register value itself, with no combinational path from en to count.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n```\n\nPort notes: en is the count enable. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n\n  reg [3:0] count_r;\n\n  always @(posedge clk) begin\n    if (rst)\n      count_r <= 4'd0;\n    else if (en)\n      count_r <= count_r + 4'd1;\n  end\n\n  assign count = count_r;\n\nendmodule\n"
+}

@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input load,\n    input [511:0] data,\n    output reg [511:0] q\n);\n\n    // Neighbour vectors: left neighbour of cell i is q[i+1], right neighbour is q[i-1].\n    // Boundaries q[-1] and q[512] are zero.\n    wire [511:0] left  = {1'b0, q[511:1]};\n    wire [511:0] right = {q[510:0], 1'b0};\n\n    // Rule 110: next = (center | right) & ~(left & center & right)\n    wire [511:0] next_q = (q | right) & ~(left & q & right);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next_q;\n    end\n\nendmodule\n```",
+ "secs": 8.932748317718506,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob124_rule110",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input load,\n    input [511:0] data,\n    output reg [511:0] q\n);\n\n    // Neighbour vectors: left neighbour of cell i is q[i+1], right neighbour is q[i-1].\n    // Boundaries q[-1] and q[512] are zero.\n    wire [511:0] left  = {1'b0, q[511:1]};\n    wire [511:0] right = {q[510:0], 1'b0};\n\n    // Rule 110: next = (center | right) & ~(left & center & right)\n    wire [511:0] next_q = (q | right) & ~(left & q & right);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next_q;\n    end\n\nendmodule\n"
+}

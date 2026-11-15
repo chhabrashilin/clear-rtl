@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [3:0] sh;\n\n  always @(posedge clk) begin\n    if (rst)\n      sh <= 4'b0000;\n    else\n      sh <= {sh[2:0], din};\n  end\n\n  assign match = (sh == 4'b1011);\n\nendmodule\n```",
+ "secs": 13.897533893585205,
+ "cost_usd": 0.023531399999999997,
+ "model_id": "claude-opus-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1399,
+   "outputTokens": 23,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015140000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 723,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1114,
+   "webSearchRequests": 0,
+   "costUSD": 0.023379999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 596,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1114,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "seqdet",
+ "family": "claude",
+ "model": "opus",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [3:0] sh;\n\n  always @(posedge clk) begin\n    if (rst)\n      sh <= 4'b0000;\n    else\n      sh <= {sh[2:0], din};\n  end\n\n  assign match = (sh == 4'b1011);\n\nendmodule\n"
+}

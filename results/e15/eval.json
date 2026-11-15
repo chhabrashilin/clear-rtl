@@ -1,0 +1,2432 @@
+{
+ "Prob031_dff/haiku_0": {
+  "problem": "Prob031_dff",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob031_dff/haiku_1": {
+  "problem": "Prob031_dff",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob031_dff/sonnet_0": {
+  "problem": "Prob031_dff",
+  "model": "sonnet",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob034_dff8/haiku_0": {
+  "problem": "Prob034_dff8",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 41,
+  "hints": [
+   "Hint: Output 'q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob034_dff8/haiku_1": {
+  "problem": "Prob034_dff8",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 41,
+  "hints": [
+   "Hint: Output 'q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob034_dff8/sonnet_0": {
+  "problem": "Prob034_dff8",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 41,
+  "hints": [
+   "Hint: Output 'q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob035_count1to10/haiku_0": {
+  "problem": "Prob035_count1to10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob035_count1to10/haiku_1": {
+  "problem": "Prob035_count1to10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob035_count1to10/sonnet_0": {
+  "problem": "Prob035_count1to10",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob037_review2015_count1k/haiku_0": {
+  "problem": "Prob037_review2015_count1k",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 8027,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob037_review2015_count1k/haiku_1": {
+  "problem": "Prob037_review2015_count1k",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 8027,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob037_review2015_count1k/sonnet_0": {
+  "problem": "Prob037_review2015_count1k",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 8027,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob038_count15/haiku_0": {
+  "problem": "Prob038_count15",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 421,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob038_count15/haiku_1": {
+  "problem": "Prob038_count15",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 421,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob038_count15/sonnet_0": {
+  "problem": "Prob038_count15",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 421,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob040_count10/haiku_0": {
+  "problem": "Prob040_count10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob040_count10/haiku_1": {
+  "problem": "Prob040_count10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob040_count10/sonnet_0": {
+  "problem": "Prob040_count10",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 439,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob041_dff8r/haiku_0": {
+  "problem": "Prob041_dff8r",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 432,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob041_dff8r/haiku_1": {
+  "problem": "Prob041_dff8r",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 432,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob041_dff8r/sonnet_0": {
+  "problem": "Prob041_dff8r",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 432,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob045_edgedetect2/haiku_0": {
+  "problem": "Prob045_edgedetect2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'anyedge' has no mismatches."
+  ]
+ },
+ "Prob045_edgedetect2/haiku_1": {
+  "problem": "Prob045_edgedetect2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'anyedge' has no mismatches."
+  ]
+ },
+ "Prob045_edgedetect2/sonnet_0": {
+  "problem": "Prob045_edgedetect2",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'anyedge' has no mismatches."
+  ]
+ },
+ "Prob047_dff8ar/haiku_0": {
+  "problem": "Prob047_dff8ar",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob047_dff8ar/haiku_1": {
+  "problem": "Prob047_dff8ar",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob047_dff8ar/sonnet_0": {
+  "problem": "Prob047_dff8ar",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob048_m2014_q4c/haiku_0": {
+  "problem": "Prob048_m2014_q4c",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob048_m2014_q4c/haiku_1": {
+  "problem": "Prob048_m2014_q4c",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob048_m2014_q4c/sonnet_0": {
+  "problem": "Prob048_m2014_q4c",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob049_m2014_q4b/haiku_0": {
+  "problem": "Prob049_m2014_q4b",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob049_m2014_q4b/haiku_1": {
+  "problem": "Prob049_m2014_q4b",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob049_m2014_q4b/sonnet_0": {
+  "problem": "Prob049_m2014_q4b",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob053_m2014_q4d/haiku_0": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'out' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob053_m2014_q4d/haiku_1": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'out' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob053_m2014_q4d/sonnet_0": {
+  "problem": "Prob053_m2014_q4d",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 100,
+  "hints": [
+   "Hint: Output 'out' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob054_edgedetect/haiku_0": {
+  "problem": "Prob054_edgedetect",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 227,
+  "hints": [
+   "Hint: Output 'pedge' has no mismatches."
+  ]
+ },
+ "Prob054_edgedetect/haiku_1": {
+  "problem": "Prob054_edgedetect",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 227,
+  "hints": [
+   "Hint: Output 'pedge' has no mismatches."
+  ]
+ },
+ "Prob054_edgedetect/sonnet_0": {
+  "problem": "Prob054_edgedetect",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 227,
+  "hints": [
+   "Hint: Output 'pedge' has no mismatches."
+  ]
+ },
+ "Prob056_ece241_2013_q7/haiku_0": {
+  "problem": "Prob056_ece241_2013_q7",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 422,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob056_ece241_2013_q7/haiku_1": {
+  "problem": "Prob056_ece241_2013_q7",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 422,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob056_ece241_2013_q7/sonnet_0": {
+  "problem": "Prob056_ece241_2013_q7",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 422,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob058_alwaysblock2/haiku_0": {
+  "problem": "Prob058_alwaysblock2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 219,
+  "hints": [
+   "Hint: Output 'out_assign' has no mismatches.",
+   "Hint: Output 'out_always_comb' has no mismatches.",
+   "Hint: Output 'out_always_ff' has no mismatches."
+  ]
+ },
+ "Prob058_alwaysblock2/haiku_1": {
+  "problem": "Prob058_alwaysblock2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 219,
+  "hints": [
+   "Hint: Output 'out_assign' has no mismatches.",
+   "Hint: Output 'out_always_comb' has no mismatches.",
+   "Hint: Output 'out_always_ff' has no mismatches."
+  ]
+ },
+ "Prob058_alwaysblock2/sonnet_0": {
+  "problem": "Prob058_alwaysblock2",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 219,
+  "hints": [
+   "Hint: Output 'out_assign' has no mismatches.",
+   "Hint: Output 'out_always_comb' has no mismatches.",
+   "Hint: Output 'out_always_ff' has no mismatches."
+  ]
+ },
+ "Prob060_m2014_q4k/haiku_0": {
+  "problem": "Prob060_m2014_q4k",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 299,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob060_m2014_q4k/haiku_1": {
+  "problem": "Prob060_m2014_q4k",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 299,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob060_m2014_q4k/sonnet_0": {
+  "problem": "Prob060_m2014_q4k",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 299,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob061_2014_q4a/haiku_0": {
+  "problem": "Prob061_2014_q4a",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob061_2014_q4a/haiku_1": {
+  "problem": "Prob061_2014_q4a",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob061_2014_q4a/sonnet_0": {
+  "problem": "Prob061_2014_q4a",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'Q' has no mismatches."
+  ]
+ },
+ "Prob063_review2015_shiftcount/haiku_0": {
+  "problem": "Prob063_review2015_shiftcount",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2071,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob063_review2015_shiftcount/haiku_1": {
+  "problem": "Prob063_review2015_shiftcount",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2071,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob063_review2015_shiftcount/sonnet_0": {
+  "problem": "Prob063_review2015_shiftcount",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2071,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob066_edgecapture/haiku_0": {
+  "problem": "Prob066_edgecapture",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 266,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob066_edgecapture/haiku_1": {
+  "problem": "Prob066_edgecapture",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 91,
+  "samples": 266,
+  "hints": [
+   "Hint: Output 'out' has 91 mismatches. First mismatch occurred at time 140."
+  ]
+ },
+ "Prob066_edgecapture/sonnet_0": {
+  "problem": "Prob066_edgecapture",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 266,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob067_countslow/haiku_0": {
+  "problem": "Prob067_countslow",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 499,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob067_countslow/haiku_1": {
+  "problem": "Prob067_countslow",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 499,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob067_countslow/sonnet_0": {
+  "problem": "Prob067_countslow",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 499,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob068_countbcd/haiku_0": {
+  "problem": "Prob068_countbcd",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 39805,
+  "hints": [
+   "Hint: Output 'ena' has no mismatches.",
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob068_countbcd/haiku_1": {
+  "problem": "Prob068_countbcd",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 39805,
+  "hints": [
+   "Hint: Output 'ena' has no mismatches.",
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob068_countbcd/sonnet_0": {
+  "problem": "Prob068_countbcd",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 39805,
+  "hints": [
+   "Hint: Output 'ena' has no mismatches.",
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob073_dff16e/haiku_0": {
+  "problem": "Prob073_dff16e",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob073_dff16e/haiku_1": {
+  "problem": "Prob073_dff16e",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob073_dff16e/sonnet_0": {
+  "problem": "Prob073_dff16e",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob074_ece241_2014_q4/haiku_0": {
+  "problem": "Prob074_ece241_2014_q4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 118,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob074_ece241_2014_q4/haiku_1": {
+  "problem": "Prob074_ece241_2014_q4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 118,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob074_ece241_2014_q4/sonnet_0": {
+  "problem": "Prob074_ece241_2014_q4",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 118,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob075_counter_2bc/haiku_0": {
+  "problem": "Prob075_counter_2bc",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1051,
+  "hints": [
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob075_counter_2bc/haiku_1": {
+  "problem": "Prob075_counter_2bc",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1051,
+  "hints": [
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob075_counter_2bc/sonnet_0": {
+  "problem": "Prob075_counter_2bc",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1051,
+  "hints": [
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob078_dualedge/haiku_0": {
+  "problem": "Prob078_dualedge",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 224,
+  "hints": [
+   "Hint: Output 'q' has 93 mismatches. First mismatch occurred at time 10."
+  ]
+ },
+ "Prob078_dualedge/haiku_1": {
+  "problem": "Prob078_dualedge",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 224,
+  "hints": [
+   "Hint: Output 'q' has 93 mismatches. First mismatch occurred at time 10."
+  ]
+ },
+ "Prob078_dualedge/sonnet_0": {
+  "problem": "Prob078_dualedge",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 224,
+  "hints": [
+   "Hint: Output 'q' has 93 mismatches. First mismatch occurred at time 10."
+  ]
+ },
+ "Prob080_timer/haiku_0": {
+  "problem": "Prob080_timer",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7127,
+  "hints": [
+   "Hint: Output 'tc' has no mismatches."
+  ]
+ },
+ "Prob080_timer/haiku_1": {
+  "problem": "Prob080_timer",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7127,
+  "hints": [
+   "Hint: Output 'tc' has no mismatches."
+  ]
+ },
+ "Prob080_timer/sonnet_0": {
+  "problem": "Prob080_timer",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7127,
+  "hints": [
+   "Hint: Output 'tc' has no mismatches."
+  ]
+ },
+ "Prob082_lfsr32/haiku_0": {
+  "problem": "Prob082_lfsr32",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob082_lfsr32/haiku_1": {
+  "problem": "Prob082_lfsr32",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob082_lfsr32/sonnet_0": {
+  "problem": "Prob082_lfsr32",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob084_ece241_2013_q12/haiku_0": {
+  "problem": "Prob084_ece241_2013_q12",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 530,
+  "hints": [
+   "Hint: Output 'Z' has no mismatches."
+  ]
+ },
+ "Prob084_ece241_2013_q12/haiku_1": {
+  "problem": "Prob084_ece241_2013_q12",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 530,
+  "hints": [
+   "Hint: Output 'Z' has no mismatches."
+  ]
+ },
+ "Prob084_ece241_2013_q12/sonnet_0": {
+  "problem": "Prob084_ece241_2013_q12",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 530,
+  "hints": [
+   "Hint: Output 'Z' has no mismatches."
+  ]
+ },
+ "Prob085_shift4/haiku_0": {
+  "problem": "Prob085_shift4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 427,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob085_shift4/haiku_1": {
+  "problem": "Prob085_shift4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 427,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob085_shift4/sonnet_0": {
+  "problem": "Prob085_shift4",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 427,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob086_lfsr5/haiku_0": {
+  "problem": "Prob086_lfsr5",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob086_lfsr5/haiku_1": {
+  "problem": "Prob086_lfsr5",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob086_lfsr5/sonnet_0": {
+  "problem": "Prob086_lfsr5",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4443,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob088_ece241_2014_q5b/haiku_0": {
+  "problem": "Prob088_ece241_2014_q5b",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob088_ece241_2014_q5b/haiku_1": {
+  "problem": "Prob088_ece241_2014_q5b",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob088_ece241_2014_q5b/sonnet_0": {
+  "problem": "Prob088_ece241_2014_q5b",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob089_ece241_2014_q5a/haiku_0": {
+  "problem": "Prob089_ece241_2014_q5a",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob089_ece241_2014_q5a/haiku_1": {
+  "problem": "Prob089_ece241_2014_q5a",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob089_ece241_2014_q5a/sonnet_0": {
+  "problem": "Prob089_ece241_2014_q5a",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 436,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob095_review2015_fsmshift/haiku_0": {
+  "problem": "Prob095_review2015_fsmshift",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'shift_ena' has no mismatches."
+  ]
+ },
+ "Prob095_review2015_fsmshift/haiku_1": {
+  "problem": "Prob095_review2015_fsmshift",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'shift_ena' has no mismatches."
+  ]
+ },
+ "Prob095_review2015_fsmshift/sonnet_0": {
+  "problem": "Prob095_review2015_fsmshift",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'shift_ena' has no mismatches."
+  ]
+ },
+ "Prob096_review2015_fsmseq/haiku_0": {
+  "problem": "Prob096_review2015_fsmseq",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 643,
+  "hints": [
+   "Hint: Output 'start_shifting' has no mismatches."
+  ]
+ },
+ "Prob096_review2015_fsmseq/haiku_1": {
+  "problem": "Prob096_review2015_fsmseq",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 643,
+  "hints": [
+   "Hint: Output 'start_shifting' has no mismatches."
+  ]
+ },
+ "Prob096_review2015_fsmseq/sonnet_0": {
+  "problem": "Prob096_review2015_fsmseq",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 643,
+  "hints": [
+   "Hint: Output 'start_shifting' has no mismatches."
+  ]
+ },
+ "Prob098_circuit7/haiku_0": {
+  "problem": "Prob098_circuit7",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 123,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob098_circuit7/haiku_1": {
+  "problem": "Prob098_circuit7",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 58,
+  "samples": 123,
+  "hints": [
+   "Hint: Output 'q' has 58 mismatches. First mismatch occurred at time 20."
+  ]
+ },
+ "Prob098_circuit7/sonnet_0": {
+  "problem": "Prob098_circuit7",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 58,
+  "samples": 123,
+  "hints": [
+   "Hint: Output 'q' has 58 mismatches. First mismatch occurred at time 20."
+  ]
+ },
+ "Prob104_mt2015_muxdff/haiku_0": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 199,
+  "hints": [
+   "Hint: Output 'Q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob104_mt2015_muxdff/haiku_1": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 199,
+  "hints": [
+   "Hint: Output 'Q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob104_mt2015_muxdff/sonnet_0": {
+  "problem": "Prob104_mt2015_muxdff",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 1,
+  "samples": 199,
+  "hints": [
+   "Hint: Output 'Q' has 1 mismatches. First mismatch occurred at time 5."
+  ]
+ },
+ "Prob105_rotate100/haiku_0": {
+  "problem": "Prob105_rotate100",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4005,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob105_rotate100/haiku_1": {
+  "problem": "Prob105_rotate100",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4005,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob105_rotate100/sonnet_0": {
+  "problem": "Prob105_rotate100",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4005,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob107_fsm1s/haiku_0": {
+  "problem": "Prob107_fsm1s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob107_fsm1s/haiku_1": {
+  "problem": "Prob107_fsm1s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob107_fsm1s/sonnet_0": {
+  "problem": "Prob107_fsm1s",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob108_rule90/haiku_0": {
+  "problem": "Prob108_rule90",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob108_rule90/haiku_1": {
+  "problem": "Prob108_rule90",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob108_rule90/sonnet_0": {
+  "problem": "Prob108_rule90",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 7121,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob109_fsm1/haiku_0": {
+  "problem": "Prob109_fsm1",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob109_fsm1/haiku_1": {
+  "problem": "Prob109_fsm1",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob109_fsm1/sonnet_0": {
+  "problem": "Prob109_fsm1",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 228,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob110_fsm2/haiku_0": {
+  "problem": "Prob110_fsm2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob110_fsm2/haiku_1": {
+  "problem": "Prob110_fsm2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob110_fsm2/sonnet_0": {
+  "problem": "Prob110_fsm2",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob111_fsm2s/haiku_0": {
+  "problem": "Prob111_fsm2s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob111_fsm2s/haiku_1": {
+  "problem": "Prob111_fsm2s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob111_fsm2s/sonnet_0": {
+  "problem": "Prob111_fsm2s",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 241,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob115_shift18/haiku_0": {
+  "problem": "Prob115_shift18",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4041,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob115_shift18/haiku_1": {
+  "problem": "Prob115_shift18",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4041,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob115_shift18/sonnet_0": {
+  "problem": "Prob115_shift18",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 4041,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob117_circuit9/haiku_0": {
+  "problem": "Prob117_circuit9",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 244,
+  "samples": 245,
+  "hints": [
+   "Hint: Output 'q' has 244 mismatches. First mismatch occurred at time 10."
+  ]
+ },
+ "Prob117_circuit9/haiku_1": {
+  "problem": "Prob117_circuit9",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 245,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob117_circuit9/sonnet_0": {
+  "problem": "Prob117_circuit9",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 245,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob118_history_shift/haiku_0": {
+  "problem": "Prob118_history_shift",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2055,
+  "hints": [
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob118_history_shift/haiku_1": {
+  "problem": "Prob118_history_shift",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2055,
+  "hints": [
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob118_history_shift/sonnet_0": {
+  "problem": "Prob118_history_shift",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 2055,
+  "hints": [
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob119_fsm3/haiku_0": {
+  "problem": "Prob119_fsm3",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob119_fsm3/haiku_1": {
+  "problem": "Prob119_fsm3",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob119_fsm3/sonnet_0": {
+  "problem": "Prob119_fsm3",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob120_fsm3s/haiku_0": {
+  "problem": "Prob120_fsm3s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob120_fsm3s/haiku_1": {
+  "problem": "Prob120_fsm3s",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob120_fsm3s/sonnet_0": {
+  "problem": "Prob120_fsm3s",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 230,
+  "hints": [
+   "Hint: Output 'out' has no mismatches."
+  ]
+ },
+ "Prob121_2014_q3bfsm/haiku_0": {
+  "problem": "Prob121_2014_q3bfsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1006,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob121_2014_q3bfsm/haiku_1": {
+  "problem": "Prob121_2014_q3bfsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1006,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob121_2014_q3bfsm/sonnet_0": {
+  "problem": "Prob121_2014_q3bfsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1006,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob124_rule110/haiku_0": {
+  "problem": "Prob124_rule110",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 6283,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob124_rule110/haiku_1": {
+  "problem": "Prob124_rule110",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 6283,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob124_rule110/sonnet_0": {
+  "problem": "Prob124_rule110",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 6283,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob127_lemmings1/haiku_0": {
+  "problem": "Prob127_lemmings1",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 229,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches."
+  ]
+ },
+ "Prob127_lemmings1/haiku_1": {
+  "problem": "Prob127_lemmings1",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 229,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches."
+  ]
+ },
+ "Prob127_lemmings1/sonnet_0": {
+  "problem": "Prob127_lemmings1",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 83,
+  "samples": 229,
+  "hints": [
+   "Hint: Output 'walk_left' has 83 mismatches. First mismatch occurred at time 120.",
+   "Hint: Output 'walk_right' has 83 mismatches. First mismatch occurred at time 120."
+  ]
+ },
+ "Prob128_fsm_ps2/haiku_0": {
+  "problem": "Prob128_fsm_ps2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob128_fsm_ps2/haiku_1": {
+  "problem": "Prob128_fsm_ps2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob128_fsm_ps2/sonnet_0": {
+  "problem": "Prob128_fsm_ps2",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob129_ece241_2013_q8/haiku_0": {
+  "problem": "Prob129_ece241_2013_q8",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 440,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob129_ece241_2013_q8/haiku_1": {
+  "problem": "Prob129_ece241_2013_q8",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 440,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob129_ece241_2013_q8/sonnet_0": {
+  "problem": "Prob129_ece241_2013_q8",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 440,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob133_2014_q3fsm/haiku_0": {
+  "problem": "Prob133_2014_q3fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1414,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob133_2014_q3fsm/haiku_1": {
+  "problem": "Prob133_2014_q3fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1414,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob133_2014_q3fsm/sonnet_0": {
+  "problem": "Prob133_2014_q3fsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1414,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob136_m2014_q6/haiku_0": {
+  "problem": "Prob136_m2014_q6",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob136_m2014_q6/haiku_1": {
+  "problem": "Prob136_m2014_q6",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob136_m2014_q6/sonnet_0": {
+  "problem": "Prob136_m2014_q6",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob137_fsm_serial/haiku_0": {
+  "problem": "Prob137_fsm_serial",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob137_fsm_serial/haiku_1": {
+  "problem": "Prob137_fsm_serial",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 72,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'done' has 72 mismatches. First mismatch occurred at time 100."
+  ]
+ },
+ "Prob137_fsm_serial/sonnet_0": {
+  "problem": "Prob137_fsm_serial",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 72,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'done' has 72 mismatches. First mismatch occurred at time 100."
+  ]
+ },
+ "Prob138_2012_q2fsm/haiku_0": {
+  "problem": "Prob138_2012_q2fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob138_2012_q2fsm/haiku_1": {
+  "problem": "Prob138_2012_q2fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob138_2012_q2fsm/sonnet_0": {
+  "problem": "Prob138_2012_q2fsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 400,
+  "hints": [
+   "Hint: Output 'z' has no mismatches."
+  ]
+ },
+ "Prob139_2013_q2bfsm/haiku_0": {
+  "problem": "Prob139_2013_q2bfsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1002,
+  "hints": [
+   "Hint: Output 'f' has no mismatches.",
+   "Hint: Output 'g' has no mismatches."
+  ]
+ },
+ "Prob139_2013_q2bfsm/haiku_1": {
+  "problem": "Prob139_2013_q2bfsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1002,
+  "hints": [
+   "Hint: Output 'f' has no mismatches.",
+   "Hint: Output 'g' has no mismatches."
+  ]
+ },
+ "Prob139_2013_q2bfsm/sonnet_0": {
+  "problem": "Prob139_2013_q2bfsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 30,
+  "samples": 1002,
+  "hints": [
+   "Hint: Output 'f' has 4 mismatches. First mismatch occurred at time 20.",
+   "Hint: Output 'g' has 26 mismatches. First mismatch occurred at time 60."
+  ]
+ },
+ "Prob140_fsm_hdlc/haiku_0": {
+  "problem": "Prob140_fsm_hdlc",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 801,
+  "hints": [
+   "Hint: Output 'disc' has no mismatches.",
+   "Hint: Output 'flag' has no mismatches.",
+   "Hint: Output 'err' has no mismatches."
+  ]
+ },
+ "Prob140_fsm_hdlc/haiku_1": {
+  "problem": "Prob140_fsm_hdlc",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 801,
+  "hints": [
+   "Hint: Output 'disc' has no mismatches.",
+   "Hint: Output 'flag' has no mismatches.",
+   "Hint: Output 'err' has no mismatches."
+  ]
+ },
+ "Prob140_fsm_hdlc/sonnet_0": {
+  "problem": "Prob140_fsm_hdlc",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 801,
+  "hints": [
+   "Hint: Output 'disc' has no mismatches.",
+   "Hint: Output 'flag' has no mismatches.",
+   "Hint: Output 'err' has no mismatches."
+  ]
+ },
+ "Prob141_count_clock/haiku_0": {
+  "problem": "Prob141_count_clock",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'pm' has no mismatches.",
+   "Hint: Output 'hh' has no mismatches.",
+   "Hint: Output 'mm' has no mismatches.",
+   "Hint: Output 'ss' has no mismatches."
+  ]
+ },
+ "Prob141_count_clock/haiku_1": {
+  "problem": "Prob141_count_clock",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'pm' has no mismatches.",
+   "Hint: Output 'hh' has no mismatches.",
+   "Hint: Output 'mm' has no mismatches.",
+   "Hint: Output 'ss' has no mismatches."
+  ]
+ },
+ "Prob141_count_clock/sonnet_0": {
+  "problem": "Prob141_count_clock",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'pm' has no mismatches.",
+   "Hint: Output 'hh' has no mismatches.",
+   "Hint: Output 'mm' has no mismatches.",
+   "Hint: Output 'ss' has no mismatches."
+  ]
+ },
+ "Prob142_lemmings2/haiku_0": {
+  "problem": "Prob142_lemmings2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 441,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches."
+  ]
+ },
+ "Prob142_lemmings2/haiku_1": {
+  "problem": "Prob142_lemmings2",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 34,
+  "samples": 441,
+  "hints": [
+   "Hint: Output 'walk_left' has 20 mismatches. First mismatch occurred at time 110.",
+   "Hint: Output 'walk_right' has 14 mismatches. First mismatch occurred at time 160.",
+   "Hint: Output 'aaah' has no mismatches."
+  ]
+ },
+ "Prob142_lemmings2/sonnet_0": {
+  "problem": "Prob142_lemmings2",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 441,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches."
+  ]
+ },
+ "Prob144_conwaylife/haiku_0": {
+  "problem": "Prob144_conwaylife",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 5023,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob144_conwaylife/haiku_1": {
+  "problem": "Prob144_conwaylife",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 5023,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob144_conwaylife/sonnet_0": {
+  "problem": "Prob144_conwaylife",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 5023,
+  "hints": [
+   "Hint: Output 'q' has no mismatches."
+  ]
+ },
+ "Prob146_fsm_serialdata/haiku_0": {
+  "problem": "Prob146_fsm_serialdata",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 72,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'out_byte' has no mismatches.",
+   "Hint: Output 'done' has 72 mismatches. First mismatch occurred at time 100."
+  ]
+ },
+ "Prob146_fsm_serialdata/haiku_1": {
+  "problem": "Prob146_fsm_serialdata",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'out_byte' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob146_fsm_serialdata/sonnet_0": {
+  "problem": "Prob146_fsm_serialdata",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 72,
+  "samples": 905,
+  "hints": [
+   "Hint: Output 'out_byte' has no mismatches.",
+   "Hint: Output 'done' has 72 mismatches. First mismatch occurred at time 100."
+  ]
+ },
+ "Prob147_circuit10/haiku_0": {
+  "problem": "Prob147_circuit10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 8,
+  "samples": 232,
+  "hints": [
+   "Hint: Output 'q' has 8 mismatches. First mismatch occurred at time 60.",
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob147_circuit10/haiku_1": {
+  "problem": "Prob147_circuit10",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 8,
+  "samples": 232,
+  "hints": [
+   "Hint: Output 'q' has 8 mismatches. First mismatch occurred at time 60.",
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob147_circuit10/sonnet_0": {
+  "problem": "Prob147_circuit10",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 232,
+  "hints": [
+   "Hint: Output 'q' has no mismatches.",
+   "Hint: Output 'state' has no mismatches."
+  ]
+ },
+ "Prob148_2013_q2afsm/haiku_0": {
+  "problem": "Prob148_2013_q2afsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1054,
+  "hints": [
+   "Hint: Output 'g' has no mismatches."
+  ]
+ },
+ "Prob148_2013_q2afsm/haiku_1": {
+  "problem": "Prob148_2013_q2afsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1054,
+  "hints": [
+   "Hint: Output 'g' has no mismatches."
+  ]
+ },
+ "Prob148_2013_q2afsm/sonnet_0": {
+  "problem": "Prob148_2013_q2afsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1054,
+  "hints": [
+   "Hint: Output 'g' has no mismatches."
+  ]
+ },
+ "Prob149_ece241_2013_q4/haiku_0": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 1171,
+  "samples": 2040,
+  "hints": [
+   "Hint: Output 'fr2' has no mismatches.",
+   "Hint: Output 'fr1' has no mismatches.",
+   "Hint: Output 'fr0' has no mismatches.",
+   "Hint: Output 'dfr' has 1171 mismatches. First mismatch occurred at time 30."
+  ]
+ },
+ "Prob149_ece241_2013_q4/haiku_1": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 2039,
+  "samples": 2040,
+  "hints": [
+   "Hint: Output 'fr2' has 312 mismatches. First mismatch occurred at time 10.",
+   "Hint: Output 'fr1' has 288 mismatches. First mismatch occurred at time 120.",
+   "Hint: Output 'fr0' has 273 mismatches. First mismatch occurred at time 130.",
+   "Hint: Output 'dfr' has 1446 mismatches. First mismatch occurred at time 30."
+  ]
+ },
+ "Prob149_ece241_2013_q4/sonnet_0": {
+  "problem": "Prob149_ece241_2013_q4",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "fail",
+  "mismatches": 1171,
+  "samples": 2040,
+  "hints": [
+   "Hint: Output 'fr2' has no mismatches.",
+   "Hint: Output 'fr1' has no mismatches.",
+   "Hint: Output 'fr0' has no mismatches.",
+   "Hint: Output 'dfr' has 1171 mismatches. First mismatch occurred at time 30."
+  ]
+ },
+ "Prob151_review2015_fsm/haiku_0": {
+  "problem": "Prob151_review2015_fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 288,
+  "samples": 5069,
+  "hints": [
+   "Hint: Output 'shift_ena' has 128 mismatches. First mismatch occurred at time 90.",
+   "Hint: Output 'counting' has 224 mismatches. First mismatch occurred at time 130.",
+   "Hint: Output 'done' has 160 mismatches. First mismatch occurred at time 12060."
+  ]
+ },
+ "Prob151_review2015_fsm/haiku_1": {
+  "problem": "Prob151_review2015_fsm",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 5069,
+  "hints": [
+   "Hint: Output 'shift_ena' has no mismatches.",
+   "Hint: Output 'counting' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob151_review2015_fsm/sonnet_0": {
+  "problem": "Prob151_review2015_fsm",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 5069,
+  "hints": [
+   "Hint: Output 'shift_ena' has no mismatches.",
+   "Hint: Output 'counting' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob152_lemmings3/haiku_0": {
+  "problem": "Prob152_lemmings3",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches.",
+   "Hint: Output 'digging' has no mismatches."
+  ]
+ },
+ "Prob152_lemmings3/haiku_1": {
+  "problem": "Prob152_lemmings3",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches.",
+   "Hint: Output 'digging' has no mismatches."
+  ]
+ },
+ "Prob152_lemmings3/sonnet_0": {
+  "problem": "Prob152_lemmings3",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 443,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches.",
+   "Hint: Output 'digging' has no mismatches."
+  ]
+ },
+ "Prob153_gshare/haiku_0": {
+  "problem": "Prob153_gshare",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1083,
+  "hints": [
+   "Hint: Output 'predict_taken' has no mismatches.",
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob153_gshare/haiku_1": {
+  "problem": "Prob153_gshare",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1083,
+  "hints": [
+   "Hint: Output 'predict_taken' has no mismatches.",
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob153_gshare/sonnet_0": {
+  "problem": "Prob153_gshare",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1083,
+  "hints": [
+   "Hint: Output 'predict_taken' has no mismatches.",
+   "Hint: Output 'predict_history' has no mismatches."
+  ]
+ },
+ "Prob154_fsm_ps2data/haiku_0": {
+  "problem": "Prob154_fsm_ps2data",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1619,
+  "hints": [
+   "Hint: Output 'out_bytes' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob154_fsm_ps2data/haiku_1": {
+  "problem": "Prob154_fsm_ps2data",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1619,
+  "hints": [
+   "Hint: Output 'out_bytes' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob154_fsm_ps2data/sonnet_0": {
+  "problem": "Prob154_fsm_ps2data",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1619,
+  "hints": [
+   "Hint: Output 'out_bytes' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob155_lemmings4/haiku_0": {
+  "problem": "Prob155_lemmings4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 76,
+  "samples": 1003,
+  "hints": [
+   "Hint: Output 'walk_left' has 12 mismatches. First mismatch occurred at time 580.",
+   "Hint: Output 'walk_right' has 32 mismatches. First mismatch occurred at time 600.",
+   "Hint: Output 'aaah' has 10 mismatches. First mismatch occurred at time 690.",
+   "Hint: Output 'digging' has 22 mismatches. First mismatch occurred at time 620."
+  ]
+ },
+ "Prob155_lemmings4/haiku_1": {
+  "problem": "Prob155_lemmings4",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "fail",
+  "mismatches": 76,
+  "samples": 1003,
+  "hints": [
+   "Hint: Output 'walk_left' has 12 mismatches. First mismatch occurred at time 580.",
+   "Hint: Output 'walk_right' has 32 mismatches. First mismatch occurred at time 600.",
+   "Hint: Output 'aaah' has 10 mismatches. First mismatch occurred at time 690.",
+   "Hint: Output 'digging' has 22 mismatches. First mismatch occurred at time 620."
+  ]
+ },
+ "Prob155_lemmings4/sonnet_0": {
+  "problem": "Prob155_lemmings4",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 1003,
+  "hints": [
+   "Hint: Output 'walk_left' has no mismatches.",
+   "Hint: Output 'walk_right' has no mismatches.",
+   "Hint: Output 'aaah' has no mismatches.",
+   "Hint: Output 'digging' has no mismatches."
+  ]
+ },
+ "Prob156_review2015_fancytimer/haiku_0": {
+  "problem": "Prob156_review2015_fancytimer",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'count' has no mismatches.",
+   "Hint: Output 'counting' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob156_review2015_fancytimer/haiku_1": {
+  "problem": "Prob156_review2015_fancytimer",
+  "model": "haiku",
+  "model_id": "claude-haiku-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'count' has no mismatches.",
+   "Hint: Output 'counting' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ },
+ "Prob156_review2015_fancytimer/sonnet_0": {
+  "problem": "Prob156_review2015_fancytimer",
+  "model": "sonnet",
+  "model_id": "claude-sonnet-5-5",
+  "status": "pass",
+  "mismatches": 0,
+  "samples": 200000,
+  "hints": [
+   "Hint: Output 'count' has no mismatches.",
+   "Hint: Output 'counting' has no mismatches.",
+   "Hint: Output 'done' has no mismatches."
+  ]
+ }
+}

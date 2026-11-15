@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [1:0] state;\n\n  localparam S0 = 2'd0; // Initial state / Looking for '1'\n  localparam S1 = 2'd1; // Found '1'\n  localparam S2 = 2'd2; // Found '10'\n  localparam S3 = 2'd3; // Found '101'\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      case (state)\n        S0: begin\n          state <= din ? S1 : S0;\n        end\n        S1: begin\n          state <= din ? S1 : S2;\n        end\n        S2: begin\n          state <= din ? S3 : S0;\n        end\n        S3: begin\n          state <= din ? S1 : S2;\n        end\n        default: begin\n          state <= S0;\n        end\n      endcase\n    end\n  end\n\n  // Mealy output: match is asserted during the cycle the final '1' of the '1011' sequence arrives\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n```",
+ "secs": 88.78457283973694,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 319,
+  "totalTokenCount": 13945,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 13444,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [1:0] state;\n\n  localparam S0 = 2'd0; // Initial state / Looking for '1'\n  localparam S1 = 2'd1; // Found '1'\n  localparam S2 = 2'd2; // Found '10'\n  localparam S3 = 2'd3; // Found '101'\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      case (state)\n        S0: begin\n          state <= din ? S1 : S0;\n        end\n        S1: begin\n          state <= din ? S1 : S2;\n        end\n        S2: begin\n          state <= din ? S3 : S0;\n        end\n        S3: begin\n          state <= din ? S1 : S2;\n        end\n        default: begin\n          state <= S0;\n        end\n      endcase\n    end\n  end\n\n  // Mealy output: match is asserted during the cycle the final '1' of the '1011' sequence arrives\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n"
+}

@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  w,\n    input  R,\n    input  E,\n    input  L,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        if (L)\n            Q <= R;\n        else if (E)\n            Q <= w;\n        else\n            Q <= Q;\n    end\n\nendmodule\n```",
+ "secs": 15.334751605987549,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob061_2014_q4a",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  w,\n    input  R,\n    input  E,\n    input  L,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        if (L)\n            Q <= R;\n        else if (E)\n            Q <= w;\n        else\n            Q <= Q;\n    end\n\nendmodule\n"
+}

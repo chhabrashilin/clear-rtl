@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  x,\n    output z\n);\n\n    reg [2:0] y;\n    reg [2:0] y_next;\n\n    always @(*) begin\n        case (y)\n            3'b000: y_next = x ? 3'b001 : 3'b000;\n            3'b001: y_next = x ? 3'b100 : 3'b001;\n            3'b010: y_next = x ? 3'b001 : 3'b010;\n            3'b011: y_next = x ? 3'b010 : 3'b001;\n            3'b100: y_next = x ? 3'b100 : 3'b011;\n            default: y_next = 3'b000;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            y <= 3'b000;\n        else\n            y <= y_next;\n    end\n\n    assign z = (y == 3'b011) || (y == 3'b100);\n\nendmodule\n```",
+ "secs": 6.678652763366699,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob121_2014_q3bfsm",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  x,\n    output z\n);\n\n    reg [2:0] y;\n    reg [2:0] y_next;\n\n    always @(*) begin\n        case (y)\n            3'b000: y_next = x ? 3'b001 : 3'b000;\n            3'b001: y_next = x ? 3'b100 : 3'b001;\n            3'b010: y_next = x ? 3'b001 : 3'b010;\n            3'b011: y_next = x ? 3'b010 : 3'b001;\n            3'b100: y_next = x ? 3'b100 : 3'b011;\n            default: y_next = 3'b000;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            y <= 3'b000;\n        else\n            y <= y_next;\n    end\n\n    assign z = (y == 3'b011) || (y == 3'b100);\n\nendmodule\n"
+}

@@ -1,0 +1,56 @@
+{
+ "problems": 71,
+ "samples": 213,
+ "failures": 28,
+ "labels": {
+  "defensible": 19,
+  "error": 5,
+  "benchmark_defect": 4
+ },
+ "by_model": {
+  "haiku": {
+   "samples": 142,
+   "pass": 123,
+   "fail": 19,
+   "defensible": 13,
+   "error": 4,
+   "benchmark_defect": 2,
+   "pass_rate": 0.8661971830985915,
+   "pass_rate_if_not_errors": 0.971830985915493
+  },
+  "sonnet": {
+   "samples": 71,
+   "pass": 62,
+   "fail": 9,
+   "defensible": 6,
+   "error": 1,
+   "benchmark_defect": 2,
+   "pass_rate": 0.8732394366197183,
+   "pass_rate_if_not_errors": 0.9859154929577465
+  }
+ },
+ "categories": {
+  "defensible: initial value": 9,
+  "defensible: reset behavior": 1,
+  "defensible: waveform timing convention": 2,
+  "error": 5,
+  "defensible: output latency": 5,
+  "benchmark_defect: testbench race": 1,
+  "benchmark_defect: reference contradicts text": 3,
+  "defensible: counting boundary": 2
+ },
+ "failing_problems": 15,
+ "problems_by_worst_label": {
+  "defensible": 9,
+  "error": 4,
+  "benchmark_defect": 2
+ },
+ "label_vs_formal": {
+  "defensible / equivalent": 9,
+  "defensible / distinguished": 4,
+  "error / distinguished": 5,
+  "defensible / reference not analyzable by Yosys": 6,
+  "benchmark_defect / equivalent": 1,
+  "benchmark_defect / distinguished": 3
+ }
+}

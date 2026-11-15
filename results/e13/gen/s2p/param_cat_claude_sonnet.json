@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  // OPEN_1: bit order. 0 = first bit received ends up in dout[7] (MSB-first); 1 = first bit ends up in dout[0] (LSB-first)\n  parameter OPEN_1 = 0;\n  // OPEN_2: valid latency. 0 = valid is registered, asserted the cycle after the 8th bit is accepted; 1 = valid is combinational, asserted in the same cycle as the 8th din_valid bit (dout includes that bit)\n  parameter OPEN_2 = 0;\n  // OPEN_3: valid persistence. 0 = valid is a one-cycle pulse per byte; 1 = valid stays high until the next accepted bit (din_valid=1) or reset\n  parameter OPEN_3 = 0;\n  // OPEN_4: dout value while valid is low. 0 = dout shows the shift register contents (holds partial data); 1 = dout is forced to zero when valid is low\n  parameter OPEN_4 = 0;\n\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg       vld_r;\n\n  wire       done_now = din_valid && (cnt == 3'd7);\n  wire [7:0] nxt      = (OPEN_1 != 0) ? {din, sh[7:1]} : {sh[6:0], din};\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sh    <= 8'd0;\n      cnt   <= 3'd0;\n      vld_r <= 1'b0;\n    end else begin\n      if (din_valid) begin\n        sh  <= nxt;\n        cnt <= cnt + 3'd1;   // wraps 7 -> 0 after a full byte\n      end\n      if (OPEN_3 != 0) begin\n        if (done_now)       vld_r <= 1'b1;\n        else if (din_valid) vld_r <= 1'b0;\n      end else begin\n        vld_r <= done_now;\n      end\n    end\n  end\n\n  wire vld_int = (OPEN_2 != 0) ? (done_now | ((OPEN_3 != 0) & vld_r)) : vld_r;\n  wire [7:0] data = ((OPEN_2 != 0) && done_now) ? nxt : sh;\n\n  assign valid = vld_int;\n  assign dout  = (OPEN_4 != 0) ? (vld_int ? data : 8'd0) : data;\n\nendmodule\n```",
+ "secs": 18.990968704223633,
+ "cost_usd": 0.0258458,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1768,
+   "outputTokens": 22,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001878,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1971,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1486,
+   "webSearchRequests": 0,
+   "costUSD": 0.025658,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1109,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1486,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "s2p",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "pcat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nModule header:\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nHardware specifications most often leave these open: boundary conditions (N or N + 1); simultaneity (what a read and a write in the same cycle do at full or empty); priority between simultaneous events; latency (registered or combinational outputs, show-ahead reads); idle values (hold, zero or don't-care); reset (synchronous or asynchronous, reset values); persistence (sticky or pulsed flags, locked or re-arbitrated grants); capacity; and saturation or wrap-around. Consider each of them.\n\nThen write a single synthesizable Verilog-2005 module with the header above, extended with one extra parameter per open point, named OPEN_1, OPEN_2, and so on (at most 6, each with default 0). Each OPEN_i takes the value 0 or 1 and selects between two readings of that open point, and every combination of values must give a working design. Keep the module name, the ports and the existing parameters exactly; outputs may be declared as reg. Put a comment line above each OPEN_i saying what 0 and 1 mean. Respond with the module in a single ```verilog code block.",
+ "code": "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  // OPEN_1: bit order. 0 = first bit received ends up in dout[7] (MSB-first); 1 = first bit ends up in dout[0] (LSB-first)\n  parameter OPEN_1 = 0;\n  // OPEN_2: valid latency. 0 = valid is registered, asserted the cycle after the 8th bit is accepted; 1 = valid is combinational, asserted in the same cycle as the 8th din_valid bit (dout includes that bit)\n  parameter OPEN_2 = 0;\n  // OPEN_3: valid persistence. 0 = valid is a one-cycle pulse per byte; 1 = valid stays high until the next accepted bit (din_valid=1) or reset\n  parameter OPEN_3 = 0;\n  // OPEN_4: dout value while valid is low. 0 = dout shows the shift register contents (holds partial data); 1 = dout is forced to zero when valid is low\n  parameter OPEN_4 = 0;\n\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg       vld_r;\n\n  wire       done_now = din_valid && (cnt == 3'd7);\n  wire [7:0] nxt      = (OPEN_1 != 0) ? {din, sh[7:1]} : {sh[6:0], din};\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sh    <= 8'd0;\n      cnt   <= 3'd0;\n      vld_r <= 1'b0;\n    end else begin\n      if (din_valid) begin\n        sh  <= nxt;\n        cnt <= cnt + 3'd1;   // wraps 7 -> 0 after a full byte\n      end\n      if (OPEN_3 != 0) begin\n        if (done_now)       vld_r <= 1'b1;\n        else if (din_valid) vld_r <= 1'b0;\n      end else begin\n        vld_r <= done_now;\n      end\n    end\n  end\n\n  wire vld_int = (OPEN_2 != 0) ? (done_now | ((OPEN_3 != 0) & vld_r)) : vld_r;\n  wire [7:0] data = ((OPEN_2 != 0) && done_now) ? nxt : sh;\n\n  assign valid = vld_int;\n  assign dout  = (OPEN_4 != 0) ? (vld_int ? data : 8'd0) : data;\n\nendmodule\n"
+}

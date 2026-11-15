@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    output reg [31:0] q\n);\n\n    // Galois LFSR, shifts right. Taps at positions 32, 22, 2, 1\n    // correspond to bits 31, 21, 1, 0 (0-indexed).\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 32'h1;\n        end else begin\n            q <= (q >> 1) ^ (q[0] ? 32'h80200003 : 32'h0);\n        end\n    end\n\nendmodule\n```",
+ "secs": 26.81488609313965,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob082_lfsr32",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    output reg [31:0] q\n);\n\n    // Galois LFSR, shifts right. Taps at positions 32, 22, 2, 1\n    // correspond to bits 31, 21, 1, 0 (0-indexed).\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 32'h1;\n        end else begin\n            q <= (q >> 1) ^ (q[0] ? 32'h80200003 : 32'h0);\n        end\n    end\n\nendmodule\n"
+}

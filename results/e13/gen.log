@@ -1,0 +1,181 @@
+﻿probe: {'haiku': 'NONE', 'sonnet': 'NONE', 'opus': 'NONE'}
+fifo claude haiku 0: 1461 chars, 20 s
+fifo claude haiku 1: 1431 chars, 23 s
+fifo claude haiku 2: 1579 chars, 23 s
+fifo claude sonnet 0: 1420 chars, 18 s
+fifo claude sonnet 1: 1531 chars, 16 s
+fifo claude sonnet 2: 1537 chars, 17 s
+fifo claude opus 0: 1750 chars, 21 s
+fifo claude opus 1: 1792 chars, 27 s
+fifo claude opus 2: 1732 chars, 27 s
+fifo gemini gemini-3.5-flash-lite 0: 1927 chars, 4 s
+fifo gemini gemini-3.5-flash-lite 1: 1573 chars, 7 s
+fifo gemini gemini-3.5-flash-lite 2: 1755 chars, 17 s
+fifo gemini gemini-3-flash-preview 0: 1091 chars, 83 s
+fifo gemini gemini-3-flash-preview 1: 1918 chars, 80 s
+fifo gemini gemini-3-flash-preview 2: 1179 chars, 95 s
+fifo gemini gemini-3.6-flash 0: 1131 chars, 68 s
+fifo gemini gemini-3.6-flash 1: 1303 chars, 58 s
+fifo gemini gemini-3.6-flash 2: 1390 chars, 81 s
+watchdog claude haiku 0: 461 chars, 13 s
+watchdog claude haiku 1: 418 chars, 20 s
+watchdog claude haiku 2: 736 chars, 19 s
+watchdog claude sonnet 0: 528 chars, 12 s
+watchdog claude sonnet 1: 528 chars, 13 s
+watchdog claude sonnet 2: 518 chars, 18 s
+watchdog claude opus 0: 690 chars, 22 s
+watchdog claude opus 1: 635 chars, 18 s
+watchdog claude opus 2: 676 chars, 18 s
+watchdog gemini gemini-3.5-flash-lite 0: 704 chars, 1 s
+watchdog gemini gemini-3.5-flash-lite 1: 723 chars, 10 s
+watchdog gemini gemini-3.5-flash-lite 2: 767 chars, 14 s
+watchdog gemini gemini-3-flash-preview 0: 446 chars, 64 s
+watchdog gemini gemini-3-flash-preview 1: 742 chars, 73 s
+watchdog gemini gemini-3-flash-preview 2: 476 chars, 49 s
+watchdog gemini gemini-3.6-flash 0: 419 chars, 114 s
+watchdog gemini gemini-3.6-flash 1: 367 chars, 55 s
+watchdog gemini gemini-3.6-flash 2: 468 chars, 68 s
+arbiter claude haiku 0: 879 chars, 13 s
+arbiter claude haiku 1: 604 chars, 15 s
+arbiter claude haiku 2: 921 chars, 15 s
+arbiter claude sonnet 0: 1206 chars, 17 s
+arbiter claude sonnet 1: 1181 chars, 13 s
+arbiter claude sonnet 2: 643 chars, 12 s
+arbiter claude opus 0: 709 chars, 23 s
+arbiter claude opus 1: 761 chars, 25 s
+arbiter claude opus 2: 908 chars, 20 s
+arbiter gemini gemini-3.5-flash-lite 0: 2152 chars, 13 s
+arbiter gemini gemini-3.5-flash-lite 1: 2328 chars, 18 s
+arbiter gemini gemini-3.5-flash-lite 2: 2615 chars, 15 s
+arbiter gemini gemini-3-flash-preview 0: 1148 chars, 97 s
+arbiter gemini gemini-3-flash-preview 1: 934 chars, 71 s
+arbiter gemini gemini-3-flash-preview 2: 1147 chars, 103 s
+arbiter gemini gemini-3.6-flash 0: 1476 chars, 62 s
+arbiter gemini gemini-3.6-flash 1: 1241 chars, 93 s
+arbiter gemini gemini-3.6-flash 2: 1440 chars, 62 s
+seqdet claude haiku 0: 833 chars, 11 s
+seqdet claude haiku 1: 493 chars, 9 s
+seqdet claude haiku 2: 759 chars, 8 s
+seqdet claude sonnet 0: 692 chars, 10 s
+seqdet claude sonnet 1: 668 chars, 10 s
+seqdet claude sonnet 2: 794 chars, 16 s
+seqdet claude opus 0: 259 chars, 11 s
+seqdet claude opus 1: 775 chars, 12 s
+seqdet claude opus 2: 244 chars, 14 s
+seqdet gemini gemini-3.5-flash-lite 0: 911 chars, 2 s
+seqdet gemini gemini-3.5-flash-lite 1: 1256 chars, 10 s
+seqdet gemini gemini-3.5-flash-lite 2: 1360 chars, 15 s
+seqdet gemini gemini-3-flash-preview 0: 833 chars, 36 s
+seqdet gemini gemini-3-flash-preview 1: 976 chars, 33 s
+seqdet gemini gemini-3-flash-preview 2: 876 chars, 89 s
+seqdet gemini gemini-3.6-flash 0: 627 chars, 119 s
+seqdet gemini gemini-3.6-flash 1: 303 chars, 63 s
+seqdet gemini gemini-3.6-flash 2: 695 chars, 125 s
+s2p claude haiku 0: 559 chars, 11 s
+s2p claude haiku 1: 677 chars, 5 s
+s2p claude haiku 2: 711 chars, 10 s
+s2p claude sonnet 0: 697 chars, 7 s
+s2p claude sonnet 1: 537 chars, 10 s
+s2p claude sonnet 2: 661 chars, 9 s
+s2p claude opus 0: 559 chars, 9 s
+s2p claude opus 1: 575 chars, 12 s
+s2p claude opus 2: 627 chars, 11 s
+s2p gemini gemini-3.5-flash-lite 0: 814 chars, 1 s
+s2p gemini gemini-3.5-flash-lite 1: 576 chars, 10 s
+s2p gemini gemini-3.5-flash-lite 2: 627 chars, 15 s
+s2p gemini gemini-3-flash-preview 0: 567 chars, 51 s
+s2p gemini gemini-3-flash-preview 1: 666 chars, 53 s
+s2p gemini gemini-3-flash-preview 2: 560 chars, 79 s
+s2p gemini gemini-3.6-flash 0: 650 chars, 54 s
+FAILED s2p gemini gemini-3.6-flash 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+s2p gemini gemini-3.6-flash 2: 650 chars, 95 s
+edge_detect claude haiku 0: 319 chars, 9 s
+edge_detect claude haiku 1: 319 chars, 8 s
+edge_detect claude haiku 2: 319 chars, 8 s
+edge_detect claude sonnet 0: 233 chars, 6 s
+edge_detect claude sonnet 1: 233 chars, 5 s
+edge_detect claude sonnet 2: 233 chars, 6 s
+edge_detect claude opus 0: 233 chars, 10 s
+edge_detect claude opus 1: 233 chars, 12 s
+edge_detect claude opus 2: 233 chars, 15 s
+edge_detect gemini gemini-3.5-flash-lite 0: 293 chars, 1 s
+edge_detect gemini gemini-3.5-flash-lite 1: 281 chars, 8 s
+edge_detect gemini gemini-3.5-flash-lite 2: 293 chars, 14 s
+edge_detect gemini gemini-3-flash-preview 0: 268 chars, 73 s
+edge_detect gemini gemini-3-flash-preview 1: 257 chars, 63 s
+edge_detect gemini gemini-3-flash-preview 2: 269 chars, 40 s
+edge_detect gemini gemini-3.6-flash 0: 264 chars, 88 s
+edge_detect gemini gemini-3.6-flash 1: 264 chars, 40 s
+FAILED edge_detect gemini gemini-3.6-flash 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+counter claude haiku 0: 337 chars, 6 s
+counter claude haiku 1: 337 chars, 6 s
+counter claude haiku 2: 337 chars, 8 s
+counter claude sonnet 0: 316 chars, 5 s
+counter claude sonnet 1: 316 chars, 5 s
+counter claude sonnet 2: 316 chars, 5 s
+counter claude opus 0: 316 chars, 8 s
+counter claude opus 1: 316 chars, 8 s
+counter claude opus 2: 350 chars, 7 s
+counter gemini gemini-3.5-flash-lite 0: 306 chars, 1 s
+counter gemini gemini-3.5-flash-lite 1: 303 chars, 10 s
+counter gemini gemini-3.5-flash-lite 2: 306 chars, 16 s
+counter gemini gemini-3-flash-preview 0: 297 chars, 495 s
+FAILED counter gemini gemini-3-flash-preview 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3-flash-preview 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3.6-flash 0: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3.6-flash 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3.6-flash 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+up_counter claude haiku 0: 314 chars, 9 s
+up_counter claude haiku 1: 314 chars, 6 s
+up_counter claude haiku 2: 320 chars, 6 s
+up_counter claude sonnet 0: 214 chars, 5 s
+FAILED up_counter claude sonnet 1: True (not cached; rerun to retry)
+FAILED up_counter claude sonnet 2: True (not cached; rerun to retry)
+FAILED up_counter claude opus 0: True (not cached; rerun to retry)
+FAILED up_counter claude opus 1: True (not cached; rerun to retry)
+FAILED up_counter claude opus 2: True (not cached; rerun to retry)
+up_counter gemini gemini-3.5-flash-lite 0: 238 chars, 4 s
+up_counter gemini gemini-3.5-flash-lite 1: 238 chars, 14 s
+up_counter gemini gemini-3.5-flash-lite 2: 238 chars, 28 s
+FAILED up_counter gemini gemini-3-flash-preview 0: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3-flash-preview 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3-flash-preview 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3.6-flash 0: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3.6-flash 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3.6-flash 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg claude haiku 0: True (not cached; rerun to retry)
+FAILED load_reg claude haiku 1: True (not cached; rerun to retry)
+FAILED load_reg claude haiku 2: True (not cached; rerun to retry)
+FAILED load_reg claude sonnet 0: True (not cached; rerun to retry)
+FAILED load_reg claude sonnet 1: True (not cached; rerun to retry)
+FAILED load_reg claude sonnet 2: True (not cached; rerun to retry)
+FAILED load_reg claude opus 0: True (not cached; rerun to retry)
+FAILED load_reg claude opus 1: True (not cached; rerun to retry)
+FAILED load_reg claude opus 2: True (not cached; rerun to retry)
+load_reg gemini gemini-3.5-flash-lite 0: 234 chars, 1 s
+load_reg gemini gemini-3.5-flash-lite 1: 234 chars, 9 s
+load_reg gemini gemini-3.5-flash-lite 2: 234 chars, 16 s
+FAILED load_reg gemini gemini-3-flash-preview 0: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg gemini gemini-3-flash-preview 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg gemini gemini-3-flash-preview 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg gemini gemini-3.6-flash 0: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg gemini gemini-3.6-flash 1: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg gemini gemini-3.6-flash 2: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+cached claude_haiku_0.json
+cached claude_haiku_1.json
+cached claude_haiku_2.json
+cached claude_sonnet_0.json
+cached claude_sonnet_1.json
+cached claude_sonnet_2.json
+cached claude_opus_0.json
+cached claude_opus_1.json
+cached claude_opus_2.json
+cached gemini_gemini-3.5-flash-lite_0.json
+cached gemini_gemini-3.5-flash-lite_1.json
+cached gemini_gemini-3.5-flash-lite_2.json
+cached gemini_gemini-3-flash-preview_0.json
+cached gemini_gemini-3-flash-preview_1.json
+cached gemini_gemini-3-flash-preview_2.json
+cached gemini_gemini-3.6-flash_0.json
+cached gemini_gemini-3.6-flash_1.json
+cached gemini_gemini-3.6-flash_2.json

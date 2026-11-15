@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  [31:0] in,\n    output reg [31:0] out\n);\n\n    reg [31:0] prev;\n\n    always @(posedge clk) begin\n        prev <= in;\n        if (reset)\n            out <= 32'b0;\n        else\n            out <= out | (prev & ~in);\n    end\n\nendmodule\n```",
+ "secs": 13.608338356018066,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob066_edgecapture",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  [31:0] in,\n    output reg [31:0] out\n);\n\n    reg [31:0] prev;\n\n    always @(posedge clk) begin\n        prev <= in;\n        if (reset)\n            out <= 32'b0;\n        else\n            out <= out | (prev & ~in);\n    end\n\nendmodule\n"
+}

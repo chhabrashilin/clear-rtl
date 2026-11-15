@@ -1,0 +1,109 @@
+{
+ "fifo4/raw": {
+  "axes": {
+   "FULL_RW": [
+    "distinguished",
+    "distinguished"
+   ],
+   "EMPTY_BYPASS": [
+    "distinguished",
+    "distinguished"
+   ],
+   "IDLE_ZERO": [
+    "distinguished",
+    "distinguished"
+   ]
+  },
+  "relevant": [
+   "FULL_RW",
+   "EMPTY_BYPASS",
+   "IDLE_ZERO"
+  ],
+  "context_dependent": [],
+  "predicted_classes": 8,
+  "pairwise_classes": 8,
+  "checks_factored": 6,
+  "checks_pairwise": 36,
+  "secs": 2.172584158999996
+ },
+ "fifo4/valid": {
+  "axes": {
+   "FULL_RW": [
+    "distinguished",
+    "distinguished"
+   ],
+   "EMPTY_BYPASS": [
+    "distinguished",
+    "distinguished"
+   ],
+   "IDLE_ZERO": [
+    "equivalent",
+    "equivalent"
+   ]
+  },
+  "relevant": [
+   "FULL_RW",
+   "EMPTY_BYPASS"
+  ],
+  "context_dependent": [],
+  "predicted_classes": 4,
+  "pairwise_classes": 4,
+  "checks_factored": 6,
+  "checks_pairwise": 36,
+  "secs": 2.6589678089999964
+ },
+ "wdt8/raw": {
+  "axes": {
+   "OFF_BY_ONE": [
+    "distinguished",
+    "distinguished"
+   ],
+   "PULSE": [
+    "distinguished",
+    "distinguished"
+   ]
+  },
+  "relevant": [
+   "OFF_BY_ONE",
+   "PULSE"
+  ],
+  "context_dependent": [],
+  "predicted_classes": 4,
+  "pairwise_classes": 4,
+  "checks_factored": 4,
+  "checks_pairwise": 6,
+  "secs": 1.1874832459999993
+ },
+ "arb4/raw": {
+  "axes": {
+   "HOLD": [
+    "distinguished",
+    "distinguished"
+   ],
+   "ROTATE_BY_ONE": [
+    "distinguished",
+    "distinguished"
+   ],
+   "REGISTERED": [
+    "distinguished",
+    "distinguished"
+   ],
+   "INIT_LAST": [
+    "distinguished",
+    "distinguished"
+   ]
+  },
+  "relevant": [
+   "HOLD",
+   "ROTATE_BY_ONE",
+   "REGISTERED",
+   "INIT_LAST"
+  ],
+  "context_dependent": [],
+  "predicted_classes": 16,
+  "pairwise_classes": 16,
+  "checks_factored": 8,
+  "checks_pairwise": 120,
+  "secs": 3.704951616999999
+ }
+}

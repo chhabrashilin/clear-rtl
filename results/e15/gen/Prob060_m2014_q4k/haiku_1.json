@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  resetn,\n    input  in,\n    output out\n);\n\n    reg [3:0] q;\n\n    always @(posedge clk) begin\n        if (!resetn)\n            q <= 4'b0000;\n        else\n            q <= {q[2:0], in};\n    end\n\n    assign out = q[3];\n\nendmodule\n```",
+ "secs": 13.880161046981812,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob060_m2014_q4k",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  resetn,\n    input  in,\n    output out\n);\n\n    reg [3:0] q;\n\n    always @(posedge clk) begin\n        if (!resetn)\n            q <= 4'b0000;\n        else\n            q <= {q[2:0], in};\n    end\n\n    assign out = q[3];\n\nendmodule\n"
+}

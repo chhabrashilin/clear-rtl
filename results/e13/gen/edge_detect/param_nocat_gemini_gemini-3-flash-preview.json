@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule edge_detect #(\n  // OPEN_1 = 0: Assume sig was 0 during reset; if sig is 1 on the first cycle after reset, pulse rise.\n  // OPEN_1 = 1: Sample sig during reset; if sig is 1 during reset and stays 1, do not pulse rise.\n  parameter OPEN_1 = 0,\n  // OPEN_2 = 0: The rise pulse is combinational logic (asserts in the same cycle that sig is detected as 1).\n  // OPEN_2 = 1: The rise pulse is registered logic (asserts one cycle after detection).\n  parameter OPEN_2 = 0\n) (\n  input clk,\n  input rst,\n  input sig,\n  output reg rise\n);\n\n  reg sig_d;\n  reg rise_q;\n  wire rise_comb;\n\n  // The core detection logic looks for a 1 on sig when the previous state (sig_d) was 0.\n  // We gate with ~rst to ensure the output is suppressed while reset is active.\n  assign rise_comb = sig & ~sig_d & ~rst;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // When OPEN_1 is 1, we track the current state of sig during reset to\n      // treat it as the \"previous\" value once reset is released.\n      // When OPEN_1 is 0, we force the previous state to 0.\n      sig_d <= (OPEN_1 == 0) ? 1'b0 : sig;\n      rise_q <= 1'b0;\n    end else begin\n      sig_d <= sig;\n      rise_q <= rise_comb;\n    end\n  end\n\n  // Selection between combinational or registered output based on OPEN_2.\n  always @(*) begin\n    if (OPEN_2 == 0) begin\n      rise = rise_comb;\n    end else begin\n      rise = rise_q;\n    end\n  end\n\nendmodule\n```",
+ "secs": 741.5685520172119,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 287,
+  "candidatesTokenCount": 465,
+  "totalTokenCount": 11171,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 287
+   }
+  ],
+  "thoughtsTokenCount": 10419,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "edge_detect",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": "pnocat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: Generate a one-cycle pulse on rise whenever the input sig goes from 0 to 1.\n\nModule header:\n\n```verilog\nmodule edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output rise\n);\n```\n\nPort notes: sig is synchronous to clk. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nThen write a single synthesizable Verilog-2005 module with the header above, extended with one extra parameter per open point, named OPEN_1, OPEN_2, and so on (at most 6, each with default 0). Each OPEN_i takes the value 0 or 1 and selects between two readings of that open point, and every combination of values must give a working design. Keep the module name, the ports and the existing parameters exactly; outputs may be declared as reg. Put a comment line above each OPEN_i saying what 0 and 1 mean. Respond with the module in a single ```verilog code block.",
+ "code": "module edge_detect #(\n  // OPEN_1 = 0: Assume sig was 0 during reset; if sig is 1 on the first cycle after reset, pulse rise.\n  // OPEN_1 = 1: Sample sig during reset; if sig is 1 during reset and stays 1, do not pulse rise.\n  parameter OPEN_1 = 0,\n  // OPEN_2 = 0: The rise pulse is combinational logic (asserts in the same cycle that sig is detected as 1).\n  // OPEN_2 = 1: The rise pulse is registered logic (asserts one cycle after detection).\n  parameter OPEN_2 = 0\n) (\n  input clk,\n  input rst,\n  input sig,\n  output reg rise\n);\n\n  reg sig_d;\n  reg rise_q;\n  wire rise_comb;\n\n  // The core detection logic looks for a 1 on sig when the previous state (sig_d) was 0.\n  // We gate with ~rst to ensure the output is suppressed while reset is active.\n  assign rise_comb = sig & ~sig_d & ~rst;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // When OPEN_1 is 1, we track the current state of sig during reset to\n      // treat it as the \"previous\" value once reset is released.\n      // When OPEN_1 is 0, we force the previous state to 0.\n      sig_d <= (OPEN_1 == 0) ? 1'b0 : sig;\n      rise_q <= 1'b0;\n    end else begin\n      sig_d <= sig;\n      rise_q <= rise_comb;\n    end\n  end\n\n  // Selection between combinational or registered output based on OPEN_2.\n  always @(*) begin\n    if (OPEN_2 == 0) begin\n      rise = rise_comb;\n    end else begin\n      rise = rise_q;\n    end\n  end\n\nendmodule\n"
+}

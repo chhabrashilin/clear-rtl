@@ -1,0 +1,325 @@
+{
+ "templates": 39,
+ "discovery": {
+  "kept": [
+   "A.count == B.wp-B.rp",
+   "A.wp_lo == B.wp_lo",
+   "A.rp_lo == B.rp_lo",
+   "A.mem == B.mem",
+   "out rd_data",
+   "out rd_valid",
+   "out full",
+   "out empty"
+  ],
+  "mask": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "dropped": [
+   [
+    "A.count == A.rp",
+    "step"
+   ],
+   [
+    "A.count == B.count",
+    "step"
+   ],
+   [
+    "A.count == B.rp",
+    "step"
+   ],
+   [
+    "A.wp == A.rp",
+    "step"
+   ],
+   [
+    "A.wp == B.count",
+    "step"
+   ],
+   [
+    "A.wp == B.rp",
+    "step"
+   ],
+   [
+    "A.rp == A.wp-A.rp",
+    "step"
+   ],
+   [
+    "A.rp == B.wp",
+    "step"
+   ],
+   [
+    "A.rp == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.wp-A.rp == B.count",
+    "step"
+   ],
+   [
+    "A.wp-A.rp == B.rp",
+    "step"
+   ],
+   [
+    "B.count == B.wp",
+    "step"
+   ],
+   [
+    "B.count == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "B.wp == B.rp",
+    "step"
+   ],
+   [
+    "B.rp == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.wp_lo == A.rp_lo",
+    "step"
+   ],
+   [
+    "A.wp_lo == B.rp_lo",
+    "step"
+   ],
+   [
+    "A.rp_lo == B.wp_lo",
+    "step"
+   ],
+   [
+    "B.wp_lo == B.rp_lo",
+    "step"
+   ],
+   [
+    "A.count == A.wp",
+    "step"
+   ],
+   [
+    "A.count == A.wp-A.rp",
+    "step"
+   ],
+   [
+    "A.wp == B.wp",
+    "step"
+   ],
+   [
+    "A.wp == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.wp-A.rp == B.wp",
+    "step"
+   ],
+   [
+    "A.wp-A.rp == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.count == B.wp",
+    "step"
+   ],
+   [
+    "A.wp == A.wp-A.rp",
+    "step"
+   ],
+   [
+    "A.rp == B.count",
+    "step"
+   ],
+   [
+    "B.count == B.rp",
+    "step"
+   ],
+   [
+    "B.wp == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.rp == B.rp",
+    "step"
+   ]
+  ],
+  "iterations": 6,
+  "secs": 0.6885881289999958,
+  "proves_equivalence": true
+ },
+ "negative_control_full_rw": {
+  "proves_equivalence": false,
+  "kept": [],
+  "secs": 0.8801803910000032
+ },
+ "invariant": [
+  "A.count == B.wp-B.rp",
+  "A.wp_lo == B.wp_lo",
+  "A.rp_lo == B.rp_lo",
+  "A.mem == B.mem"
+ ],
+ "rows": [
+  {
+   "depth": 4,
+   "pdr": "proved",
+   "pdr_total_s": 0.35211745800000216,
+   "export_s": 0.18496790399999696,
+   "pdr_s": 0.16613763899999867,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 0.23910090599999734,
+    "dropped": []
+   },
+   "control_full_rw": "refuted",
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 8,
+   "pdr": "proved",
+   "pdr_total_s": 1.196255598999997,
+   "export_s": 0.20918219100001068,
+   "pdr_s": 0.9856838670000059,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 0.3536784509999933,
+    "dropped": []
+   },
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 16,
+   "pdr": "proved",
+   "pdr_total_s": 3.150756224999995,
+   "export_s": 0.21424674400000754,
+   "pdr_s": 2.935327095000005,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 0.27186858299999983,
+    "dropped": []
+   },
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 32,
+   "pdr": "proved",
+   "pdr_total_s": 6.107339929999995,
+   "export_s": 0.3477236450000021,
+   "pdr_s": 5.758409749999998,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 0.45892614599999604,
+    "dropped": []
+   },
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 64,
+   "pdr": "proved",
+   "pdr_total_s": 35.79910138300001,
+   "export_s": 0.7395126269999963,
+   "pdr_s": 35.05681151900001,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 0.7838773869999898,
+    "dropped": []
+   },
+   "control_full_rw": "refuted",
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 128,
+   "pdr": "proved",
+   "pdr_total_s": 278.17427885000006,
+   "export_s": 1.8461801130000026,
+   "pdr_s": 276.32375259900004,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 2.046465229999967,
+    "dropped": []
+   },
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 256,
+   "pdr": "unknown",
+   "pdr_total_s": 909.2394962180001,
+   "export_s": 3.822389880000003,
+   "pdr_s": 905.3946589049999,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 36.307882715000005,
+    "dropped": []
+   },
+   "xchk_divergences": 0
+  },
+  {
+   "depth": 512,
+   "pdr": "unknown",
+   "pdr_total_s": 941.3343929890002,
+   "export_s": 37.81627931999992,
+   "pdr_s": 903.4762289530001,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 99.05568565400017,
+    "dropped": []
+   }
+  },
+  {
+   "depth": 1024,
+   "pdr": "unknown",
+   "pdr_total_s": 1109.1659279310002,
+   "export_s": 187.28688584599968,
+   "pdr_s": 921.8116933719998,
+   "sat": {
+    "proves": true,
+    "iterations": 2,
+    "secs": 755.8409585980003,
+    "dropped": []
+   },
+   "control_full_rw": "unknown"
+  }
+ ]
+}

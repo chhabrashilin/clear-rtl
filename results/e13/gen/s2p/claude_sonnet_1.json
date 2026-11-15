@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] shreg;\n  reg [2:0] cnt;\n  reg       vld;\n\n  assign dout  = shreg;\n  assign valid = vld;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shreg <= 8'b0;\n      cnt   <= 3'd0;\n      vld   <= 1'b0;\n    end else begin\n      vld <= 1'b0;\n      if (din_valid) begin\n        shreg <= {shreg[6:0], din};\n        cnt   <= cnt + 3'd1;\n        if (cnt == 3'd7)\n          vld <= 1'b1;\n      end\n    end\n  end\n\nendmodule\n```",
+ "secs": 9.801621437072754,
+ "cost_usd": 0.0078754,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1443,
+   "outputTokens": 25,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015680000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 520,
+   "cacheReadInputTokens": 546,
+   "cacheCreationInputTokens": 615,
+   "webSearchRequests": 0,
+   "costUSD": 0.007718599999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 240,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 615,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "s2p",
+ "family": "claude",
+ "model": "sonnet",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n\n  reg [7:0] shreg;\n  reg [2:0] cnt;\n  reg       vld;\n\n  assign dout  = shreg;\n  assign valid = vld;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      shreg <= 8'b0;\n      cnt   <= 3'd0;\n      vld   <= 1'b0;\n    end else begin\n      vld <= 1'b0;\n      if (din_valid) begin\n        shreg <= {shreg[6:0], din};\n        cnt   <= cnt + 3'd1;\n        if (cnt == 3'd7)\n          vld <= 1'b1;\n      end\n    end\n  end\n\nendmodule\n"
+}

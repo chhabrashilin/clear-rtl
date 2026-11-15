@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  in,\n    output reg out\n);\n\n    always @(posedge clk) begin\n        out <= in ^ out;\n    end\n\nendmodule\n```",
+ "secs": 18.57735776901245,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob053_m2014_q4d",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  in,\n    output reg out\n);\n\n    always @(posedge clk) begin\n        out <= in ^ out;\n    end\n\nendmodule\n"
+}

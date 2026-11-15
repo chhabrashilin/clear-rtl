@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    output reg [4:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 5'b00001;\n        else\n            q <= {q[0], q[4], q[3] ^ q[0], q[2], q[1]};\n    end\n\nendmodule\n```",
+ "secs": 14.087084770202637,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob086_lfsr5",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    output reg [4:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset)\n            q <= 5'b00001;\n        else\n            q <= {q[0], q[4], q[3] ^ q[0], q[2], q[1]};\n    end\n\nendmodule\n"
+}

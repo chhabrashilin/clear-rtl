@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  train_valid,\n    input  train_taken,\n    output [1:0] state\n);\n\n    reg [1:0] cnt;\n\n    assign state = cnt;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            cnt <= 2'b01;\n        else if (train_valid) begin\n            if (train_taken) begin\n                if (cnt != 2'b11)\n                    cnt <= cnt + 2'b01;\n            end\n            else begin\n                if (cnt != 2'b00)\n                    cnt <= cnt - 2'b01;\n            end\n        end\n    end\n\nendmodule\n```",
+ "secs": 13.975122213363647,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob075_counter_2bc",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  train_valid,\n    input  train_taken,\n    output [1:0] state\n);\n\n    reg [1:0] cnt;\n\n    assign state = cnt;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            cnt <= 2'b01;\n        else if (train_valid) begin\n            if (train_taken) begin\n                if (cnt != 2'b11)\n                    cnt <= cnt + 2'b01;\n            end\n            else begin\n                if (cnt != 2'b00)\n                    cnt <= cnt - 2'b01;\n            end\n        end\n    end\n\nendmodule\n"
+}

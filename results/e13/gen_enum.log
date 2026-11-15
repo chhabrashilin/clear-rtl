@@ -1,0 +1,40 @@
+﻿fifo enum nocat claude sonnet: 11 readings, 61 s
+fifo enum cat claude sonnet: 11 readings, 66 s
+FAILED fifo gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED fifo gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+watchdog enum nocat claude sonnet: 8 readings, 45 s
+watchdog enum cat claude sonnet: 10 readings, 49 s
+FAILED watchdog gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED watchdog gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+arbiter enum nocat claude sonnet: 8 readings, 34 s
+arbiter enum cat claude sonnet: 6 readings, 28 s
+FAILED arbiter gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED arbiter gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED seqdet claude sonnet nocat: True (not cached; rerun to retry)
+FAILED seqdet claude sonnet cat: True (not cached; rerun to retry)
+FAILED seqdet gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED seqdet gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED s2p claude sonnet nocat: True (not cached; rerun to retry)
+FAILED s2p claude sonnet cat: True (not cached; rerun to retry)
+FAILED s2p gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED s2p gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED edge_detect claude sonnet nocat: True (not cached; rerun to retry)
+FAILED edge_detect claude sonnet cat: True (not cached; rerun to retry)
+FAILED edge_detect gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED edge_detect gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter claude sonnet nocat: True (not cached; rerun to retry)
+FAILED counter claude sonnet cat: True (not cached; rerun to retry)
+FAILED counter gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter claude sonnet nocat: True (not cached; rerun to retry)
+FAILED up_counter claude sonnet cat: True (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED load_reg claude sonnet nocat: True (not cached; rerun to retry)
+FAILED load_reg claude sonnet cat: True (not cached; rerun to retry)
+load_reg enum nocat gemini gemini-3.6-flash: 4 readings, 50 s
+FAILED load_reg gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED majority claude sonnet nocat: True (not cached; rerun to retry)
+FAILED majority claude sonnet cat: True (not cached; rerun to retry)
+FAILED majority gemini gemini-3.6-flash nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED majority gemini gemini-3.6-flash cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)

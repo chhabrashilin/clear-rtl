@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S0 = 3'd0; // no matching prefix\n  localparam S1 = 3'd1; // \"1\"\n  localparam S2 = 3'd2; // \"10\"\n  localparam S3 = 3'd3; // \"101\"\n  localparam S4 = 3'd4; // \"1011\" detected\n\n  reg [2:0] state;\n  reg [2:0] next_state;\n  reg       match_r;\n\n  always @(*) begin\n    case (state)\n      S0: next_state = din ? S1 : S0;\n      S1: next_state = din ? S1 : S2;\n      S2: next_state = din ? S3 : S0;\n      S3: next_state = din ? S4 : S2;\n      S4: next_state = din ? S1 : S2;\n      default: next_state = S0;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state   <= S0;\n      match_r <= 1'b0;\n    end else begin\n      state   <= next_state;\n      match_r <= (next_state == S4);\n    end\n  end\n\n  assign match = match_r;\n\nendmodule\n```",
+ "secs": 10.804654359817505,
+ "cost_usd": 0.0011349,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1401,
+   "outputTokens": 1536,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1134,
+   "webSearchRequests": 0,
+   "costUSD": 0.0011349,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1116,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1134,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "seqdet",
+ "family": "claude",
+ "model": "haiku",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S0 = 3'd0; // no matching prefix\n  localparam S1 = 3'd1; // \"1\"\n  localparam S2 = 3'd2; // \"10\"\n  localparam S3 = 3'd3; // \"101\"\n  localparam S4 = 3'd4; // \"1011\" detected\n\n  reg [2:0] state;\n  reg [2:0] next_state;\n  reg       match_r;\n\n  always @(*) begin\n    case (state)\n      S0: next_state = din ? S1 : S0;\n      S1: next_state = din ? S1 : S2;\n      S2: next_state = din ? S3 : S0;\n      S3: next_state = din ? S4 : S2;\n      S4: next_state = din ? S1 : S2;\n      default: next_state = S0;\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state   <= S0;\n      match_r <= 1'b0;\n    end else begin\n      state   <= next_state;\n      match_r <= (next_state == S4);\n    end\n  end\n\n  assign match = match_r;\n\nendmodule\n"
+}

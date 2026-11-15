@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    output shift_ena\n);\n\n    // State counter: counts cycles while shift_ena is asserted.\n    // Values 0..3 keep shift_ena high; value 4 holds it low until reset.\n    reg [2:0] state;\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= 3'd0;\n        else if (state != 3'd4)\n            state <= state + 3'd1;\n    end\n\n    assign shift_ena = (state < 3'd4);\n\nendmodule\n```",
+ "secs": 12.22235631942749,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob095_review2015_fsmshift",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    output shift_ena\n);\n\n    // State counter: counts cycles while shift_ena is asserted.\n    // Values 0..3 keep shift_ena high; value 4 holds it low until reset.\n    reg [2:0] state;\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= 3'd0;\n        else if (state != 3'd4)\n            state <= state + 3'd1;\n    end\n\n    assign shift_ena = (state < 3'd4);\n\nendmodule\n"
+}

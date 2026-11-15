@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output q,\n    output state\n);\n\n    reg state_r;\n\n    assign state = state_r;\n    assign q = a ^ b ^ state_r;\n\n    always @(posedge clk) begin\n        state_r <= (a & b) | (a & state_r) | (b & state_r);\n    end\n\nendmodule\n```",
+ "secs": 12.501456022262573,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob147_circuit10",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output q,\n    output state\n);\n\n    reg state_r;\n\n    assign state = state_r;\n    assign q = a ^ b ^ state_r;\n\n    always @(posedge clk) begin\n        state_r <= (a & b) | (a & state_r) | (b & state_r);\n    end\n\nendmodule\n"
+}

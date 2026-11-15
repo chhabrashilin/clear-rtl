@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  in,\n    output out\n);\n\n    reg q;\n\n    always @(posedge clk) begin\n        q <= in ^ q;\n    end\n\n    assign out = q;\n\nendmodule\n```",
+ "secs": 10.31954312324524,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob053_m2014_q4d",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  in,\n    output out\n);\n\n    reg q;\n\n    always @(posedge clk) begin\n        q <= in ^ q;\n    end\n\n    assign out = q;\n\nendmodule\n"
+}

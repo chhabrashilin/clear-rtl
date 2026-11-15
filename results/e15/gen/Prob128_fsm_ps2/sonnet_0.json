@@ -1,0 +1,10 @@
+{
+ "text": "This is the classic HDLBits PS/2 FSM: states BYTE1 (searching), BYTE2, BYTE3, DONE. In DONE, if in[3]=1 the next state is BYTE2 (it is the first byte of a new message); otherwise it returns to BYTE1. `done` is asserted while the FSM is in DONE.\n\n```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    input [7:0] in,\n    output done\n);\n\n    localparam BYTE1 = 2'd0,\n               BYTE2 = 2'd1,\n               BYTE3 = 2'd2,\n               DONE  = 2'd3;\n\n    reg [1:0] state, next;\n\n    always @(*) begin\n        case (state)\n            BYTE1: next = in[3] ? BYTE2 : BYTE1;\n            BYTE2: next = BYTE3;\n            BYTE3: next = DONE;\n            DONE:  next = in[3] ? BYTE2 : BYTE1;\n            default: next = BYTE1;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= BYTE1;\n        else\n            state <= next;\n    end\n\n    assign done = (state == DONE);\n\nendmodule\n```",
+ "secs": 7.49052095413208,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob128_fsm_ps2",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    input [7:0] in,\n    output done\n);\n\n    localparam BYTE1 = 2'd0,\n               BYTE2 = 2'd1,\n               BYTE3 = 2'd2,\n               DONE  = 2'd3;\n\n    reg [1:0] state, next;\n\n    always @(*) begin\n        case (state)\n            BYTE1: next = in[3] ? BYTE2 : BYTE1;\n            BYTE2: next = BYTE3;\n            BYTE3: next = DONE;\n            DONE:  next = in[3] ? BYTE2 : BYTE1;\n            default: next = BYTE1;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= BYTE1;\n        else\n            state <= next;\n    end\n\n    assign done = (state == DONE);\n\nendmodule\n"
+}

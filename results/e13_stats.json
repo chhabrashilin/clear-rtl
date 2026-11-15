@@ -1,0 +1,325 @@
+{
+ "specs": [
+  "arbiter",
+  "counter",
+  "edge_detect",
+  "fifo",
+  "s2p",
+  "seqdet",
+  "watchdog"
+ ],
+ "intents": 40,
+ "methods": {
+  "single sample": {
+   "design": 0.1597222222222222,
+   "outcome": 0.1597222222222222,
+   "wrong": 0.8402777777777779,
+   "design_ci": [
+    0.09722222222222222,
+    0.2380952380952381
+   ],
+   "outcome_ci": [
+    0.09722222222222222,
+    0.2380952380952381
+   ],
+   "wrong_ci": [
+    0.7619047619047619,
+    0.9027777777777778
+   ]
+  },
+  "majority vote": {
+   "design": 0.175,
+   "outcome": 0.175,
+   "wrong": 0.825,
+   "design_ci": [
+    0.109375,
+    0.25
+   ],
+   "outcome_ci": [
+    0.109375,
+    0.25
+   ],
+   "wrong_ci": [
+    0.75,
+    0.890625
+   ]
+  },
+  "cross-family consensus": {
+   "design": 0.175,
+   "outcome": 0.175,
+   "wrong": 0.825,
+   "design_ci": [
+    0.109375,
+    0.25
+   ],
+   "outcome_ci": [
+    0.109375,
+    0.25
+   ],
+   "wrong_ci": [
+    0.75,
+    0.890625
+   ]
+  },
+  "CLEAR-RTL [samples]": {
+   "design": 0.3,
+   "outcome": 0.45,
+   "wrong": 0.55,
+   "design_ci": [
+    0.21875,
+    0.42857142857142855
+   ],
+   "outcome_ci": [
+    0.32142857142857145,
+    0.625
+   ],
+   "wrong_ci": [
+    0.375,
+    0.6785714285714286
+   ],
+   "questions_mean": 0.825,
+   "outcome_minus_consensus_ci": [
+    0.07142857142857145,
+    0.42307692307692313
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.42307692307692313,
+    -0.0714285714285714
+   ]
+  },
+  "CLEAR-RTL [samples|k4]": {
+   "design": 0.3,
+   "outcome": 0.45,
+   "wrong": 0.55,
+   "design_ci": [
+    0.21875,
+    0.42857142857142855
+   ],
+   "outcome_ci": [
+    0.32142857142857145,
+    0.625
+   ],
+   "wrong_ci": [
+    0.375,
+    0.6785714285714286
+   ],
+   "questions_mean": 0.825,
+   "outcome_minus_consensus_ci": [
+    0.07142857142857145,
+    0.42307692307692313
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.42307692307692313,
+    -0.0714285714285714
+   ]
+  },
+  "CLEAR-RTL [samples+enum]": {
+   "design": 0.675,
+   "outcome": 0.825,
+   "wrong": 0.175,
+   "design_ci": [
+    0.453125,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.671875,
+    1.0
+   ],
+   "wrong_ci": [
+    0.0,
+    0.328125
+   ],
+   "questions_mean": 1.45,
+   "outcome_minus_consensus_ci": [
+    0.5625,
+    0.75
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.75,
+    -0.5625
+   ]
+  },
+  "CLEAR-RTL [samples+enum|k4]": {
+   "design": 0.675,
+   "outcome": 0.775,
+   "wrong": 0.225,
+   "design_ci": [
+    0.453125,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.640625,
+    0.9642857142857143
+   ],
+   "wrong_ci": [
+    0.03571428571428571,
+    0.359375
+   ],
+   "questions_mean": 2.225,
+   "outcome_minus_consensus_ci": [
+    0.5249999999999999,
+    0.7142857142857143
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.7142857142857143,
+    -0.5249999999999999
+   ]
+  },
+  "CLEAR-RTL [samples+enum+catalog]": {
+   "design": 0.7,
+   "outcome": 0.8,
+   "wrong": 0.2,
+   "design_ci": [
+    0.5,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.65625,
+    1.0
+   ],
+   "wrong_ci": [
+    0.0,
+    0.34375
+   ],
+   "questions_mean": 1.6,
+   "outcome_minus_consensus_ci": [
+    0.5394736842105263,
+    0.75
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.75,
+    -0.5394736842105263
+   ]
+  },
+  "CLEAR-RTL [samples+enum+catalog|k4]": {
+   "design": 0.7,
+   "outcome": 0.7,
+   "wrong": 0.3,
+   "design_ci": [
+    0.5,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.5,
+    0.9642857142857143
+   ],
+   "wrong_ci": [
+    0.03571428571428571,
+    0.5
+   ],
+   "questions_mean": 2.1,
+   "outcome_minus_consensus_ci": [
+    0.390625,
+    0.7142857142857143
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.7142857142857143,
+    -0.390625
+   ]
+  },
+  "CLEAR-RTL [samples+param]": {
+   "design": 0.65,
+   "outcome": 0.75,
+   "wrong": 0.25,
+   "design_ci": [
+    0.4375,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.6153846153846154,
+    0.9642857142857143
+   ],
+   "wrong_ci": [
+    0.03571428571428571,
+    0.38461538461538464
+   ],
+   "questions_mean": 1.65,
+   "outcome_minus_consensus_ci": [
+    0.47500000000000003,
+    0.7142857142857143
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.7142857142857143,
+    -0.475
+   ]
+  },
+  "CLEAR-RTL [samples+param|k4]": {
+   "design": 0.65,
+   "outcome": 0.75,
+   "wrong": 0.25,
+   "design_ci": [
+    0.4375,
+    0.9642857142857143
+   ],
+   "outcome_ci": [
+    0.6153846153846154,
+    0.9642857142857143
+   ],
+   "wrong_ci": [
+    0.03571428571428571,
+    0.38461538461538464
+   ],
+   "questions_mean": 2.6,
+   "outcome_minus_consensus_ci": [
+    0.47500000000000003,
+    0.7142857142857143
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.7142857142857143,
+    -0.475
+   ]
+  },
+  "CLEAR-RTL [samples+param+catalog]": {
+   "design": 0.625,
+   "outcome": 0.775,
+   "wrong": 0.225,
+   "design_ci": [
+    0.421875,
+    0.9285714285714286
+   ],
+   "outcome_ci": [
+    0.6538461538461539,
+    0.9285714285714286
+   ],
+   "wrong_ci": [
+    0.07142857142857142,
+    0.34615384615384615
+   ],
+   "questions_mean": 2.025,
+   "outcome_minus_consensus_ci": [
+    0.4642857142857143,
+    0.7
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.7,
+    -0.4642857142857143
+   ]
+  },
+  "CLEAR-RTL [samples+param+catalog|k4]": {
+   "design": 0.625,
+   "outcome": 0.625,
+   "wrong": 0.375,
+   "design_ci": [
+    0.421875,
+    0.9285714285714286
+   ],
+   "outcome_ci": [
+    0.421875,
+    0.9285714285714286
+   ],
+   "wrong_ci": [
+    0.07142857142857142,
+    0.578125
+   ],
+   "questions_mean": 2.675,
+   "outcome_minus_consensus_ci": [
+    0.3,
+    0.6785714285714286
+   ],
+   "wrong_minus_consensus_ci": [
+    -0.6785714285714286,
+    -0.29999999999999993
+   ]
+  }
+ }
+}

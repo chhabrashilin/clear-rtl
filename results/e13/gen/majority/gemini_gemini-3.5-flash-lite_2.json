@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n\n  // Unused port warnings prevention\n  wire _unused = &{clk, rst};\n\n  // y is 1 when at least two inputs are 1 (majority function)\n  assign y = (a & b) | (b & c) | (a & c);\n\nendmodule\n```",
+ "secs": 16.22091770172119,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 181,
+  "candidatesTokenCount": 107,
+  "totalTokenCount": 288,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 181
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "majority",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: y is 1 when at least two of the inputs a, b and c are 1, and 0 otherwise. y is a purely combinational function of the current values of a, b and c.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n```\n\nPort notes: clk and rst are unused. \n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module majority (\n  input clk,\n  input rst,\n  input a,\n  input b,\n  input c,\n  output y\n);\n\n  // Unused port warnings prevention\n  wire _unused = &{clk, rst};\n\n  // y is 1 when at least two inputs are 1 (majority function)\n  assign y = (a & b) | (b & c) | (a & c);\n\nendmodule\n"
+}

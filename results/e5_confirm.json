@@ -1,0 +1,712 @@
+{
+ "nordff": [
+  {
+   "depth": 4,
+   "pdr": "proved",
+   "pdr_total_s": 1.4324049289998584,
+   "export_s": 1.1055023400003847,
+   "pdr_s": 0.3168850399997609,
+   "abc_base": {
+    "secs": 0.06923155699951167,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.02 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.04847756599974673,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.02 sec"
+    ]
+   }
+  },
+  {
+   "depth": 8,
+   "pdr": "proved",
+   "pdr_total_s": 1.2682525800000803,
+   "export_s": 0.332089540999732,
+   "pdr_s": 0.9303664760000174,
+   "abc_base": {
+    "secs": 0.05461428699982207,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.02 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.04675124700042943,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.01 sec"
+    ]
+   }
+  },
+  {
+   "depth": 16,
+   "pdr": "proved",
+   "pdr_total_s": 8.089231439999821,
+   "export_s": 0.4825045509996926,
+   "pdr_s": 7.602931299000375,
+   "abc_base": {
+    "secs": 0.08852033400034998,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.03 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.06871983899964107,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.01 sec"
+    ]
+   }
+  },
+  {
+   "depth": 32,
+   "pdr": "proved",
+   "pdr_total_s": 15.750348259999555,
+   "export_s": 1.2626319880000665,
+   "pdr_s": 14.483338066000215,
+   "abc_base": {
+    "secs": 0.06950468600007298,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.02 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.05326909100040211,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.02 sec"
+    ]
+   }
+  },
+  {
+   "depth": 64,
+   "pdr": "proved",
+   "pdr_total_s": 158.73412899600044,
+   "export_s": 2.1539781840001524,
+   "pdr_s": 156.5733652250001,
+   "abc_base": {
+    "secs": 0.13280147000023135,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.04 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.05943163099982485,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.02 sec"
+    ]
+   }
+  },
+  {
+   "depth": 128,
+   "pdr": "proved",
+   "pdr_total_s": 608.237710806,
+   "export_s": 3.7720196170002964,
+   "pdr_s": 604.4398688710007,
+   "abc_base": {
+    "secs": 0.20391752399973484,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.05 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.05101112100055616,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.02 sec"
+    ]
+   }
+  },
+  {
+   "depth": 256,
+   "pdr": "unknown",
+   "pdr_total_s": 917.4392567140003,
+   "export_s": 7.3406554370003505,
+   "pdr_s": 909.967393809,
+   "abc_base": {
+    "secs": 0.7248818830003074,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.30 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.13018036700032098,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.06 sec"
+    ]
+   }
+  },
+  {
+   "depth": 512,
+   "pdr": "unknown",
+   "pdr_total_s": 971.8170917449997,
+   "export_s": 38.56818398500036,
+   "pdr_s": 933.1068272849989,
+   "abc_base": {
+    "secs": 6.065770876000897,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     1.21 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 1.7474446189989976,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     1.40 sec"
+    ]
+   }
+  },
+  {
+   "depth": 1024,
+   "pdr": "unknown",
+   "pdr_total_s": 1174.1571478789992,
+   "export_s": 258.093604321999,
+   "pdr_s": 915.9014775119995,
+   "abc_base": {
+    "secs": 2.1885274640007992,
+    "tail": [
+     "======== ABC command line \"read_aiger miter.aig; bmc3 -F 1\"",
+     "No output asserted in 1 frames. Resource limit reached (conf limit 0). Time =     0.92 sec"
+    ]
+   },
+   "abc_ind": {
+    "secs": 0.4127832430003764,
+    "tail": [
+     "Completed 1 iterations.",
+     "Networks are UNDECIDED.  Time =     0.22 sec"
+    ]
+   }
+  }
+ ],
+ "control": {
+  "depth": 256,
+  "sat_houdini_proves": false,
+  "sat_dropped": [
+   [
+    "out full",
+    "step"
+   ],
+   [
+    "A.count == B.wp-B.rp",
+    "step"
+   ],
+   [
+    "A.wp_lo == B.wp_lo",
+    "step"
+   ],
+   [
+    "A.mem == B.mem",
+    "step"
+   ],
+   [
+    "out empty",
+    "step"
+   ],
+   [
+    "A.rp_lo == B.rp_lo",
+    "step"
+   ],
+   [
+    "out rd_data",
+    "step"
+   ],
+   [
+    "out rd_valid",
+    "step"
+   ]
+  ],
+  "sat_secs": 17.001389769000525,
+  "pdr": "refuted",
+  "pdr_s": 468.7692768789984,
+  "abc_ind": {
+   "secs": 0.13369392299864558,
+   "tail": [
+    "Completed 1 iterations.",
+    "Networks are UNDECIDED.  Time =     0.02 sec"
+   ]
+  }
+ },
+ "abc_note": "ind -F 2 is the inductive step of 1-induction; bmc3 -F 2 the base case.",
+ "abc": {
+  "nordff": [
+   {
+    "depth": 4,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.3830191079996439,
+     "latches": 56,
+     "ands": 421,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.09 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 0.10575545299980149,
+     "latches": 56,
+     "ands": 421,
+     "tail": [
+      "Networks are equivalent.  Time =     0.04 sec"
+     ]
+    }
+   },
+   {
+    "depth": 8,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.19745242200042412,
+     "latches": 93,
+     "ands": 749,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 0.2009022410002217,
+     "latches": 93,
+     "ands": 749,
+     "tail": [
+      "Networks are equivalent.  Time =     0.05 sec"
+     ]
+    }
+   },
+   {
+    "depth": 16,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.40439243000037095,
+     "latches": 162,
+     "ands": 1315,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.14 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 0.24323677900065377,
+     "latches": 162,
+     "ands": 1315,
+     "tail": [
+      "Networks are equivalent.  Time =     0.16 sec"
+     ]
+    }
+   },
+   {
+    "depth": 32,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.11235854200094764,
+     "latches": 295,
+     "ands": 2423,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.04 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 0.7464182109997637,
+     "latches": 295,
+     "ands": 2423,
+     "tail": [
+      "Networks are equivalent.  Time =     0.69 sec"
+     ]
+    }
+   },
+   {
+    "depth": 64,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.12047240799984138,
+     "latches": 556,
+     "ands": 4527,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.05 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 1.0226165410003887,
+     "latches": 556,
+     "ands": 4527,
+     "tail": [
+      "Networks are equivalent.  Time =     0.91 sec"
+     ]
+    }
+   },
+   {
+    "depth": 128,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.12912556499941275,
+     "latches": 1073,
+     "ands": 8685,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 2.4263980760006234,
+     "latches": 1073,
+     "ands": 8685,
+     "tail": [
+      "Networks are equivalent.  Time =     2.35 sec"
+     ]
+    }
+   },
+   {
+    "depth": 256,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.5720241149992944,
+     "latches": 2102,
+     "ands": 16951,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.25 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 6.974864072000855,
+     "latches": 2102,
+     "ands": 16951,
+     "tail": [
+      "Networks are equivalent.  Time =     6.87 sec"
+     ]
+    }
+   },
+   {
+    "depth": 512,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.3771049959996162,
+     "latches": 4155,
+     "ands": 33893,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.14 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 32.31534735999958,
+     "latches": 4155,
+     "ands": 33893,
+     "tail": [
+      "Networks are equivalent.  Time =    32.16 sec"
+     ]
+    }
+   },
+   {
+    "depth": 1024,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.3785050100013905,
+     "latches": 8256,
+     "ands": 66722,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.18 sec"
+     ]
+    },
+    "step": {
+     "verdict": "inductive",
+     "secs": 47.10489534699991,
+     "latches": 8256,
+     "ands": 66722,
+     "tail": [
+      "Networks are equivalent.  Time =    46.83 sec"
+     ]
+    }
+   }
+  ],
+  "folded": [
+   {
+    "depth": 4,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.17959408000024268,
+     "latches": 60,
+     "ands": 430,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.09 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.09858163699936995,
+     "latches": 60,
+     "ands": 430,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.02 sec"
+     ]
+    }
+   },
+   {
+    "depth": 8,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.0967629440001474,
+     "latches": 99,
+     "ands": 755,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.03 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.12642152899934445,
+     "latches": 99,
+     "ands": 755,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.06 sec"
+     ]
+    }
+   },
+   {
+    "depth": 16,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.14095597300001828,
+     "latches": 170,
+     "ands": 1343,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.1441708740003378,
+     "latches": 170,
+     "ands": 1343,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.04 sec"
+     ]
+    }
+   },
+   {
+    "depth": 32,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.23257555000054708,
+     "latches": 305,
+     "ands": 2480,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.1033406209990062,
+     "latches": 305,
+     "ands": 2480,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.03 sec"
+     ]
+    }
+   },
+   {
+    "depth": 64,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.11015661700002966,
+     "latches": 568,
+     "ands": 4648,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.04 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.1387417940004525,
+     "latches": 568,
+     "ands": 4648,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.08 sec"
+     ]
+    }
+   },
+   {
+    "depth": 128,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.1702225709996128,
+     "latches": 1087,
+     "ands": 8940,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.07 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 1.1576338920003764,
+     "latches": 1087,
+     "ands": 8940,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.86 sec"
+     ]
+    }
+   },
+   {
+    "depth": 256,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.157896137001444,
+     "latches": 2118,
+     "ands": 17461,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.07 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 2.4127126330004103,
+     "latches": 2118,
+     "ands": 17461,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     2.29 sec"
+     ]
+    }
+   },
+   {
+    "depth": 512,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.3622137539987307,
+     "latches": 4173,
+     "ands": 34919,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.18 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 1.4435777549988416,
+     "latches": 4173,
+     "ands": 34919,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     1.32 sec"
+     ]
+    }
+   },
+   {
+    "depth": 1024,
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.11340004600060638,
+     "latches": 8276,
+     "ands": 68766,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 5.318367255000339,
+     "latches": 8276,
+     "ands": 68766,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     5.27 sec"
+     ]
+    }
+   }
+  ],
+  "controls": [
+   {
+    "name": "full_rw_d4_folded",
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.03408747400135326,
+     "latches": 61,
+     "ands": 436,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.01 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.02707179100070789,
+     "latches": 61,
+     "ands": 436,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.01 sec"
+     ]
+    }
+   },
+   {
+    "name": "full_rw_d64_folded",
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.039961246999155264,
+     "latches": 573,
+     "ands": 4675,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.02 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.03730152000025555,
+     "latches": 573,
+     "ands": 4675,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.02 sec"
+     ]
+    }
+   },
+   {
+    "name": "full_rw_d1024_folded",
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.11998585800029105,
+     "latches": 8285,
+     "ands": 68816,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.06 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.154355676000705,
+     "latches": 8285,
+     "ands": 68816,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.10 sec"
+     ]
+    }
+   },
+   {
+    "name": "full_rw_d256_nordff",
+    "base": {
+     "verdict": "base_holds",
+     "secs": 0.05483417899995402,
+     "latches": 2109,
+     "ands": 16986,
+     "tail": [
+      "No output asserted in 2 frames. Resource limit reached (conf limit 0). Time =     0.02 sec"
+     ]
+    },
+    "step": {
+     "verdict": "not_inductive",
+     "secs": 0.5357682730009401,
+     "latches": 2109,
+     "ands": 16986,
+     "tail": [
+      "Networks are UNDECIDED.  Time =     0.51 sec"
+     ]
+    }
+   }
+  ]
+ }
+}

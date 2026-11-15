@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    reg [1:0] state;\n    reg [1:0] next_state;\n\n    localparam A = 0;\n    localparam B = 1;\n\n    always @(*) begin\n        next_state = 2'b00;\n        if (state[A]) begin\n            if (x)\n                next_state[B] = 1'b1;\n            else\n                next_state[A] = 1'b1;\n        end\n        if (state[B]) begin\n            next_state[B] = 1'b1;\n        end\n    end\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= 2'b01;\n        else\n            state <= next_state;\n    end\n\n    assign z = (state[A] & x) | (state[B] & ~x);\n\nendmodule\n```",
+ "secs": 8.549148082733154,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob088_ece241_2014_q5b",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    reg [1:0] state;\n    reg [1:0] next_state;\n\n    localparam A = 0;\n    localparam B = 1;\n\n    always @(*) begin\n        next_state = 2'b00;\n        if (state[A]) begin\n            if (x)\n                next_state[B] = 1'b1;\n            else\n                next_state[A] = 1'b1;\n        end\n        if (state[B]) begin\n            next_state[B] = 1'b1;\n        end\n    end\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= 2'b01;\n        else\n            state <= next_state;\n    end\n\n    assign z = (state[A] & x) | (state[B] & ~x);\n\nendmodule\n"
+}

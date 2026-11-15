@@ -1,0 +1,143 @@
+{
+ "Prob098_circuit7": {
+  "ref": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 35ns q",
+     "MISMATCH 40ns q"
+    ]
+   },
+   "after": {
+    "status": "consistent",
+    "mismatches": []
+   }
+  },
+  "Prob098_circuit7/haiku_1": {
+   "before": {
+    "status": "consistent",
+    "mismatches": []
+   },
+   "after": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 15ns q",
+     "MISMATCH 20ns q",
+     "MISMATCH 45ns q",
+     "MISMATCH 50ns q"
+    ]
+   }
+  },
+  "Prob098_circuit7/sonnet_0": {
+   "before": {
+    "status": "consistent",
+    "mismatches": []
+   },
+   "after": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 15ns q",
+     "MISMATCH 20ns q",
+     "MISMATCH 45ns q",
+     "MISMATCH 50ns q"
+    ]
+   }
+  }
+ },
+ "Prob117_circuit9": {
+  "ref": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 45ns q",
+     "MISMATCH 50ns q",
+     "MISMATCH 55ns q",
+     "MISMATCH 60ns q",
+     "MISMATCH 65ns q"
+    ]
+   },
+   "after": {
+    "status": "consistent",
+    "mismatches": []
+   }
+  },
+  "Prob117_circuit9/haiku_0": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 5ns q",
+     "MISMATCH 10ns q",
+     "MISMATCH 15ns q",
+     "MISMATCH 20ns q",
+     "MISMATCH 25ns q"
+    ]
+   },
+   "after": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 5ns q",
+     "MISMATCH 10ns q",
+     "MISMATCH 15ns q",
+     "MISMATCH 20ns q",
+     "MISMATCH 25ns q"
+    ]
+   }
+  }
+ },
+ "Prob147_circuit10": {
+  "ref": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 65ns q",
+     "MISMATCH 65ns state",
+     "MISMATCH 70ns q",
+     "MISMATCH 70ns state",
+     "MISMATCH 75ns q"
+    ]
+   },
+   "after": {
+    "status": "consistent",
+    "mismatches": []
+   }
+  },
+  "Prob147_circuit10/haiku_0": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 55ns q",
+     "MISMATCH 60ns q",
+     "MISMATCH 65ns q",
+     "MISMATCH 65ns state",
+     "MISMATCH 70ns q"
+    ]
+   },
+   "after": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 55ns q",
+     "MISMATCH 60ns q"
+    ]
+   }
+  },
+  "Prob147_circuit10/haiku_1": {
+   "before": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 55ns q",
+     "MISMATCH 60ns q",
+     "MISMATCH 65ns q",
+     "MISMATCH 65ns state",
+     "MISMATCH 70ns q"
+    ]
+   },
+   "after": {
+    "status": "inconsistent",
+    "mismatches": [
+     "MISMATCH 55ns q",
+     "MISMATCH 60ns q"
+    ]
+   }
+  }
+ }
+}

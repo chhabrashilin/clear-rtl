@@ -1,0 +1,164 @@
+{
+ "fifo4/raw": {
+  "classes": 8,
+  "pool": 35,
+  "results": {
+   "hard@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 2.5,
+    "questions_max": 3
+   },
+   "bayes@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 4.5,
+    "questions_max": 5
+   },
+   "hard@0.05": {
+    "accuracy": 0.8875,
+    "unresolved": 0.0,
+    "questions_mean": 2.4825,
+    "questions_max": 3
+   },
+   "bayes@0.05": {
+    "accuracy": 0.975,
+    "unresolved": 0.0,
+    "questions_mean": 4.92,
+    "questions_max": 9
+   },
+   "hard@0.1": {
+    "accuracy": 0.81,
+    "unresolved": 0.0,
+    "questions_mean": 2.4675,
+    "questions_max": 3
+   },
+   "bayes@0.1": {
+    "accuracy": 0.9625,
+    "unresolved": 0.0,
+    "questions_mean": 5.9925,
+    "questions_max": 14
+   },
+   "hard@0.2": {
+    "accuracy": 0.595,
+    "unresolved": 0.0,
+    "questions_mean": 2.4775,
+    "questions_max": 3
+   },
+   "bayes@0.2": {
+    "accuracy": 0.7925,
+    "unresolved": 0.1675,
+    "questions_mean": 10.13,
+    "questions_max": 14
+   }
+  }
+ },
+ "wdt8/raw": {
+  "classes": 4,
+  "pool": 6,
+  "results": {
+   "hard@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "bayes@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "hard@0.05": {
+    "accuracy": 0.9425,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "bayes@0.05": {
+    "accuracy": 0.9425,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "hard@0.1": {
+    "accuracy": 0.91,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "bayes@0.1": {
+    "accuracy": 0.99,
+    "unresolved": 0.0,
+    "questions_mean": 2.1925,
+    "questions_max": 6
+   },
+   "hard@0.2": {
+    "accuracy": 0.8,
+    "unresolved": 0.0,
+    "questions_mean": 1,
+    "questions_max": 1
+   },
+   "bayes@0.2": {
+    "accuracy": 0.98,
+    "unresolved": 0.0025,
+    "questions_mean": 2.9075,
+    "questions_max": 10
+   }
+  }
+ },
+ "arb4/raw": {
+  "classes": 16,
+  "pool": 120,
+  "results": {
+   "hard@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 2.5,
+    "questions_max": 3
+   },
+   "bayes@0.0": {
+    "accuracy": 1.0,
+    "unresolved": 0.0,
+    "questions_mean": 2.75,
+    "questions_max": 4
+   },
+   "hard@0.05": {
+    "accuracy": 0.8875,
+    "unresolved": 0.0,
+    "questions_mean": 2.48,
+    "questions_max": 3
+   },
+   "bayes@0.05": {
+    "accuracy": 0.9775,
+    "unresolved": 0.0,
+    "questions_mean": 2.92,
+    "questions_max": 7
+   },
+   "hard@0.1": {
+    "accuracy": 0.8025,
+    "unresolved": 0.0,
+    "questions_mean": 2.465,
+    "questions_max": 3
+   },
+   "bayes@0.1": {
+    "accuracy": 0.975,
+    "unresolved": 0.0,
+    "questions_mean": 4.2925,
+    "questions_max": 13
+   },
+   "hard@0.2": {
+    "accuracy": 0.61,
+    "unresolved": 0.0,
+    "questions_mean": 2.425,
+    "questions_max": 3
+   },
+   "bayes@0.2": {
+    "accuracy": 0.98,
+    "unresolved": 0.0025,
+    "questions_mean": 6.505,
+    "questions_max": 18
+   }
+  }
+ }
+}

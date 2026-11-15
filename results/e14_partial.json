@@ -1,0 +1,132 @@
+{
+ "rows": [
+  {
+   "group": "control",
+   "pair": "control",
+   "zero_init": "equivalent",
+   "any_powerup": "cex"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "conventional | IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "conventional | IMPL",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "IDLE_ZERO | IMPL",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "EMPTY_BYPASS | EMPTY_BYPASS+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "FULL_RW | FULL_RW+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "FULL_RW+EMPTY_BYPASS | FULL_RW+EMPTY_BYPASS+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid",
+   "pair": "e12_4_valid_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid",
+   "pair": "e12_4_valid_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid_nodepth",
+   "pair": "e12_4_valid_nodepth_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid_nodepth",
+   "pair": "e12_4_valid_nodepth_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid",
+   "pair": "e12_8_valid_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid",
+   "pair": "e12_8_valid_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid_nodepth",
+   "pair": "e12_8_valid_nodepth_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid_nodepth",
+   "pair": "e12_8_valid_nodepth_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  }
+ ],
+ "summary": {
+  "control": {
+   "zero_init_equivalent": 1,
+   "survive": 0,
+   "refuted": 1,
+   "unknown": 0
+  },
+  "E1 FIFO valid": {
+   "zero_init_equivalent": 6,
+   "survive": 6,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d4 valid": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d4 valid_nodepth": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d8 valid": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d8 valid_nodepth": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  }
+ }
+}

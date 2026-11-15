@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  w,\n    output z\n);\n\n    localparam A = 3'd0,\n               B = 3'd1,\n               C = 3'd2,\n               D = 3'd3,\n               E = 3'd4,\n               F = 3'd5;\n\n    reg [2:0] state, next;\n\n    // State table\n    always @(*) begin\n        case (state)\n            A: next = w ? B : A;\n            B: next = w ? C : D;\n            C: next = w ? E : D;\n            D: next = w ? F : A;\n            E: next = w ? E : D;\n            F: next = w ? C : D;\n            default: next = A;\n        endcase\n    end\n\n    // State flip-flops\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next;\n    end\n\n    // Output\n    assign z = (state == E) || (state == F);\n\nendmodule\n```",
+ "secs": 8.292047023773193,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob138_2012_q2fsm",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  w,\n    output z\n);\n\n    localparam A = 3'd0,\n               B = 3'd1,\n               C = 3'd2,\n               D = 3'd3,\n               E = 3'd4,\n               F = 3'd5;\n\n    reg [2:0] state, next;\n\n    // State table\n    always @(*) begin\n        case (state)\n            A: next = w ? B : A;\n            B: next = w ? C : D;\n            C: next = w ? E : D;\n            D: next = w ? F : A;\n            E: next = w ? E : D;\n            F: next = w ? C : D;\n            default: next = A;\n        endcase\n    end\n\n    // State flip-flops\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next;\n    end\n\n    // Output\n    assign z = (state == E) || (state == F);\n\nendmodule\n"
+}

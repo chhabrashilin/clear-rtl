@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  L,\n    input  q_in,\n    input  r_in,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        if (L)\n            Q <= r_in;\n        else\n            Q <= q_in;\n    end\n\nendmodule\n```",
+ "secs": 10.752573251724243,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob104_mt2015_muxdff",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  L,\n    input  q_in,\n    input  r_in,\n    output reg Q\n);\n\n    always @(posedge clk) begin\n        if (L)\n            Q <= r_in;\n        else\n            Q <= q_in;\n    end\n\nendmodule\n"
+}

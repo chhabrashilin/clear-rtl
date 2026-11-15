@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  a,\n    output q\n);\n    reg a_d;\n    reg q_r;\n\n    assign q = q_r;\n\n    always @(posedge clk) begin\n        a_d <= a;\n        q_r <= ~a_d;\n    end\nendmodule\n```",
+ "secs": 16.567046880722046,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob098_circuit7",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  a,\n    output q\n);\n    reg a_d;\n    reg q_r;\n\n    assign q = q_r;\n\n    always @(posedge clk) begin\n        a_d <= a;\n        q_r <= ~a_d;\n    end\nendmodule\n"
+}

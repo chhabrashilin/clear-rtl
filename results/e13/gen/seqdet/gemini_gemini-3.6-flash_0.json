@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S_RESET = 2'b00;\n  localparam S_1     = 2'b01;\n  localparam S_10    = 2'b10;\n  localparam S_101   = 2'b11;\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_RESET;\n    end else begin\n      case (state)\n        S_RESET: state <= din ? S_1 : S_RESET;\n        S_1:     state <= din ? S_1 : S_10;\n        S_10:    state <= din ? S_101 : S_RESET;\n        S_101:   state <= din ? S_1 : S_10;\n        default: state <= S_RESET;\n      endcase\n    end\n  end\n\n  assign match = (state == S_101) && din;\n\nendmodule\n```",
+ "secs": 119.44801473617554,
+ "model_id": "gemini-3.6-flash",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 268,
+  "totalTokenCount": 2703,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 2253,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3.6-flash",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S_RESET = 2'b00;\n  localparam S_1     = 2'b01;\n  localparam S_10    = 2'b10;\n  localparam S_101   = 2'b11;\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_RESET;\n    end else begin\n      case (state)\n        S_RESET: state <= din ? S_1 : S_RESET;\n        S_1:     state <= din ? S_1 : S_10;\n        S_10:    state <= din ? S_101 : S_RESET;\n        S_101:   state <= din ? S_1 : S_10;\n        default: state <= S_RESET;\n      endcase\n    end\n  end\n\n  assign match = (state == S_101) && din;\n\nendmodule\n"
+}

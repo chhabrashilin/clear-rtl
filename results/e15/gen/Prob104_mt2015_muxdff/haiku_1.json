@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  L,\n    input  q_in,\n    input  r_in,\n    output reg Q\n);\n\n    wire mux_out;\n\n    // 2:1 multiplexer: select r_in when L is asserted, otherwise q_in\n    assign mux_out = L ? r_in : q_in;\n\n    // D flip-flop\n    always @(posedge clk) begin\n        Q <= mux_out;\n    end\n\nendmodule\n```",
+ "secs": 10.232636451721191,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob104_mt2015_muxdff",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  L,\n    input  q_in,\n    input  r_in,\n    output reg Q\n);\n\n    wire mux_out;\n\n    // 2:1 multiplexer: select r_in when L is asserted, otherwise q_in\n    assign mux_out = L ? r_in : q_in;\n\n    // D flip-flop\n    always @(posedge clk) begin\n        Q <= mux_out;\n    end\n\nendmodule\n"
+}

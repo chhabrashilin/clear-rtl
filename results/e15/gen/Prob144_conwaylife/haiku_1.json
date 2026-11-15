@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input load,\n    input [255:0] data,\n    output reg [255:0] q\n);\n\n    reg [255:0] next;\n    integer r, c, dr, dc, n, idx;\n\n    always @(*) begin\n        for (r = 0; r < 16; r = r + 1) begin\n            for (c = 0; c < 16; c = c + 1) begin\n                n = 0;\n                for (dr = -1; dr <= 1; dr = dr + 1) begin\n                    for (dc = -1; dc <= 1; dc = dc + 1) begin\n                        if (!(dr == 0 && dc == 0))\n                            n = n + q[((r + dr + 16) % 16) * 16 + ((c + dc + 16) % 16)];\n                    end\n                end\n                idx = r * 16 + c;\n                next[idx] = (n == 3) || (q[idx] && (n == 2));\n            end\n        end\n    end\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next;\n    end\n\nendmodule\n```",
+ "secs": 11.461965084075928,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob144_conwaylife",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input clk,\n    input load,\n    input [255:0] data,\n    output reg [255:0] q\n);\n\n    reg [255:0] next;\n    integer r, c, dr, dc, n, idx;\n\n    always @(*) begin\n        for (r = 0; r < 16; r = r + 1) begin\n            for (c = 0; c < 16; c = c + 1) begin\n                n = 0;\n                for (dr = -1; dr <= 1; dr = dr + 1) begin\n                    for (dc = -1; dc <= 1; dc = dc + 1) begin\n                        if (!(dr == 0 && dc == 0))\n                            n = n + q[((r + dr + 16) % 16) * 16 + ((c + dc + 16) % 16)];\n                    end\n                end\n                idx = r * 16 + c;\n                next[idx] = (n == 3) || (q[idx] && (n == 2));\n            end\n        end\n    end\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next;\n    end\n\nendmodule\n"
+}

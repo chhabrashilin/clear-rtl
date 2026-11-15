@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  bump_left,\n    input  bump_right,\n    output walk_left,\n    output walk_right\n);\n\n    localparam LEFT  = 1'b0;\n    localparam RIGHT = 1'b1;\n\n    reg state;\n    reg next_state;\n\n    // State register with positive-edge asynchronous reset to walk_left\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= LEFT;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            LEFT:    next_state = bump_left  ? RIGHT : LEFT;\n            RIGHT:   next_state = bump_right ? LEFT  : RIGHT;\n            default: next_state = LEFT;\n        endcase\n    end\n\n    // Moore outputs depend only on the current state\n    assign walk_left  = (state == LEFT);\n    assign walk_right = (state == RIGHT);\n\nendmodule\n```",
+ "secs": 14.812776327133179,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob127_lemmings1",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  bump_left,\n    input  bump_right,\n    output walk_left,\n    output walk_right\n);\n\n    localparam LEFT  = 1'b0;\n    localparam RIGHT = 1'b1;\n\n    reg state;\n    reg next_state;\n\n    // State register with positive-edge asynchronous reset to walk_left\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= LEFT;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            LEFT:    next_state = bump_left  ? RIGHT : LEFT;\n            RIGHT:   next_state = bump_right ? LEFT  : RIGHT;\n            default: next_state = LEFT;\n        endcase\n    end\n\n    // Moore outputs depend only on the current state\n    assign walk_left  = (state == LEFT);\n    assign walk_right = (state == RIGHT);\n\nendmodule\n"
+}

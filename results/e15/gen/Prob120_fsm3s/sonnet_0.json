@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  in,\n    output out\n);\n\n    localparam A = 2'd0;\n    localparam B = 2'd1;\n    localparam C = 2'd2;\n    localparam D = 2'd3;\n\n    reg [1:0] state, next_state;\n\n    always @(*) begin\n        case (state)\n            A: next_state = in ? B : A;\n            B: next_state = in ? B : C;\n            C: next_state = in ? D : A;\n            D: next_state = in ? B : C;\n            default: next_state = A;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    assign out = (state == D);\n\nendmodule\n```",
+ "secs": 7.244831323623657,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob120_fsm3s",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  in,\n    output out\n);\n\n    localparam A = 2'd0;\n    localparam B = 2'd1;\n    localparam C = 2'd2;\n    localparam D = 2'd3;\n\n    reg [1:0] state, next_state;\n\n    always @(*) begin\n        case (state)\n            A: next_state = in ? B : A;\n            B: next_state = in ? B : C;\n            C: next_state = in ? D : A;\n            D: next_state = in ? B : C;\n            default: next_state = A;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    assign out = (state == D);\n\nendmodule\n"
+}

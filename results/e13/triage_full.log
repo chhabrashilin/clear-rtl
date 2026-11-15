@@ -1,0 +1,56 @@
+﻿[e13] s2p: 73/74 valid, 10 classes, intents->classes [2, 1, 3, 0], samples: {'wrong': 3, 'correct': 1}; samples+enum: {'correct': 4}; samples+enum+catalog: {'correct': 4}; samples+param: {'correct': 4}; samples+param+catalog: {'correct': 4}, crosscheck [], 163 s
+[e13] watchdog: 176/178 valid, 70 classes, intents->classes [0, 3, 1, None], samples: {'correct': 1, 'wrong': 3}; samples+enum: {'correct': 3, 'correct_abstain': 1}; samples+enum+catalog: {'correct': 3, 'wrong': 1}; samples+param: {'correct': 2, 'wrong': 2}; samples+param+catalog: {'correct': 2, 'wrong': 2}, crosscheck [], 321 s
+[e13] fifo: 112/113 valid, 23 classes, intents->classes [1, 6, 0, 15], samples: {'correct': 2, 'correct_abstain': 2}; samples+enum: {'correct': 3, 'correct_abstain': 1}; samples+enum+catalog: {'correct': 3, 'correct_abstain': 1}; samples+param: {'correct': 4}; samples+param+catalog: {'correct': 4}, crosscheck [True, True, True, True], 527 s
+[e13] arbiter: 88/89 valid, 27 classes, intents->classes [1, 4, 0, 2, None, None, None, None, 5, None, 6, None, None, None, None, None], samples: {'correct': 3, 'correct_abstain': 4, 'wrong': 9}; samples+enum: {'correct': 5, 'correct_abstain': 4, 'wrong': 7}; samples+enum+catalog: {'correct': 6, 'wrong': 7, 'correct_abstain': 3}; samples+param: {'correct': 5, 'correct_abstain': 4, 'wrong': 7}; samples+param+catalog: {'correct': 5, 'correct_abstain': 6, 'wrong': 5}, crosscheck [True, True, True, True], 531 s
+wsl : concurrent.futures.process._RemoteTraceback: 
+At line:1 char:302
++ ... tch {} } }; wsl -d Ubuntu -- bash /mnt/c/Users/chhab/clear-rtl/tools/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (concurrent.futu...moteTraceback: :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+"""
+Traceback (most recent call last):
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/process.py", line 264, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/process.py", line 213, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/mnt/c/Users/chhab/clear-rtl/experiments/e13_triage.py", line 250, in run_spec
+    res = prove_equal(cand[i], cand[r], work / f"c{i}_{r}")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/chhab/clear-rtl/experiments/e13_triage.py", line 186, in prove_equal
+    r["trace_min"] = minimize(a, b, r["trace"], work / "min")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/chhab/clear-rtl/clear/sim.py", line 181, in minimize
+    raise RuntimeError(f"formal trace does not diverge in simulation: {a.module} vs {b.module}")
+RuntimeError: formal trace does not diverge in simulation: e13seqdet_S50_raw vs e13seqdet_S0_raw
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/c/Users/chhab/clear-rtl/experiments/e13_triage.py", line 517, in <module>
+    main()
+  File "/mnt/c/Users/chhab/clear-rtl/experiments/e13_triage.py", line 495, in main
+    res = list(ex.map(run_spec, names))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/process.py", line 636, in 
+_chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/chhab/micromamba/envs/eda/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+RuntimeError: formal trace does not diverge in simulation: e13seqdet_S50_raw vs e13seqdet_S0_raw

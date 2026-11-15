@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input clk,\n    input shift_ena,\n    input count_ena,\n    input data,\n    output reg [3:0] q\n);\n\n    always @(posedge clk) begin\n        if (shift_ena)\n            q <= {q[2:0], data};\n        else if (count_ena)\n            q <= q - 4'd1;\n    end\n\nendmodule\n```",
+ "secs": 15.54613184928894,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob063_review2015_shiftcount",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input shift_ena,\n    input count_ena,\n    input data,\n    output reg [3:0] q\n);\n\n    always @(posedge clk) begin\n        if (shift_ena)\n            q <= {q[2:0], data};\n        else if (count_ena)\n            q <= q - 4'd1;\n    end\n\nendmodule\n"
+}

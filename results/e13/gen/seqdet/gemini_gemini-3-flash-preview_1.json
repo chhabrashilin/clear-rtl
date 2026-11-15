@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  parameter S0 = 2'b00; // Idle / No bits matched\n  parameter S1 = 2'b01; // \"1\" matched\n  parameter S2 = 2'b10; // \"10\" matched\n  parameter S3 = 2'b11; // \"101\" matched\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      case (state)\n        S0: begin\n          if (din) state <= S1;\n          else     state <= S0;\n        end\n        S1: begin\n          if (din) state <= S1;\n          else     state <= S2;\n        end\n        S2: begin\n          if (din) state <= S3;\n          else     state <= S0;\n        end\n        S3: begin\n          if (din) state <= S1;\n          else     state <= S2;\n        end\n        default: state <= S0;\n      endcase\n    end\n  end\n\n  // Mealy output: match is asserted when we are in state S3 (\"101\") \n  // and the final bit '1' is received.\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n```",
+ "secs": 33.426440715789795,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 350,
+  "totalTokenCount": 1635,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 1103,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  parameter S0 = 2'b00; // Idle / No bits matched\n  parameter S1 = 2'b01; // \"1\" matched\n  parameter S2 = 2'b10; // \"10\" matched\n  parameter S3 = 2'b11; // \"101\" matched\n\n  reg [1:0] state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      case (state)\n        S0: begin\n          if (din) state <= S1;\n          else     state <= S0;\n        end\n        S1: begin\n          if (din) state <= S1;\n          else     state <= S2;\n        end\n        S2: begin\n          if (din) state <= S3;\n          else     state <= S0;\n        end\n        S3: begin\n          if (din) state <= S1;\n          else     state <= S2;\n        end\n        default: state <= S0;\n      endcase\n    end\n  end\n\n  // Mealy output: match is asserted when we are in state S3 (\"101\") \n  // and the final bit '1' is received.\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n"
+}

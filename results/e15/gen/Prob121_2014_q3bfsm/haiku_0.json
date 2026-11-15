@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  wire clk,\n    input  wire reset,\n    input  wire x,\n    output wire z\n);\n\n    localparam [2:0] S0 = 3'b000,\n                     S1 = 3'b001,\n                     S2 = 3'b010,\n                     S3 = 3'b011,\n                     S4 = 3'b100;\n\n    reg [2:0] y, y_next;\n\n    always @(*) begin\n        case (y)\n            S0: y_next = x ? S1 : S0;\n            S1: y_next = x ? S4 : S1;\n            S2: y_next = x ? S1 : S2;\n            S3: y_next = x ? S2 : S1;\n            S4: y_next = x ? S4 : S3;\n            default: y_next = S0;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            y <= S0;\n        else\n            y <= y_next;\n    end\n\n    assign z = (y == S3) || (y == S4);\n\nendmodule\n```",
+ "secs": 8.689971208572388,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob121_2014_q3bfsm",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  wire clk,\n    input  wire reset,\n    input  wire x,\n    output wire z\n);\n\n    localparam [2:0] S0 = 3'b000,\n                     S1 = 3'b001,\n                     S2 = 3'b010,\n                     S3 = 3'b011,\n                     S4 = 3'b100;\n\n    reg [2:0] y, y_next;\n\n    always @(*) begin\n        case (y)\n            S0: y_next = x ? S1 : S0;\n            S1: y_next = x ? S4 : S1;\n            S2: y_next = x ? S1 : S2;\n            S3: y_next = x ? S2 : S1;\n            S4: y_next = x ? S4 : S3;\n            default: y_next = S0;\n        endcase\n    end\n\n    always @(posedge clk) begin\n        if (reset)\n            y <= S0;\n        else\n            y <= y_next;\n    end\n\n    assign z = (y == S3) || (y == S4);\n\nendmodule\n"
+}

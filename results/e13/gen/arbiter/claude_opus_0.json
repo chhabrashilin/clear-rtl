@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] last;\n  reg [3:0] nxt_gnt;\n  reg [1:0] nxt_idx;\n  reg       found;\n  reg [1:0] idx;\n  integer   i;\n\n  always @(*) begin\n    nxt_gnt = 4'b0000;\n    nxt_idx = last;\n    found   = 1'b0;\n    idx     = 2'd0;\n    for (i = 1; i <= 4; i = i + 1) begin\n      idx = last + i;\n      if (!found && req[idx]) begin\n        found   = 1'b1;\n        nxt_gnt = 4'b0001 << idx;\n        nxt_idx = idx;\n      end\n    end\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt  <= 4'b0000;\n      last <= 2'd3;\n    end else begin\n      gnt <= nxt_gnt;\n      if (found)\n        last <= nxt_idx;\n    end\n  end\n\nendmodule\n```",
+ "secs": 22.91308069229126,
+ "cost_usd": 0.0441358,
+ "model_id": "claude-opus-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1443,
+   "outputTokens": 23,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015580000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 1735,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1159,
+   "webSearchRequests": 0,
+   "costUSD": 0.043980000000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1354,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1159,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "arbiter",
+ "family": "claude",
+ "model": "opus",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] last;\n  reg [3:0] nxt_gnt;\n  reg [1:0] nxt_idx;\n  reg       found;\n  reg [1:0] idx;\n  integer   i;\n\n  always @(*) begin\n    nxt_gnt = 4'b0000;\n    nxt_idx = last;\n    found   = 1'b0;\n    idx     = 2'd0;\n    for (i = 1; i <= 4; i = i + 1) begin\n      idx = last + i;\n      if (!found && req[idx]) begin\n        found   = 1'b1;\n        nxt_gnt = 4'b0001 << idx;\n        nxt_idx = idx;\n      end\n    end\n  end\n\n  always @(posedge clk) begin\n    if (rst) begin\n      gnt  <= 4'b0000;\n      last <= 2'd3;\n    end else begin\n      gnt <= nxt_gnt;\n      if (found)\n        last <= nxt_idx;\n    end\n  end\n\nendmodule\n"
+}

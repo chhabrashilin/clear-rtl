@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  wire clk,\n    input  wire a,\n    output reg  q\n);\n\n    reg r;\n\n    always @(posedge clk) begin\n        r <= ~a;\n        q <= r;\n    end\n\nendmodule\n```",
+ "secs": 24.33958673477173,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob098_circuit7",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  wire clk,\n    input  wire a,\n    output reg  q\n);\n\n    reg r;\n\n    always @(posedge clk) begin\n        r <= ~a;\n        q <= r;\n    end\n\nendmodule\n"
+}

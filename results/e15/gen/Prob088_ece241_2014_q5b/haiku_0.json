@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    // One-hot state register: stA = state A, stB = state B\n    reg stA;\n    reg stB;\n\n    // Next-state logic\n    wire nextA = stA & ~x;\n    wire nextB = (stA & x) | stB;\n\n    // Mealy output logic\n    assign z = (stA & x) | (stB & ~x);\n\n    // State register with asynchronous active-high reset into state A\n    always @(posedge clk or posedge areset) begin\n        if (areset) begin\n            stA <= 1'b1;\n            stB <= 1'b0;\n        end else begin\n            stA <= nextA;\n            stB <= nextB;\n        end\n    end\n\nendmodule\n```",
+ "secs": 10.497165203094482,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob088_ece241_2014_q5b",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    // One-hot state register: stA = state A, stB = state B\n    reg stA;\n    reg stB;\n\n    // Next-state logic\n    wire nextA = stA & ~x;\n    wire nextB = (stA & x) | stB;\n\n    // Mealy output logic\n    assign z = (stA & x) | (stB & ~x);\n\n    // State register with asynchronous active-high reset into state A\n    always @(posedge clk or posedge areset) begin\n        if (areset) begin\n            stA <= 1'b1;\n            stB <= 1'b0;\n        end else begin\n            stA <= nextA;\n            stB <= nextB;\n        end\n    end\n\nendmodule\n"
+}

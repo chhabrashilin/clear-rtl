@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output reg timeout\n);\n\n  // Determine the bit-width needed to count up to N\n  // For N=8, we need to count 0 to 8, requiring clog2(N+1) bits.\n  // Using $clog2 for synthesis compatibility.\n  local5: ;\n  localparam COUNT_WIDTH = ($clog2(N + 1) > 0) ? $clog2(N + 1) : 1;\n\n  reg [COUNT_WIDTH-1:0] count;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count   <= {COUNT_WIDTH{1'b0}};\n      timeout <= 1'b0;\n    end else if (kick) begin\n      count   <= {COUNT_WIDTH{1'b0}};\n      timeout <= 1'b0;\n    end else begin\n      if (count < N) begin\n        count <= count + 1'b1;\n      end\n      \n      if (count >= N - 1) begin\n        timeout <= 1'b1;\n      end\n    end\n  end\n\nendmodule\n```",
+ "secs": 14.359117984771729,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 175,
+  "candidatesTokenCount": 293,
+  "totalTokenCount": 468,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 175
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "watchdog",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert timeout if kick has not been asserted for N cycles.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n```\n\nPort notes: kick restarts the watchdog. timeout is the watchdog's output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output reg timeout\n);\n\n  // Determine the bit-width needed to count up to N\n  // For N=8, we need to count 0 to 8, requiring clog2(N+1) bits.\n  // Using $clog2 for synthesis compatibility.\n  local5: ;\n  localparam COUNT_WIDTH = ($clog2(N + 1) > 0) ? $clog2(N + 1) : 1;\n\n  reg [COUNT_WIDTH-1:0] count;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      count   <= {COUNT_WIDTH{1'b0}};\n      timeout <= 1'b0;\n    end else if (kick) begin\n      count   <= {COUNT_WIDTH{1'b0}};\n      timeout <= 1'b0;\n    end else begin\n      if (count < N) begin\n        count <= count + 1'b1;\n      end\n      \n      if (count >= N - 1) begin\n        timeout <= 1'b1;\n      end\n    end\n  end\n\nendmodule\n"
+}

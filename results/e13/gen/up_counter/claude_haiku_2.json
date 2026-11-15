@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n\n  reg [3:0] count_reg;\n\n  always @(posedge clk) begin\n    if (rst)\n      count_reg <= 4'b0000;\n    else if (en)\n      count_reg <= count_reg + 4'b0001;\n    else\n      count_reg <= count_reg;\n  end\n\n  assign count = count_reg;\n\nendmodule\n```",
+ "secs": 5.5223069190979,
+ "cost_usd": 0.00036615,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1454,
+   "outputTokens": 176,
+   "cacheReadInputTokens": 555,
+   "cacheCreationInputTokens": 636,
+   "webSearchRequests": 0,
+   "costUSD": 0.00036615,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 636,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "up_counter",
+ "family": "claude",
+ "model": "haiku",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A 4-bit up-counter. On each rising edge of clk: if rst is high, count becomes 0; otherwise, if en is high, count increases by 1, wrapping from 15 to 0; otherwise count keeps its value. count is the register value itself, with no combinational path from en to count.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n```\n\nPort notes: en is the count enable. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module up_counter (\n  input clk,\n  input rst,\n  input en,\n  output [3:0] count\n);\n\n  reg [3:0] count_reg;\n\n  always @(posedge clk) begin\n    if (rst)\n      count_reg <= 4'b0000;\n    else if (en)\n      count_reg <= count_reg + 4'b0001;\n    else\n      count_reg <= count_reg;\n  end\n\n  assign count = count_reg;\n\nendmodule\n"
+}

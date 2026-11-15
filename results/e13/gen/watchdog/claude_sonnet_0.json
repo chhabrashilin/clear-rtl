@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  reg [31:0] cnt;\n  reg        timeout_r;\n\n  assign timeout = timeout_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt       <= 32'd0;\n      timeout_r <= 1'b0;\n    end else if (kick) begin\n      cnt       <= 32'd0;\n      timeout_r <= 1'b0;\n    end else if (!timeout_r) begin\n      if (cnt >= N - 1) begin\n        timeout_r <= 1'b1;\n      end else begin\n        cnt <= cnt + 32'd1;\n      end\n    end\n  end\n\nendmodule\n```",
+ "secs": 11.804118156433105,
+ "cost_usd": 0.010893399999999998,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1404,
+   "outputTokens": 22,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015140000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 623,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1127,
+   "webSearchRequests": 0,
+   "costUSD": 0.010741999999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 360,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1127,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "watchdog",
+ "family": "claude",
+ "model": "sonnet",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert timeout if kick has not been asserted for N cycles.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n```\n\nPort notes: kick restarts the watchdog. timeout is the watchdog's output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module watchdog #(parameter N = 8) (\n  input clk,\n  input rst,\n  input kick,\n  output timeout\n);\n\n  reg [31:0] cnt;\n  reg        timeout_r;\n\n  assign timeout = timeout_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      cnt       <= 32'd0;\n      timeout_r <= 1'b0;\n    end else if (kick) begin\n      cnt       <= 32'd0;\n      timeout_r <= 1'b0;\n    end else if (!timeout_r) begin\n      if (cnt >= N - 1) begin\n        timeout_r <= 1'b1;\n      end else begin\n        cnt <= cnt + 32'd1;\n      end\n    end\n  end\n\nendmodule\n"
+}

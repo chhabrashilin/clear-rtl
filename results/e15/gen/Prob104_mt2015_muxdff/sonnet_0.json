@@ -1,0 +1,10 @@
+{
+ "text": "The submodule is a single flip-flop with a 2:1 mux in front of it. When `L` is high it loads `r_in`, otherwise it loads `q_in`.\n\n```verilog\nmodule TopModule (\n    input clk,\n    input L,\n    input q_in,\n    input r_in,\n    output reg Q\n);\n\n  always @(posedge clk) begin\n    Q <= L ? r_in : q_in;\n  end\n\nendmodule\n```",
+ "secs": 9.375900268554688,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob104_mt2015_muxdff",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input L,\n    input q_in,\n    input r_in,\n    output reg Q\n);\n\n  always @(posedge clk) begin\n    Q <= L ? r_in : q_in;\n  end\n\nendmodule\n"
+}

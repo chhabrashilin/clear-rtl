@@ -1,0 +1,31 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [2:0] hist;\n  reg       match_r;\n\n  assign match = match_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      hist    <= 3'b000;\n      match_r <= 1'b0;\n    end else begin\n      // hist holds the previous three bits, oldest in hist[2].\n      // A match occurs when those three bits are 1,0,1 and din is 1.\n      match_r <= (hist == 3'b101) && din;\n      hist    <= {hist[1:0], din};\n    end\n  end\n\nendmodule\n```",
+ "secs": 8.762463808059692,
+ "cost_usd": 0.00075,
+ "model_id": "claude-haiku-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1401,
+   "outputTokens": 763,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1142,
+   "webSearchRequests": 0,
+   "costUSD": 0.00075,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 519,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1142,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "seqdet",
+ "family": "claude",
+ "model": "haiku",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  reg [2:0] hist;\n  reg       match_r;\n\n  assign match = match_r;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      hist    <= 3'b000;\n      match_r <= 1'b0;\n    end else begin\n      // hist holds the previous three bits, oldest in hist[2].\n      // A match occurs when those three bits are 1,0,1 and din is 1.\n      match_r <= (hist == 3'b101) && din;\n      hist    <= {hist[1:0], din};\n    end\n  end\n\nendmodule\n"
+}

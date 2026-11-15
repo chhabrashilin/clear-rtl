@@ -1,0 +1,80 @@
+﻿cached enum_nocat_claude_sonnet.json
+cached enum_cat_claude_sonnet.json
+fifo enum nocat gemini gemini-3-flash-preview: 3 readings, 52 s
+fifo enum cat gemini gemini-3-flash-preview: 6 readings, 60 s
+cached enum_nocat_claude_sonnet.json
+cached enum_cat_claude_sonnet.json
+watchdog enum nocat gemini gemini-3-flash-preview: 6 readings, 76 s
+watchdog enum cat gemini gemini-3-flash-preview: 8 readings, 40 s
+cached enum_nocat_claude_sonnet.json
+cached enum_cat_claude_sonnet.json
+arbiter enum nocat gemini gemini-3-flash-preview: 4 readings, 116 s
+arbiter enum cat gemini gemini-3-flash-preview: 5 readings, 111 s
+cached enum_nocat_claude_sonnet.json
+cached enum_cat_claude_sonnet.json
+seqdet enum nocat gemini gemini-3-flash-preview: 4 readings, 108 s
+seqdet enum cat gemini gemini-3-flash-preview: 8 readings, 85 s
+cached enum_nocat_claude_sonnet.json
+cached enum_cat_claude_sonnet.json
+s2p enum nocat gemini gemini-3-flash-preview: 6 readings, 80 s
+s2p enum cat gemini gemini-3-flash-preview: 12 readings, 82 s
+edge_detect enum nocat claude sonnet: 9 readings, 20 s
+FAILED edge_detect claude sonnet cat: [WinError 1455] The paging file is too small for this operation to complete
+edge_detect enum nocat gemini gemini-3-flash-preview: 6 readings, 43 s
+edge_detect enum cat gemini gemini-3-flash-preview: 6 readings, 14 s
+counter enum nocat claude sonnet: 6 readings, 27 s
+counter enum cat claude sonnet: 8 readings, 24 s
+FAILED counter gemini gemini-3-flash-preview nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED counter gemini gemini-3-flash-preview cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter claude sonnet nocat: Expecting value: line 1 column 1 (char 0)
+FAILED up_counter claude sonnet cat: [WinError 1455] The paging file is too small for this operation to complete
+FAILED up_counter gemini gemini-3-flash-preview nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED up_counter gemini gemini-3-flash-preview cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+load_reg enum nocat claude sonnet: 4 readings, 14 s
+load_reg enum cat claude sonnet: 2 readings, 14 s
+load_reg enum nocat gemini gemini-3-flash-preview: 3 readings, 805 s
+load_reg enum cat gemini gemini-3-flash-preview: 4 readings, 170 s
+majority enum nocat claude sonnet: 4 readings, 16 s
+majority enum cat claude sonnet: 5 readings, 16 s
+FAILED majority gemini gemini-3-flash-preview nocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED majority gemini gemini-3-flash-preview cat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+cached param_nocat_claude_sonnet.json
+cached param_cat_claude_sonnet.json
+FAILED fifo gemini gemini-3-flash-preview pnocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED fifo gemini gemini-3-flash-preview pcat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+cached param_nocat_claude_sonnet.json
+cached param_cat_claude_sonnet.json
+FAILED watchdog gemini gemini-3-flash-preview pnocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED watchdog gemini gemini-3-flash-preview pcat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+cached param_nocat_claude_sonnet.json
+cached param_cat_claude_sonnet.json
+FAILED arbiter gemini gemini-3-flash-preview pnocat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+FAILED arbiter gemini gemini-3-flash-preview pcat: HTTP Error 429: Too Many Requests (not cached; rerun to retry)
+seqdet param pnocat claude sonnet: 1518 chars, 22 s
+seqdet param pcat claude sonnet: 1453 chars, 18 s
+FAILED seqdet gemini gemini-3-flash-preview pnocat: [WinError 10054] An existing connection was forcibly closed by the remote host (not cached; rerun to retry)
+FAILED seqdet gemini gemini-3-flash-preview pcat: [WinError 10054] An existing connection was forcibly closed by the remote host (not cached; rerun to retry)
+s2p param pnocat claude sonnet: 1312 chars, 22 s
+s2p param pcat claude sonnet: 1699 chars, 19 s
+FAILED s2p gemini gemini-3-flash-preview pnocat: [WinError 10054] An existing connection was forcibly closed by the remote host (not cached; rerun to retry)
+s2p param pcat gemini gemini-3-flash-preview: 2672 chars, 983 s
+edge_detect param pnocat claude sonnet: 1019 chars, 20 s
+edge_detect param pcat claude sonnet: 1065 chars, 17 s
+edge_detect param pnocat gemini gemini-3-flash-preview: 1406 chars, 742 s
+edge_detect param pcat gemini gemini-3-flash-preview: 1790 chars, 758 s
+counter param pnocat claude sonnet: 1707 chars, 16 s
+counter param pcat claude sonnet: 1121 chars, 11 s
+counter param pnocat gemini gemini-3-flash-preview: 1285 chars, 74 s
+counter param pcat gemini gemini-3-flash-preview: 1830 chars, 71 s
+up_counter param pnocat claude sonnet: 767 chars, 16 s
+up_counter param pcat claude sonnet: 782 chars, 15 s
+up_counter param pnocat gemini gemini-3-flash-preview: 1226 chars, 183 s
+up_counter param pcat gemini gemini-3-flash-preview: 1283 chars, 111 s
+load_reg param pnocat claude sonnet: 475 chars, 29 s
+load_reg param pcat claude sonnet: 726 chars, 32 s
+load_reg param pnocat gemini gemini-3-flash-preview: 929 chars, 120 s
+load_reg param pcat gemini gemini-3-flash-preview: 1031 chars, 104 s
+majority param pnocat claude sonnet: 1222 chars, 15 s
+majority param pcat claude sonnet: 882 chars, 17 s
+majority param pnocat gemini gemini-3-flash-preview: 1539 chars, 94 s
+majority param pcat gemini gemini-3-flash-preview: 1590 chars, 58 s

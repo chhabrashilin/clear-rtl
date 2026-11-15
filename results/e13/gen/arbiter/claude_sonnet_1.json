@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] last;\n\n  always @* begin\n    gnt = 4'b0000;\n    case (last)\n      2'd0: begin\n        if      (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n      end\n      2'd1: begin\n        if      (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n      end\n      2'd2: begin\n        if      (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n      end\n      default: begin\n        if      (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n      end\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst)\n      last <= 2'd3;\n    else begin\n      if (gnt[0]) last <= 2'd0;\n      else if (gnt[1]) last <= 2'd1;\n      else if (gnt[2]) last <= 2'd2;\n      else if (gnt[3]) last <= 2'd3;\n    end\n  end\n\nendmodule\n```",
+ "secs": 12.666934967041016,
+ "cost_usd": 0.012109799999999999,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1443,
+   "outputTokens": 23,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.00015580000000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 731,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1160,
+   "webSearchRequests": 0,
+   "costUSD": 0.011954,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 123,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1160,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "arbiter",
+ "family": "claude",
+ "model": "sonnet",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output reg [3:0] gnt\n);\n\n  reg [1:0] last;\n\n  always @* begin\n    gnt = 4'b0000;\n    case (last)\n      2'd0: begin\n        if      (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n      end\n      2'd1: begin\n        if      (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n      end\n      2'd2: begin\n        if      (req[3]) gnt = 4'b1000;\n        else if (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n      end\n      default: begin\n        if      (req[0]) gnt = 4'b0001;\n        else if (req[1]) gnt = 4'b0010;\n        else if (req[2]) gnt = 4'b0100;\n        else if (req[3]) gnt = 4'b1000;\n      end\n    endcase\n  end\n\n  always @(posedge clk) begin\n    if (rst)\n      last <= 2'd3;\n    else begin\n      if (gnt[0]) last <= 2'd0;\n      else if (gnt[1]) last <= 2'd1;\n      else if (gnt[2]) last <= 2'd2;\n      else if (gnt[3]) last <= 2'd3;\n    end\n  end\n\nendmodule\n"
+}

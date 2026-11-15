@@ -1,0 +1,45 @@
+{
+ "fifo4/raw": {
+  "ooh": "CAP_MINUS_ONE",
+  "status": "abstain",
+  "questions": 3,
+  "in_hypothesis_cost": {
+   "in_h_flagged": 0,
+   "in_h_sessions": 8,
+   "questions_added": 8
+  }
+ },
+ "wdt8/raw": {
+  "ooh": "N",
+  "status": "abstain",
+  "questions": 1,
+  "in_hypothesis_cost": {
+   "in_h_flagged": 0,
+   "in_h_sessions": 4,
+   "questions_added": 4
+  }
+ },
+ "arb4/raw": {
+  "ooh": "DESCEND",
+  "status": "identified",
+  "questions": 2,
+  "matched_class": "conventional",
+  "pool": 120,
+  "pool_exposing": 11,
+  "catch_1": 0.09166666666666666,
+  "catch_2": 0.1749305555555556,
+  "catch_3": 0.2505619212962963,
+  "shortest_exposing": 2,
+  "mutant_confirmation": {
+   "mutant": "DESCEND",
+   "question_cycles": 1,
+   "caught": true,
+   "intent_matches_mutant": true
+  },
+  "in_hypothesis_cost": {
+   "in_h_flagged": 0,
+   "in_h_sessions": 16,
+   "questions_added": 16
+  }
+ }
+}

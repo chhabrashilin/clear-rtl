@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  j,\n    input  k,\n    output out\n);\n\n    localparam OFF = 1'b0;\n    localparam ON  = 1'b1;\n\n    reg state, next_state;\n\n    // State register with synchronous active-high reset\n    always @(posedge clk) begin\n        if (reset)\n            state <= OFF;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            OFF: next_state = j ? ON  : OFF;\n            ON:  next_state = k ? OFF : ON;\n            default: next_state = OFF;\n        endcase\n    end\n\n    // Moore output: depends only on current state\n    assign out = (state == ON);\n\nendmodule\n```",
+ "secs": 8.911729574203491,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob111_fsm2s",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  j,\n    input  k,\n    output out\n);\n\n    localparam OFF = 1'b0;\n    localparam ON  = 1'b1;\n\n    reg state, next_state;\n\n    // State register with synchronous active-high reset\n    always @(posedge clk) begin\n        if (reset)\n            state <= OFF;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            OFF: next_state = j ? ON  : OFF;\n            ON:  next_state = k ? OFF : ON;\n            default: next_state = OFF;\n        endcase\n    end\n\n    // Moore output: depends only on current state\n    assign out = (state == ON);\n\nendmodule\n"
+}

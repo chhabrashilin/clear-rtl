@@ -1,0 +1,138 @@
+[
+ {
+  "depth": 4,
+  "export_s": 4.448893423999834,
+  "dprove": {
+   "verdict": "proved",
+   "secs": 58.280294629999844,
+   "tail": [
+    "Invariant F[11] : 127 clauses with 0 flops (out of 54) (cex = 0, ave = 7.11)",
+    "Verification of invariant with 127 clauses was successful.  Time =     0.01 sec",
+    "Networks are equivalent.  Time =    57.22 sec"
+   ]
+  },
+  "scorr_pdr": {
+   "verdict": "proved",
+   "secs": 0.4457362680004735,
+   "tail": [
+    "Invariant F[9] : 112 clauses with 0 flops (out of 55) (cex = 0, ave = 6.18)",
+    "Verification of invariant with 112 clauses was successful.  Time =     0.01 sec",
+    "Property proved.  Time =     0.30 sec"
+   ]
+  },
+  "ind2": {
+   "verdict": "undecided",
+   "secs": 0.07271693700022297,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 2\"",
+    "Networks are UNDECIDED.  Time =     0.02 sec"
+   ]
+  },
+  "ind5": {
+   "verdict": "undecided",
+   "secs": 0.09764864900171233,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 5\"",
+    "Networks are UNDECIDED.  Time =     0.02 sec"
+   ]
+  },
+  "ind10": {
+   "verdict": "undecided",
+   "secs": 0.08626120299959439,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 10\"",
+    "Networks are UNDECIDED.  Time =     0.03 sec"
+   ]
+  }
+ },
+ {
+  "depth": 16,
+  "export_s": 1.2008433000009973,
+  "dprove": {
+   "verdict": "proved",
+   "secs": 112.26318217799962,
+   "tail": [
+    "Invariant F[36] : 1428 clauses with 0 flops (out of 160) (cex = 0, ave = 16.77)",
+    "Verification of invariant with 1428 clauses was successful.  Time =     0.70 sec",
+    "Networks are equivalent.  Time =   110.47 sec"
+   ]
+  },
+  "scorr_pdr": {
+   "verdict": "proved",
+   "secs": 23.363417058000778,
+   "tail": [
+    "Invariant F[35] : 1252 clauses with 0 flops (out of 161) (cex = 0, ave = 14.44)",
+    "Verification of invariant with 1252 clauses was successful.  Time =     0.12 sec",
+    "Property proved.  Time =    21.62 sec"
+   ]
+  },
+  "ind2": {
+   "verdict": "undecided",
+   "secs": 0.11341300599997339,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 2\"",
+    "Networks are UNDECIDED.  Time =     0.04 sec"
+   ]
+  },
+  "ind5": {
+   "verdict": "undecided",
+   "secs": 0.1205787919989234,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 5\"",
+    "Networks are UNDECIDED.  Time =     0.05 sec"
+   ]
+  },
+  "ind10": {
+   "verdict": "undecided",
+   "secs": 0.1303428499995789,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 10\"",
+    "Networks are UNDECIDED.  Time =     0.06 sec"
+   ]
+  }
+ },
+ {
+  "depth": 64,
+  "export_s": 5.97238580299927,
+  "dprove": {
+   "verdict": "timeout",
+   "secs": 900.9772828669993,
+   "tail": [
+    "TIMEOUT"
+   ]
+  },
+  "scorr_pdr": {
+   "verdict": "undecided",
+   "secs": 844.4303400500012,
+   "tail": [
+    " 54 : ... 103 65 134 104 131 79 389 546 740 877 1374 2233 3237 8357      17   459    839.61 sec",
+    "Reached timeout (840 seconds) in frame 54.",
+    "Property UNDECIDED.  Time =   841.09 sec"
+   ]
+  },
+  "ind2": {
+   "verdict": "undecided",
+   "secs": 0.6356123090008623,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 2\"",
+    "Networks are UNDECIDED.  Time =     0.10 sec"
+   ]
+  },
+  "ind5": {
+   "verdict": "undecided",
+   "secs": 0.14144490500257234,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 5\"",
+    "Networks are UNDECIDED.  Time =     0.07 sec"
+   ]
+  },
+  "ind10": {
+   "verdict": "undecided",
+   "secs": 0.3481075010022323,
+   "tail": [
+    "======== ABC command line \"read_aiger miter.aig; ind -F 10\"",
+    "Networks are UNDECIDED.  Time =     0.25 sec"
+   ]
+  }
+ }
+]

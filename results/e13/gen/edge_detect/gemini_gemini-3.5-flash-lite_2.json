@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output reg rise\n);\n\n  reg sig_dly;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sig_dly <= 1'b0;\n      rise    <= 1'b0;\n    end else begin\n      sig_dly <= sig;\n      rise    <= sig && !sig_dly;\n    end\n  end\n\nendmodule\n```",
+ "secs": 13.97186827659607,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 172,
+  "candidatesTokenCount": 121,
+  "totalTokenCount": 293,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 172
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "edge_detect",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Generate a one-cycle pulse on rise whenever the input sig goes from 0 to 1.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output rise\n);\n```\n\nPort notes: sig is synchronous to clk. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module edge_detect (\n  input clk,\n  input rst,\n  input sig,\n  output reg rise\n);\n\n  reg sig_dly;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      sig_dly <= 1'b0;\n      rise    <= 1'b0;\n    end else begin\n      sig_dly <= sig;\n      rise    <= sig && !sig_dly;\n    end\n  end\n\nendmodule\n"
+}

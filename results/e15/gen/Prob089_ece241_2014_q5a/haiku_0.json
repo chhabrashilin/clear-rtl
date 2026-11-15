@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    localparam [1:0] A = 2'd0,  // No 1 seen yet: pass bits through (output 0)\n                     C = 2'd1,  // 1 seen, last output bit 1\n                     D = 2'd2;  // 1 seen, last output bit 0\n\n    reg [1:0] state, next_state;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    always @(*) begin\n        case (state)\n            A: next_state = x ? C : A;\n            C: next_state = x ? D : C;\n            D: next_state = x ? D : C;\n            default: next_state = A;\n        endcase\n    end\n\n    assign z = (state == C);\n\nendmodule\n```",
+ "secs": 23.00381875038147,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob089_ece241_2014_q5a",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  areset,\n    input  x,\n    output z\n);\n\n    localparam [1:0] A = 2'd0,  // No 1 seen yet: pass bits through (output 0)\n                     C = 2'd1,  // 1 seen, last output bit 1\n                     D = 2'd2;  // 1 seen, last output bit 0\n\n    reg [1:0] state, next_state;\n\n    always @(posedge clk or posedge areset) begin\n        if (areset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    always @(*) begin\n        case (state)\n            A: next_state = x ? C : A;\n            C: next_state = x ? D : C;\n            D: next_state = x ? D : C;\n            default: next_state = A;\n        endcase\n    end\n\n    assign z = (state == C);\n\nendmodule\n"
+}

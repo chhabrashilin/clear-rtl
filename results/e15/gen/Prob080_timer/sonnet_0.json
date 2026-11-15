@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input        clk,\n    input        load,\n    input  [9:0] data,\n    output       tc\n);\n\n    reg [9:0] cnt;\n\n    always @(posedge clk) begin\n        if (load)\n            cnt <= data;\n        else if (cnt != 10'd0)\n            cnt <= cnt - 10'd1;\n    end\n\n    assign tc = (cnt == 10'd0);\n\nendmodule\n```",
+ "secs": 14.450297832489014,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob080_timer",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input        clk,\n    input        load,\n    input  [9:0] data,\n    output       tc\n);\n\n    reg [9:0] cnt;\n\n    always @(posedge clk) begin\n        if (load)\n            cnt <= data;\n        else if (cnt != 10'd0)\n            cnt <= cnt - 10'd1;\n    end\n\n    assign tc = (cnt == 10'd0);\n\nendmodule\n"
+}

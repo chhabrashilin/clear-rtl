@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  // The base register points to the requester with the current highest priority.\n  // This register is maintained as a one-hot vector.\n  reg [3:0] base;\n\n  // We concatenate the request vector to itself to handle the round-robin wrapping.\n  // Using the subtraction trick (double_req & ~(double_req - base)) isolates the \n  // first set bit in double_req at or after the single set bit in base.\n  wire [7:0] double_req = {req, req};\n  wire [7:0] double_gnt = double_req & ~(double_req - base);\n\n  // The resulting grant is the logical OR of the two halves of the double_gnt vector.\n  assign gnt = double_gnt[7:4] | double_gnt[3:0];\n\n  // Priority state update logic.\n  always @(posedge clk) begin\n    if (rst) begin\n      // On reset, requester 0 has the highest priority.\n      base <= 4'b0001;\n    end else if (|gnt) begin\n      // If a grant is made, the next highest priority is the bit after the current grant.\n      // This ensures the requester that was just granted becomes the lowest priority.\n      base <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n```",
+ "secs": 97.22245788574219,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 217,
+  "candidatesTokenCount": 359,
+  "totalTokenCount": 21334,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 217
+   }
+  ],
+  "thoughtsTokenCount": 20758,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "arbiter",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  // The base register points to the requester with the current highest priority.\n  // This register is maintained as a one-hot vector.\n  reg [3:0] base;\n\n  // We concatenate the request vector to itself to handle the round-robin wrapping.\n  // Using the subtraction trick (double_req & ~(double_req - base)) isolates the \n  // first set bit in double_req at or after the single set bit in base.\n  wire [7:0] double_req = {req, req};\n  wire [7:0] double_gnt = double_req & ~(double_req - base);\n\n  // The resulting grant is the logical OR of the two halves of the double_gnt vector.\n  assign gnt = double_gnt[7:4] | double_gnt[3:0];\n\n  // Priority state update logic.\n  always @(posedge clk) begin\n    if (rst) begin\n      // On reset, requester 0 has the highest priority.\n      base <= 4'b0001;\n    end else if (|gnt) begin\n      // If a grant is made, the next highest priority is the bit after the current grant.\n      // This ensures the requester that was just granted becomes the lowest priority.\n      base <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n"
+}

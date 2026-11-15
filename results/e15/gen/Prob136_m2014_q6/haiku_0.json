@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  reset,\n    input  w,\n    output z\n);\n\n    localparam [2:0] A = 3'd0,\n                     B = 3'd1,\n                     C = 3'd2,\n                     D = 3'd3,\n                     E = 3'd4,\n                     F = 3'd5;\n\n    reg [2:0] state, next_state;\n\n    // State register (synchronous reset)\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            A: next_state = w ? A : B;\n            B: next_state = w ? D : C;\n            C: next_state = w ? D : E;\n            D: next_state = w ? A : F;\n            E: next_state = w ? D : E;\n            F: next_state = w ? D : C;\n            default: next_state = A;\n        endcase\n    end\n\n    // Moore output: z is 1 in states E and F\n    assign z = (state == E) || (state == F);\n\nendmodule\n```",
+ "secs": 10.721877574920654,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob136_m2014_q6",
+ "model": "haiku",
+ "k": 0,
+ "code": "module TopModule (\n    input  clk,\n    input  reset,\n    input  w,\n    output z\n);\n\n    localparam [2:0] A = 3'd0,\n                     B = 3'd1,\n                     C = 3'd2,\n                     D = 3'd3,\n                     E = 3'd4,\n                     F = 3'd5;\n\n    reg [2:0] state, next_state;\n\n    // State register (synchronous reset)\n    always @(posedge clk) begin\n        if (reset)\n            state <= A;\n        else\n            state <= next_state;\n    end\n\n    // Next-state logic\n    always @(*) begin\n        case (state)\n            A: next_state = w ? A : B;\n            B: next_state = w ? D : C;\n            C: next_state = w ? D : E;\n            D: next_state = w ? A : F;\n            E: next_state = w ? D : E;\n            F: next_state = w ? D : C;\n            default: next_state = A;\n        endcase\n    end\n\n    // Moore output: z is 1 in states E and F\n    assign z = (state == E) || (state == F);\n\nendmodule\n"
+}

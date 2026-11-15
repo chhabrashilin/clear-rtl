@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  // State encoding for the sequence \"1011\"\n  parameter S_IDLE = 3'b000;\n  parameter S_1    = 3'b001;\n  parameter S_10   = 3'b010;\n  parameter S_101  = 3'b011;\n  parameter S_1011 = 3'b100;\n\n  reg [2:0] state, next_state;\n\n  // State transition logic\n  always @(*) begin\n    case (state)\n      S_IDLE: next_state = din ? S_1 : S_IDLE;\n      S_1:    next_state = din ? S_1 : S_10;\n      S_10:   next_state = din ? S_101 : S_IDLE;\n      S_101:  next_state = din ? S_1011 : S_10;\n      S_1011: next_state = din ? S_1 : S_10; // Overlapping sequence support\n      default: next_state = S_IDLE;\n    endcase\n  end\n\n  // Sequential state register\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_IDLE;\n    end else begin\n      state <= next_state;\n    end\n  end\n\n  // Output logic\n  assign match = (state == S_1011);\n\nendmodule\n```",
+ "secs": 2.0328574180603027,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 384,
+  "totalTokenCount": 566,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 0,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  // State encoding for the sequence \"1011\"\n  parameter S_IDLE = 3'b000;\n  parameter S_1    = 3'b001;\n  parameter S_10   = 3'b010;\n  parameter S_101  = 3'b011;\n  parameter S_1011 = 3'b100;\n\n  reg [2:0] state, next_state;\n\n  // State transition logic\n  always @(*) begin\n    case (state)\n      S_IDLE: next_state = din ? S_1 : S_IDLE;\n      S_1:    next_state = din ? S_1 : S_10;\n      S_10:   next_state = din ? S_101 : S_IDLE;\n      S_101:  next_state = din ? S_1011 : S_10;\n      S_1011: next_state = din ? S_1 : S_10; // Overlapping sequence support\n      default: next_state = S_IDLE;\n    endcase\n  end\n\n  // Sequential state register\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S_IDLE;\n    end else begin\n      state <= next_state;\n    end\n  end\n\n  // Output logic\n  assign match = (state == S_1011);\n\nendmodule\n"
+}

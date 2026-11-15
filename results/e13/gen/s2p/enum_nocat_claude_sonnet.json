@@ -1,0 +1,55 @@
+{
+ "text": "Open points in the spec:\n\n1. **Bit order:** the spec doesn't say whether the first bit received is the MSB (`dout[7]`) or the LSB (`dout[0]`).\n2. **Valid timing:** `valid` could be registered, rising the cycle after the 8th accepted bit. It could also be combinational, high in the same cycle as the 8th bit with `dout` including the current `din`.\n3. **Valid duration:** `valid` could be a one-cycle pulse. It could also be held until the next accepted bit begins a new byte.\n4. **`dout` after the byte completes:** the spec doesn't say whether it keeps shifting or is held. Because `dout` only matters while `valid` is high, the readings below simply let it shift on later accepted bits.\n5. **Back-to-back bytes:** a bit accepted in the cycle where `valid` is high could start the next byte, which is what these readings assume. Other designs could drop or stall it.\n6. **Reset:** reset clears the bit count, the shift register and `valid`, so any partial byte is discarded.\n\nReadings:\n\n- **s2p_r1:** MSB-first, registered `valid` pulse for one cycle after the 8th bit.\n- **s2p_r2:** LSB-first, registered `valid` pulse for one cycle after the 8th bit.\n- **s2p_r3:** MSB-first, registered `valid` set after the 8th bit and held until the next accepted bit.\n- **s2p_r4:** LSB-first, registered `valid` set after the 8th bit and held until the next accepted bit.\n- **s2p_r5:** MSB-first, combinational `valid` in the same cycle as the 8th bit, with `dout = {sh[6:0], din}`.\n- **s2p_r6:** LSB-first, combinational `valid` in the same cycle as the 8th bit, with `dout = {din, sh[7:1]}`.\n\n```verilog\n// r1: MSB-first, registered 1-cycle valid pulse\nmodule s2p_r1 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else begin\n      v <= 1'b0;\n      if (din_valid) begin\n        sh <= {sh[6:0], din};\n        cnt <= cnt + 3'd1;\n        if (cnt == 3'd7) v <= 1'b1;\n      end\n    end\n  end\nendmodule\n\n// r2: LSB-first, registered 1-cycle valid pulse\nmodule s2p_r2 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else begin\n      v <= 1'b0;\n      if (din_valid) begin\n        sh <= {din, sh[7:1]};\n        cnt <= cnt + 3'd1;\n        if (cnt == 3'd7) v <= 1'b1;\n      end\n    end\n  end\nendmodule\n\n// r3: MSB-first, registered valid held until next accepted bit\nmodule s2p_r3 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else if (din_valid) begin\n      sh <= {sh[6:0], din};\n      cnt <= cnt + 3'd1;\n      v <= (cnt == 3'd7);\n    end\n  end\nendmodule\n\n// r4: LSB-first, registered valid held until next accepted bit\nmodule s2p_r4 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else if (din_valid) begin\n      sh <= {din, sh[7:1]};\n      cnt <= cnt + 3'd1;\n      v <= (cnt == 3'd7);\n    end\n  end\nendmodule\n\n// r5: MSB-first, combinational valid in the cycle of the 8th bit\nmodule s2p_r5 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  assign valid = din_valid && (cnt == 3'd7);\n  assign dout = {sh[6:0], din};\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0;\n    end else if (din_valid) begin\n      sh <= {sh[6:0], din};\n      cnt <= cnt + 3'd1;\n    end\n  end\nendmodule\n\n// r6: LSB-first, combinational valid in the cycle of the 8th bit\nmodule s2p_r6 (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  assign valid = din_valid && (cnt == 3'd7);\n  assign dout = {din, sh[7:1]};\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0;\n    end else if (din_valid) begin\n      sh <= {din, sh[7:1]};\n      cnt <= cnt + 3'd1;\n    end\n  end\nendmodule\n```",
+ "secs": 25.29803991317749,
+ "cost_usd": 0.0385466,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1541,
+   "outputTokens": 297,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0003026,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 273,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 3320,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 1260,
+   "webSearchRequests": 0,
+   "costUSD": 0.038244,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 1118,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 1260,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "s2p",
+ "family": "claude",
+ "model": "sonnet",
+ "k": "nocat",
+ "prompt": "Here is a hardware specification.\n\nSpecification: Collect 8 serial input bits into a byte. Assert valid when a complete byte is available on dout.\n\nModule header:\n\n```verilog\nmodule s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n```\n\nPort notes: din is a serial data bit, taken only in cycles where din_valid is high. dout is the received byte and is meaningful only while valid is high. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nFind the points where this specification leaves cycle-level behavior open: places where two competent engineers could write designs that behave differently on the same input sequence, each defensible from the text.\n\nThen write one synthesizable Verilog-2005 module per distinct reading, up to 12 readings, covering the combinations you consider plausible. Name them s2p_r1, s2p_r2, and so on. Each must keep exactly the header's ports and parameters (outputs may be declared as reg). Respond with one line per reading describing it, then a single ```verilog code block that contains all the modules.",
+ "code": "",
+ "readings": [
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else begin\n      v <= 1'b0;\n      if (din_valid) begin\n        sh <= {sh[6:0], din};\n        cnt <= cnt + 3'd1;\n        if (cnt == 3'd7) v <= 1'b1;\n      end\n    end\n  end\nendmodule\n",
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else begin\n      v <= 1'b0;\n      if (din_valid) begin\n        sh <= {din, sh[7:1]};\n        cnt <= cnt + 3'd1;\n        if (cnt == 3'd7) v <= 1'b1;\n      end\n    end\n  end\nendmodule\n",
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else if (din_valid) begin\n      sh <= {sh[6:0], din};\n      cnt <= cnt + 3'd1;\n      v <= (cnt == 3'd7);\n    end\n  end\nendmodule\n",
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  reg v;\n  assign dout = sh;\n  assign valid = v;\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0; v <= 1'b0;\n    end else if (din_valid) begin\n      sh <= {din, sh[7:1]};\n      cnt <= cnt + 3'd1;\n      v <= (cnt == 3'd7);\n    end\n  end\nendmodule\n",
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  assign valid = din_valid && (cnt == 3'd7);\n  assign dout = {sh[6:0], din};\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0;\n    end else if (din_valid) begin\n      sh <= {sh[6:0], din};\n      cnt <= cnt + 3'd1;\n    end\n  end\nendmodule\n",
+  "module s2p (\n  input clk,\n  input rst,\n  input din,\n  input din_valid,\n  output [7:0] dout,\n  output valid\n);\n  reg [7:0] sh;\n  reg [2:0] cnt;\n  assign valid = din_valid && (cnt == 3'd7);\n  assign dout = {din, sh[7:1]};\n  always @(posedge clk) begin\n    if (rst) begin\n      sh <= 8'd0; cnt <= 3'd0;\n    end else if (din_valid) begin\n      sh <= {din, sh[7:1]};\n      cnt <= cnt + 3'd1;\n    end\n  end\nendmodule\n"
+ ]
+}

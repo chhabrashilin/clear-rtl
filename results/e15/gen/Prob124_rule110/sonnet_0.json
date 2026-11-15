@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input              clk,\n    input              load,\n    input      [511:0] data,\n    output reg [511:0] q\n);\n\n    wire [511:0] l = {1'b0, q[511:1]};   // q[i+1]\n    wire [511:0] c = q;                  // q[i]\n    wire [511:0] r = {q[510:0], 1'b0};   // q[i-1]\n\n    wire [511:0] next_q = (c ^ r) | (~l & c);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next_q;\n    end\n\nendmodule\n```",
+ "secs": 10.417267084121704,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob124_rule110",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input              clk,\n    input              load,\n    input      [511:0] data,\n    output reg [511:0] q\n);\n\n    wire [511:0] l = {1'b0, q[511:1]};   // q[i+1]\n    wire [511:0] c = q;                  // q[i]\n    wire [511:0] r = {q[510:0], 1'b0};   // q[i-1]\n\n    wire [511:0] next_q = (c ^ r) | (~l & c);\n\n    always @(posedge clk) begin\n        if (load)\n            q <= data;\n        else\n            q <= next_q;\n    end\n\nendmodule\n"
+}

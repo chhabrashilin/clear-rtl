@@ -1,0 +1,24 @@
+{
+ "text": "```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      q <= 8'b0;\n    end else if (load) begin\n      q <= d;\n    end\n  end\n\nendmodule\n```",
+ "secs": 9.190051555633545,
+ "model_id": "gemini-3.5-flash-lite",
+ "usage": {
+  "promptTokenCount": 218,
+  "candidatesTokenCount": 102,
+  "totalTokenCount": 320,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 218
+   }
+  ],
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "load_reg",
+ "family": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: An 8-bit register. On each rising edge of clk: if rst is high, q becomes 0; otherwise, if load is high, q takes the value of d; otherwise q keeps its value. q is the register output.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output [7:0] q\n);\n```\n\nPort notes: d is the data input. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  always @(posedge clk) begin\n    if (rst) begin\n      q <= 8'b0;\n    end else if (load) begin\n      q <= d;\n    end\n  end\n\nendmodule\n"
+}

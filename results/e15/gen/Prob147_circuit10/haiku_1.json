@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output q,\n    output state\n);\n\n    reg state_reg;\n\n    // Flip-flop: next state is the majority of (a, b, state),\n    // i.e., the carry-out of a full adder.\n    always @(posedge clk) begin\n        state_reg <= (a & b) | (a & state_reg) | (b & state_reg);\n    end\n\n    assign state = state_reg;\n\n    // Combinational output depends on the state and the current inputs.\n    assign q = state_reg ? ~(a ^ b) : (~a & b);\n\nendmodule\n```",
+ "secs": 18.41259264945984,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob147_circuit10",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output q,\n    output state\n);\n\n    reg state_reg;\n\n    // Flip-flop: next state is the majority of (a, b, state),\n    // i.e., the carry-out of a full adder.\n    always @(posedge clk) begin\n        state_reg <= (a & b) | (a & state_reg) | (b & state_reg);\n    end\n\n    assign state = state_reg;\n\n    // Combinational output depends on the state and the current inputs.\n    assign q = state_reg ? ~(a ^ b) : (~a & b);\n\nendmodule\n"
+}

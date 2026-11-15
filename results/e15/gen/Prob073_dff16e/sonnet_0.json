@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input        clk,\n    input        resetn,\n    input  [1:0] byteena,\n    input  [15:0] d,\n    output [15:0] q\n);\n\n    reg [15:0] q_reg;\n\n    always @(posedge clk) begin\n        if (!resetn) begin\n            q_reg <= 16'b0;\n        end else begin\n            if (byteena[0])\n                q_reg[7:0] <= d[7:0];\n            if (byteena[1])\n                q_reg[15:8] <= d[15:8];\n        end\n    end\n\n    assign q = q_reg;\n\nendmodule\n```",
+ "secs": 8.83346676826477,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob073_dff16e",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input        clk,\n    input        resetn,\n    input  [1:0] byteena,\n    input  [15:0] d,\n    output [15:0] q\n);\n\n    reg [15:0] q_reg;\n\n    always @(posedge clk) begin\n        if (!resetn) begin\n            q_reg <= 16'b0;\n        end else begin\n            if (byteena[0])\n                q_reg[7:0] <= d[7:0];\n            if (byteena[1])\n                q_reg[15:8] <= d[15:8];\n        end\n    end\n\n    assign q = q_reg;\n\nendmodule\n"
+}

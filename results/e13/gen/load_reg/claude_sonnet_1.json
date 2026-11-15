@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output [7:0] q\n);\n\n  reg [7:0] q_r;\n\n  always @(posedge clk) begin\n    if (rst)\n      q_r <= 8'b0;\n    else if (load)\n      q_r <= d;\n    else\n      q_r <= q_r;\n  end\n\n  assign q = q_r;\n\nendmodule\n```",
+ "secs": 12.905357599258423,
+ "cost_usd": 0.004149,
+ "model_id": "claude-sonnet-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1434,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001534,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-sonnet-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 147,
+   "cacheReadInputTokens": 536,
+   "cacheCreationInputTokens": 617,
+   "webSearchRequests": 0,
+   "costUSD": 0.0039956,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 617,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "load_reg",
+ "family": "claude",
+ "model": "sonnet",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: An 8-bit register. On each rising edge of clk: if rst is high, q becomes 0; otherwise, if load is high, q takes the value of d; otherwise q keeps its value. q is the register output.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output [7:0] q\n);\n```\n\nPort notes: d is the data input. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output [7:0] q\n);\n\n  reg [7:0] q_r;\n\n  always @(posedge clk) begin\n    if (rst)\n      q_r <= 8'b0;\n    else if (load)\n      q_r <= d;\n    else\n      q_r <= q_r;\n  end\n\n  assign q = q_r;\n\nendmodule\n"
+}

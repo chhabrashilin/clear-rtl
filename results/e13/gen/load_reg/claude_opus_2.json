@@ -1,0 +1,47 @@
+{
+ "text": "```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  always @(posedge clk) begin\n    if (rst)\n      q <= 8'd0;\n    else if (load)\n      q <= d;\n  end\n\nendmodule\n```",
+ "secs": 13.44870400428772,
+ "cost_usd": 0.0073326,
+ "model_id": "claude-opus-5-5",
+ "model_usage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 1434,
+   "outputTokens": 20,
+   "cacheReadInputTokens": 0,
+   "cacheCreationInputTokens": 0,
+   "webSearchRequests": 0,
+   "costUSD": 0.0001534,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 108,
+   "cacheReadInputTokens": 536,
+   "cacheCreationInputTokens": 613,
+   "webSearchRequests": 0,
+   "costUSD": 0.0071792,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 0,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 613,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "error": false,
+ "spec": "load_reg",
+ "family": "claude",
+ "model": "opus",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: An 8-bit register. On each rising edge of clk: if rst is high, q becomes 0; otherwise, if load is high, q takes the value of d; otherwise q keeps its value. q is the register output.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output [7:0] q\n);\n```\n\nPort notes: d is the data input. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module load_reg (\n  input clk,\n  input rst,\n  input load,\n  input [7:0] d,\n  output reg [7:0] q\n);\n\n  always @(posedge clk) begin\n    if (rst)\n      q <= 8'd0;\n    else if (load)\n      q <= d;\n  end\n\nendmodule\n"
+}

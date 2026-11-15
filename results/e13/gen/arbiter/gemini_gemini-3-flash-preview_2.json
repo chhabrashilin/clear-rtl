@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] base_ptr;\n  wire [7:0] dreq;\n  wire [7:0] dgnt;\n  wire [3:0] gnt_comb;\n\n  // Concatenate request vector to handle wrap-around logic\n  assign dreq = {req, req};\n\n  // Perform priority-based grant lookup starting from base_ptr\n  // The expression dreq & ~(dreq - base_ptr) extracts the lowest set bit \n  // that is greater than or equal to the current one-hot priority pointer.\n  assign dgnt = dreq & ~(dreq - base_ptr);\n\n  // Fold the 8-bit grant result back into a 4-bit grant vector\n  assign gnt_comb = dgnt[7:4] | dgnt[3:0];\n\n  // Output is zero if in reset, otherwise the combinatorial grant\n  assign gnt = rst ? 4'b0000 : gnt_comb;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // Default priority pointer on reset: requester 0 has highest priority\n      base_ptr <= 4'b0001;\n    end else if (|gnt) begin\n      // Round-robin update: the bit following the current grant becomes highest priority.\n      // This makes the requester that was just granted the lowest priority.\n      base_ptr <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n```",
+ "secs": 102.63363814353943,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 217,
+  "candidatesTokenCount": 385,
+  "totalTokenCount": 20034,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 217
+   }
+  ],
+  "thoughtsTokenCount": 19432,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "arbiter",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] base_ptr;\n  wire [7:0] dreq;\n  wire [7:0] dgnt;\n  wire [3:0] gnt_comb;\n\n  // Concatenate request vector to handle wrap-around logic\n  assign dreq = {req, req};\n\n  // Perform priority-based grant lookup starting from base_ptr\n  // The expression dreq & ~(dreq - base_ptr) extracts the lowest set bit \n  // that is greater than or equal to the current one-hot priority pointer.\n  assign dgnt = dreq & ~(dreq - base_ptr);\n\n  // Fold the 8-bit grant result back into a 4-bit grant vector\n  assign gnt_comb = dgnt[7:4] | dgnt[3:0];\n\n  // Output is zero if in reset, otherwise the combinatorial grant\n  assign gnt = rst ? 4'b0000 : gnt_comb;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // Default priority pointer on reset: requester 0 has highest priority\n      base_ptr <= 4'b0001;\n    end else if (|gnt) begin\n      // Round-robin update: the bit following the current grant becomes highest priority.\n      // This makes the requester that was just granted the lowest priority.\n      base_ptr <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n"
+}

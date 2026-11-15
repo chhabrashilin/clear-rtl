@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output out_assign,\n    output out_always_comb,\n    output out_always_ff\n);\n\n    // XOR using a continuous assign statement\n    assign out_assign = a ^ b;\n\n    // XOR using a combinational always block\n    reg out_comb_reg;\n    always @(*) begin\n        out_comb_reg = a ^ b;\n    end\n    assign out_always_comb = out_comb_reg;\n\n    // XOR using a clocked always block (registered, so output is delayed by one clock cycle)\n    reg out_ff_reg;\n    always @(posedge clk) begin\n        out_ff_reg <= a ^ b;\n    end\n    assign out_always_ff = out_ff_reg;\n\nendmodule\n```",
+ "secs": 19.961331129074097,
+ "model_id": "claude-haiku-5-5",
+ "error": false,
+ "problem": "Prob058_alwaysblock2",
+ "model": "haiku",
+ "k": 1,
+ "code": "module TopModule (\n    input  clk,\n    input  a,\n    input  b,\n    output out_assign,\n    output out_always_comb,\n    output out_always_ff\n);\n\n    // XOR using a continuous assign statement\n    assign out_assign = a ^ b;\n\n    // XOR using a combinational always block\n    reg out_comb_reg;\n    always @(*) begin\n        out_comb_reg = a ^ b;\n    end\n    assign out_always_comb = out_comb_reg;\n\n    // XOR using a clocked always block (registered, so output is delayed by one clock cycle)\n    reg out_ff_reg;\n    always @(posedge clk) begin\n        out_ff_reg <= a ^ b;\n    end\n    assign out_always_ff = out_ff_reg;\n\nendmodule\n"
+}

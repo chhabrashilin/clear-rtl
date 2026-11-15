@@ -1,0 +1,10 @@
+{
+ "text": "Taps at 32, 22, 2, 1 (1-indexed), meaning bits q[31] (input from q[0]), q[21], q[1], q[0] get XORed with q[0]. Bit 31 receives q[0] directly (the feedback), while q[21], q[1], and q[0] are XORed with q[0].\n\n```verilog\nmodule TopModule (\n    input clk,\n    input reset,\n    output reg [31:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 32'h1;\n        end else begin\n            q[31]    <= q[0];\n            q[30:22] <= q[31:23];\n            q[21]    <= q[22] ^ q[0];\n            q[20:2]  <= q[21:3];\n            q[1]     <= q[2] ^ q[0];\n            q[0]     <= q[1] ^ q[0];\n        end\n    end\n\nendmodule\n```",
+ "secs": 25.852192163467407,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob082_lfsr32",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input clk,\n    input reset,\n    output reg [31:0] q\n);\n\n    always @(posedge clk) begin\n        if (reset) begin\n            q <= 32'h1;\n        end else begin\n            q[31]    <= q[0];\n            q[30:22] <= q[31:23];\n            q[21]    <= q[22] ^ q[0];\n            q[20:2]  <= q[21:3];\n            q[1]     <= q[2] ^ q[0];\n            q[0]     <= q[1] ^ q[0];\n        end\n    end\n\nendmodule\n"
+}

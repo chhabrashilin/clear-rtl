@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] base;\n  wire [7:0] double_req;\n  wire [7:0] double_gnt;\n\n  // Use the 2N bit manipulation trick to find the first request starting from the current base.\n  // The base pointer indicates which requester currently has the highest priority.\n  assign double_req = {req, req};\n  assign double_gnt = double_req & ~(double_req - base);\n\n  // The grant is determined by combining the two halves of the 8-bit priority result.\n  assign gnt = double_gnt[7:4] | double_gnt[3:0];\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // Initial priority starts with requester 0.\n      base <= 4'b0001;\n    end else if (|gnt) begin\n      // When a grant is made, the newly granted requester gets the lowest priority\n      // by moving the base pointer to the next requester (cyclic shift).\n      base <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n```",
+ "secs": 71.39209270477295,
+ "model_id": "gemini-3-flash-preview",
+ "usage": {
+  "promptTokenCount": 217,
+  "candidatesTokenCount": 305,
+  "totalTokenCount": 13904,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 217
+   }
+  ],
+  "thoughtsTokenCount": 13382,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "arbiter",
+ "family": "gemini",
+ "model": "gemini-3-flash-preview",
+ "k": 1,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: A round-robin arbiter grants one of four requesters at a time; a requester that has just been granted gets the lowest priority.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n```\n\nPort notes: req[i] is high when requester i wants access. gnt is one-hot (bit i grants requester i) and is all zero when nothing is granted. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module arbiter (\n  input clk,\n  input rst,\n  input [3:0] req,\n  output [3:0] gnt\n);\n\n  reg [3:0] base;\n  wire [7:0] double_req;\n  wire [7:0] double_gnt;\n\n  // Use the 2N bit manipulation trick to find the first request starting from the current base.\n  // The base pointer indicates which requester currently has the highest priority.\n  assign double_req = {req, req};\n  assign double_gnt = double_req & ~(double_req - base);\n\n  // The grant is determined by combining the two halves of the 8-bit priority result.\n  assign gnt = double_gnt[7:4] | double_gnt[3:0];\n\n  always @(posedge clk) begin\n    if (rst) begin\n      // Initial priority starts with requester 0.\n      base <= 4'b0001;\n    end else if (|gnt) begin\n      // When a grant is made, the newly granted requester gets the lowest priority\n      // by moving the base pointer to the next requester (cyclic shift).\n      base <= {gnt[2:0], gnt[3]};\n    end\n  end\n\nendmodule\n"
+}

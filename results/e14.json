@@ -1,0 +1,2724 @@
+{
+ "rows": [
+  {
+   "group": "control",
+   "pair": "control",
+   "zero_init": "equivalent",
+   "any_powerup": "cex"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "conventional | IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "conventional | IMPL",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "IDLE_ZERO | IMPL",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "EMPTY_BYPASS | EMPTY_BYPASS+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "FULL_RW | FULL_RW+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E1 FIFO valid",
+   "pair": "FULL_RW+EMPTY_BYPASS | FULL_RW+EMPTY_BYPASS+IDLE_ZERO",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid",
+   "pair": "e12_4_valid_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid",
+   "pair": "e12_4_valid_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid_nodepth",
+   "pair": "e12_4_valid_nodepth_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d4 valid_nodepth",
+   "pair": "e12_4_valid_nodepth_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid",
+   "pair": "e12_8_valid_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid",
+   "pair": "e12_8_valid_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid_nodepth",
+   "pair": "e12_8_valid_nodepth_01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E12 OpenTitan d8 valid_nodepth",
+   "pair": "e12_8_valid_nodepth_23",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c11100 | enum_nocat_claude_sonnet_r10",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r5 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r4 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c01001 | enum_nocat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c01111 | param_cat_claude_sonnet_c01101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c00101 | param_cat_claude_sonnet_c00101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c00000 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c11011 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c11000 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c01010 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_claude_sonnet_r3 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c01011 | enum_nocat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c01001 | enum_nocat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "claude_sonnet_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | gemini_gemini-3-flash-preview_2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "claude_opus_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c00000 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c00010 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c11011 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c00100 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c11110 | enum_nocat_claude_sonnet_r10",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c11001 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c01110 | enum_nocat_claude_sonnet_r11",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c00011 | param_cat_claude_sonnet_c00001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_nocat_claude_sonnet_r7 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c11110 | enum_nocat_claude_sonnet_r10",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c00001 | param_cat_claude_sonnet_c00001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_nocat_claude_sonnet_c11100 | enum_nocat_claude_sonnet_r10",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c01011 | enum_nocat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "param_cat_claude_sonnet_c11111 | param_cat_claude_sonnet_c11101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo merge",
+   "pair": "claude_opus_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo intent",
+   "pair": "FULL_RW=0,EMPTY_BYPASS=0 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo intent",
+   "pair": "FULL_RW=0,EMPTY_BYPASS=1 | class 6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo intent",
+   "pair": "FULL_RW=1,EMPTY_BYPASS=0 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 fifo intent",
+   "pair": "FULL_RW=1,EMPTY_BYPASS=1 | class 15",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c110100 | param_cat_claude_sonnet_c010011",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c000000 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c001111 | param_cat_claude_sonnet_c001011",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c111101 | param_cat_claude_sonnet_c111001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "claude_opus_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c101110 | param_cat_claude_sonnet_c101010",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c110001 | param_cat_claude_sonnet_c100010",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c001000 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c000001 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c100100 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c111101 | param_cat_claude_sonnet_c101011",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c101000 | param_cat_claude_sonnet_c101000",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c010000 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c111111 | param_cat_claude_sonnet_c111011",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c100000 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c101100 | param_cat_claude_sonnet_c101001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c000101 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_nocat_claude_sonnet_r5 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c011101 | param_cat_claude_sonnet_c011001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c001100 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c111011 | param_cat_claude_sonnet_c011010",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c111001 | param_cat_claude_sonnet_c101010",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r8 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c000101 | param_cat_claude_sonnet_c000001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c101001 | param_cat_claude_sonnet_c101000",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r6 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "enum_nocat_claude_sonnet_r6 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_cat_claude_sonnet_c101101 | param_cat_claude_sonnet_c101001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "claude_sonnet_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c001111 | param_nocat_claude_sonnet_c001110",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog merge",
+   "pair": "param_nocat_claude_sonnet_c000000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog intent",
+   "pair": "OFF_BY_ONE=0,PULSE=0 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog intent",
+   "pair": "OFF_BY_ONE=0,PULSE=1 | class 3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 watchdog intent",
+   "pair": "OFF_BY_ONE=1,PULSE=0 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c1100 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_claude_sonnet_r7 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c01101 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c10011 | param_cat_claude_sonnet_c10010",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c0011 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "claude_sonnet_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | gemini_gemini-3-flash-preview_2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | gemini_gemini-3-flash-preview_2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c11001 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c0100 | param_cat_claude_sonnet_c00100",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c10101 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c10001 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c01000 | enum_cat_gemini_gemini-3-flash-preview_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c11000 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "claude_opus_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c1000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c1010 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c10000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c01001 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c11100 | enum_nocat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c0111 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r4 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c00101 | enum_nocat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r4 | enum_cat_gemini_gemini-3-flash-preview_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | enum_cat_gemini_gemini-3-flash-preview_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c0010 | enum_cat_gemini_gemini-3-flash-preview_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "claude_sonnet_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c1110 | enum_nocat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c1101 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_nocat_claude_sonnet_c0000 | gemini_gemini-3-flash-preview_2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "param_cat_claude_sonnet_c10100 | enum_nocat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=0,ROTATE_BY_ONE=0,REGISTERED=0,INIT_LAST=0 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=0,ROTATE_BY_ONE=0,REGISTERED=0,INIT_LAST=1 | class 4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=0,ROTATE_BY_ONE=0,REGISTERED=1,INIT_LAST=0 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=0,ROTATE_BY_ONE=0,REGISTERED=1,INIT_LAST=1 | class 2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=1,ROTATE_BY_ONE=0,REGISTERED=0,INIT_LAST=0 | class 5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 arbiter intent",
+   "pair": "HOLD=1,ROTATE_BY_ONE=0,REGISTERED=1,INIT_LAST=0 | class 6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c01010 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_claude_sonnet_r5 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1001 | param_nocat_claude_sonnet_c0001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1101 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r8 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "gemini_gemini-3.6-flash_0 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r7 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1010 | param_cat_claude_sonnet_c01101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_claude_sonnet_r1 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c10000 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c11010 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c10111 | param_cat_claude_sonnet_c00111",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1000 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1111 | param_cat_claude_sonnet_c00110",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r5 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "claude_opus_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c1011 | param_nocat_claude_sonnet_c0011",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c00010 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_claude_sonnet_r7 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c11001 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c10110 | param_cat_claude_sonnet_c00110",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_nocat_claude_sonnet_c0110 | param_cat_claude_sonnet_c10100",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c01000 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c01001 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c10010 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_claude_sonnet_r2 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | enum_cat_claude_sonnet_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c11111 | param_cat_claude_sonnet_c01111",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "param_cat_claude_sonnet_c11000 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet intent",
+   "pair": "OVERLAP=0,MOORE=0 | class 2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet intent",
+   "pair": "OVERLAP=0,MOORE=1 | class 3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet intent",
+   "pair": "OVERLAP=1,MOORE=0 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 seqdet intent",
+   "pair": "OVERLAP=1,MOORE=1 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r10 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r11 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r12 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c1101 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c0010 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c1011 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_claude_sonnet_r6 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r9 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c1000 | enum_cat_claude_sonnet_r1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | enum_cat_claude_sonnet_r1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c0101 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r2 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c0111 | param_cat_claude_sonnet_c0110",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c0001 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_claude_sonnet_r5 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_nocat_claude_sonnet_c010 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r4 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c1010 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r6 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r7 | enum_cat_claude_sonnet_r1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | enum_cat_claude_sonnet_r1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r8 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r6 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_nocat_claude_sonnet_c001 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p merge",
+   "pair": "param_cat_claude_sonnet_c0000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p intent",
+   "pair": "MSB_FIRST=0,REG_VALID=0 | class 2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p intent",
+   "pair": "MSB_FIRST=0,REG_VALID=1 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p intent",
+   "pair": "MSB_FIRST=1,REG_VALID=0 | class 3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 s2p intent",
+   "pair": "MSB_FIRST=1,REG_VALID=1 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r8 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r9 | enum_cat_claude_sonnet_r9",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_cat_claude_sonnet_c010 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "claude_opus_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "claude_sonnet_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r5 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c011 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r6 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_cat_claude_sonnet_c000 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r2 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "claude_opus_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c000 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_cat_claude_sonnet_c100 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c100 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c001 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "claude_sonnet_2 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_cat_claude_sonnet_c001 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3.6-flash_0 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r2 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c010 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r4 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r3 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_claude_sonnet_r7 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_sonnet_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c110 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_claude_sonnet_r4 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r6 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | gemini_gemini-3-flash-preview_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "param_nocat_claude_sonnet_c101 | param_cat_claude_sonnet_c101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect intent",
+   "pair": "REGISTERED=0,RESET_EDGE=0 | class 3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect intent",
+   "pair": "REGISTERED=0,RESET_EDGE=1 | class 1",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect intent",
+   "pair": "REGISTERED=1,RESET_EDGE=0 | class 7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 edge_detect intent",
+   "pair": "REGISTERED=1,RESET_EDGE=1 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_sonnet_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c01100 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r6 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r4 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c01101 | param_cat_claude_sonnet_c1101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r3 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_cat_claude_sonnet_c1100 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c10000 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_cat_claude_sonnet_c0010 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r2 | enum_cat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r4 | enum_cat_gemini_gemini-3-flash-preview_r7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c10100 | enum_cat_claude_sonnet_r8",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c00000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c00101 | param_cat_claude_sonnet_c0101",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_opus_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c00100 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_claude_sonnet_r5 | enum_cat_claude_sonnet_r5",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r4 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_sonnet_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_nocat_claude_sonnet_c00001 | param_cat_claude_sonnet_c0001",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_cat_claude_sonnet_c0100 | enum_cat_claude_sonnet_r3",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "param_cat_claude_sonnet_c0000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r5 | enum_cat_claude_sonnet_r6",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter intent",
+   "pair": "SATURATE=0,IMMEDIATE_CLEAR=0 | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter intent",
+   "pair": "SATURATE=0,IMMEDIATE_CLEAR=1 | class 4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter intent",
+   "pair": "SATURATE=1,IMMEDIATE_CLEAR=0 | class 2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 counter intent",
+   "pair": "SATURATE=1,IMMEDIATE_CLEAR=1 | class 7",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_nocat_claude_sonnet_c11 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_opus_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_sonnet_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_sonnet_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_nocat_claude_sonnet_c00 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_claude_sonnet_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_cat_claude_sonnet_c00 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_claude_sonnet_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_opus_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_cat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_nocat_claude_sonnet_c10 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "claude_sonnet_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_nocat_claude_sonnet_c01 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_cat_claude_sonnet_c10 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter merge",
+   "pair": "param_cat_claude_sonnet_c11 | param_cat_claude_sonnet_c01",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 up_counter intent",
+   "pair": "reference | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_opus_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_sonnet_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_claude_sonnet_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.6-flash_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_cat_claude_sonnet_c10 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_nocat_claude_sonnet_c1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_sonnet_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_cat_claude_sonnet_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_cat_gemini_gemini-3-flash-preview_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_cat_claude_sonnet_c00 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_opus_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_cat_claude_sonnet_c11 | enum_cat_gemini_gemini-3-flash-preview_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_nocat_claude_sonnet_c0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_sonnet_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "enum_nocat_claude_sonnet_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "param_cat_claude_sonnet_c01 | enum_cat_gemini_gemini-3-flash-preview_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 load_reg intent",
+   "pair": "reference | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_cat_claude_sonnet_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c111 | enum_nocat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3-flash-preview_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0110 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r3 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c011 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3.5-flash-lite_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0111 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0011 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3.6-flash_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c100 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c1000 | enum_nocat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c110 | enum_nocat_claude_sonnet_r2",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3-flash-preview_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0010 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3.5-flash-lite_0 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "claude_sonnet_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3.5-flash-lite_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_cat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "claude_sonnet_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c010 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c001 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0101 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_cat_claude_sonnet_r4 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "claude_opus_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0100 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3.6-flash_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "gemini_gemini-3-flash-preview_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_gemini_gemini-3-flash-preview_r5 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c101 | enum_nocat_claude_sonnet_r4",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "claude_haiku_2 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "claude_haiku_1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_cat_claude_sonnet_r5 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_nocat_claude_sonnet_c0001 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "param_cat_claude_sonnet_c000 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority merge",
+   "pair": "enum_nocat_claude_sonnet_r1 | claude_haiku_0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  },
+  {
+   "group": "E13 majority intent",
+   "pair": "reference | class 0",
+   "zero_init": "equivalent",
+   "any_powerup": "proved"
+  }
+ ],
+ "summary": {
+  "control": {
+   "zero_init_equivalent": 1,
+   "survive": 0,
+   "refuted": 1,
+   "unknown": 0
+  },
+  "E1 FIFO valid": {
+   "zero_init_equivalent": 6,
+   "survive": 6,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d4 valid": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d4 valid_nodepth": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d8 valid": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E12 OpenTitan d8 valid_nodepth": {
+   "zero_init_equivalent": 2,
+   "survive": 2,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 fifo": {
+   "zero_init_equivalent": 44,
+   "survive": 44,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 watchdog": {
+   "zero_init_equivalent": 43,
+   "survive": 43,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 arbiter": {
+   "zero_init_equivalent": 46,
+   "survive": 46,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 seqdet": {
+   "zero_init_equivalent": 44,
+   "survive": 44,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 s2p": {
+   "zero_init_equivalent": 44,
+   "survive": 44,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 edge_detect": {
+   "zero_init_equivalent": 44,
+   "survive": 44,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 counter": {
+   "zero_init_equivalent": 44,
+   "survive": 44,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 up_counter": {
+   "zero_init_equivalent": 37,
+   "survive": 37,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 load_reg": {
+   "zero_init_equivalent": 35,
+   "survive": 35,
+   "refuted": 0,
+   "unknown": 0
+  },
+  "E13 majority": {
+   "zero_init_equivalent": 41,
+   "survive": 41,
+   "refuted": 0,
+   "unknown": 0
+  }
+ }
+}

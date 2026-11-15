@@ -1,0 +1,10 @@
+{
+ "text": "```verilog\nmodule TopModule (\n    input        clk,\n    input  [7:0] in,\n    output reg [7:0] pedge\n);\n\n    reg [7:0] prev;\n\n    always @(posedge clk) begin\n        prev  <= in;\n        pedge <= in & ~prev;\n    end\n\nendmodule\n```",
+ "secs": 11.68250823020935,
+ "model_id": "claude-sonnet-5-5",
+ "error": false,
+ "problem": "Prob054_edgedetect",
+ "model": "sonnet",
+ "k": 0,
+ "code": "module TopModule (\n    input        clk,\n    input  [7:0] in,\n    output reg [7:0] pedge\n);\n\n    reg [7:0] prev;\n\n    always @(posedge clk) begin\n        prev  <= in;\n        pedge <= in & ~prev;\n    end\n\nendmodule\n"
+}

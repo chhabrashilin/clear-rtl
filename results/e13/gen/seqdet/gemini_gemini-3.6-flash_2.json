@@ -1,0 +1,25 @@
+{
+ "text": "```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S0 = 2'b00; // Reset / no sequence\n  localparam S1 = 2'b01; // Got \"1\"\n  localparam S2 = 2'b10; // Got \"10\"\n  localparam S3 = 2'b11; // Got \"101\"\n\n  reg [1:0] state, next_state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      state <= next_state;\n    end\n  end\n\n  always @(*) begin\n    case (state)\n      S0: next_state = din ? S1 : S0;\n      S1: next_state = din ? S1 : S2;\n      S2: next_state = din ? S3 : S0;\n      S3: next_state = din ? S1 : S2;\n      default: next_state = S0;\n    endcase\n  end\n\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n```",
+ "secs": 125.05798482894897,
+ "model_id": "gemini-3.6-flash",
+ "usage": {
+  "promptTokenCount": 182,
+  "candidatesTokenCount": 292,
+  "totalTokenCount": 2621,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 182
+   }
+  ],
+  "thoughtsTokenCount": 2147,
+  "serviceTier": "standard"
+ },
+ "error": null,
+ "spec": "seqdet",
+ "family": "gemini",
+ "model": "gemini-3.6-flash",
+ "k": 2,
+ "prompt": "Write a synthesizable Verilog-2005 module that implements the following specification.\n\nSpecification: Assert match when the input bit stream contains the sequence 1011.\n\nUse exactly this module header. Do not rename the module, its ports or its parameters, and do not change parameter defaults. You may declare outputs as reg.\n\n```verilog\nmodule seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n```\n\nPort notes: din carries one bit per clock cycle, the first bit of the sequence first. match is the detector output. All sequential logic is clocked on the rising edge of clk, and rst is an active-high synchronous reset.\n\nRespond with only the complete module in a single ```verilog code block and no explanation.",
+ "code": "module seqdet (\n  input clk,\n  input rst,\n  input din,\n  output match\n);\n\n  localparam S0 = 2'b00; // Reset / no sequence\n  localparam S1 = 2'b01; // Got \"1\"\n  localparam S2 = 2'b10; // Got \"10\"\n  localparam S3 = 2'b11; // Got \"101\"\n\n  reg [1:0] state, next_state;\n\n  always @(posedge clk) begin\n    if (rst) begin\n      state <= S0;\n    end else begin\n      state <= next_state;\n    end\n  end\n\n  always @(*) begin\n    case (state)\n      S0: next_state = din ? S1 : S0;\n      S1: next_state = din ? S1 : S2;\n      S2: next_state = din ? S3 : S0;\n      S3: next_state = din ? S1 : S2;\n      default: next_state = S0;\n    endcase\n  end\n\n  assign match = (state == S3) && (din == 1'b1);\n\nendmodule\n"
+}
